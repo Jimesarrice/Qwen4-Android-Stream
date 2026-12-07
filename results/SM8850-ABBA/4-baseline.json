@@ -1,0 +1,31 @@
+{
+  "prompt": "Write the numbers from 1 to 20, separated by commas.",
+  "max_tokens": 32,
+  "text": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1",
+  "reasoning": "",
+  "usage": {
+    "prompt_tokens": 38,
+    "completion_tokens": 32,
+    "total_tokens": 70,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "ttft_s": 5.555,
+  "elapsed_s": 14.335,
+  "approx_stream_tok_s": 3.54,
+  "mode": "baseline",
+  "trial": 4,
+  "memory_kib": {
+    "VmHWM": 8631644,
+    "VmRSS": 5904736
+  },
+  "engine_log": [
+    "q4_lite: dense=1790 routed=12320 row_tables=11259 available=9612 expert_cache=0 row_window=0 MiB",
+    "load_backend: loaded CPU backend from /data/local/tmp/qwen4-stream/libggml-cpu-android_armv9.2_2.so",
+    "bmoe: dense-weights=mmap — 10986 MiB in 1 tensor(s) exceeds the 9528 MiB available: left mmap'd with random-access advice, outside the warm sweep and the residency sensor",
+    "bmoe: expert streaming ON  n_expert=256 o_direct=1 io_threads=4 cache=0 MiB shards=2",
+    "bmoe: memory: phase=session-ready process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=5362.348 compressed_or_swap_mib=18.602 system_available_mib=9518.379",
+    "bmoe: answer: 32 tokens at 3.5 tok/s, prompt 38 tokens prefilled in 5.2 s (7 tok/s, 5057 MiB read), context 70 tokens, experts 12008 MiB read"
+  ]
+}

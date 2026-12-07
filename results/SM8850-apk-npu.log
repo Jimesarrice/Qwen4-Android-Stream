@@ -1,0 +1,9 @@
+12-07 17:23:21.721 21682 26145 I Qwen4Stream: ggml-hex: Loading driver libcdsprpc.so
+12-07 17:23:21.731 21682 26145 I Qwen4Stream: ggml-hex: Hexagon Arch version v81, DMA64 enabled
+12-07 17:23:22.043 21682 26145 I Qwen4Stream: ggml-hex: HTP0 new session : session-id 0 domain-id 3 uri file:///libggml-htp-v81.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=cdsp&_session=0 handle 0xb4000078d7acc0a0
+12-07 17:23:32.929 21682 26145 I Qwen4Stream: load_tensors:         HTP0 model buffer size =   363.75 MiB
+12-07 17:23:55.574 21682 26145 I Qwen4Stream: ggml-hex: HTP0 profile-op MUL_MAT|output.weight x result_norm -> result_output|2048:248320 x 2048:1 -> 248320:1|q5_K x f32 -> f32|176:1408 x 4:8192 -> 4:993280|hvx-tiled nhvx 8 vtcm 7366656|usec 5520 cycles 10706411 start 1705083205 mhz 1939.6
+12-07 17:24:21.983 21682 26145 I Qwen4Stream: ggml-hex: HTP0 profile-op MUL_MAT|output.weight x result_norm -> result_output|2048:248320 x 2048:1 -> 248320:1|q5_K x f32 -> f32|176:1408 x 4:8192 -> 4:993280|hvx-tiled nhvx 8 vtcm 7366656|usec 5562 cycles 10787704 start 2071825080 mhz 1939.5
+12-07 17:24:22.306 21682 26145 I Qwen4Stream: ggml-hex: HTP0 profile-op MUL_MAT|output.weight x result_norm -> result_output|2048:248320 x 2048:1 -> 248320:1|q5_K x f32 -> f32|176:1408 x 4:8192 -> 4:993280|hvx-tiled nhvx 8 vtcm 7366656|usec 5572 cycles 10806301 start 2088402205 mhz 1939.4
+12-07 17:24:22.556 21682 26145 I Qwen4Stream: ggml-hex: HTP0 profile-op MUL_MAT|output.weight x result_norm -> result_output|2048:248320 x 2048:1 -> 248320:1|q5_K x f32 -> f32|176:1408 x 4:8192 -> 4:993280|hvx-tiled nhvx 8 vtcm 7366656|usec 5657 cycles 10972038 start 2104062926 mhz 1939.6
+12-07 17:24:22.558 21682 26145 I Qwen4Stream: bmoe: answer: 2 tokens at 3.7 tok/s, prompt 65 tokens prefilled in 26.4 s (2 tok/s, 4046 MiB read), context 67 tokens, experts 185 MiB read, cache hit 17%

@@ -1,0 +1,7 @@
+q4_lite: dense=1790 routed=12320 row_tables=11259 available=8945 expert_cache=4736 row_window=64 MiB
+load_backend: loaded CPU backend from /data/local/tmp/qwen4-stream/libggml-cpu-android_armv9.2_2.so
+bmoe: row-stream — 272 MiB in 1 row-gathered table(s) served from flash, 64 MiB window
+bmoe: expert streaming ON  n_expert=256 o_direct=1 io_threads=4 cache=4736 MiB shards=2
+bmoe: memory: phase=session-ready process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=3160.727 compressed_or_swap_mib=8.875 system_available_mib=9088.648
+bmoe: answer: 32 tokens at 4.2 tok/s, prompt 38 tokens prefilled in 8.1 s (5 tok/s, 3490 MiB read), context 70 tokens, experts 1089 MiB read, cache hit 73%
+bmoe: answer: 2 tokens at 3.2 tok/s, prompt 39 tokens prefilled in 4.8 s (8 tok/s, 2708 MiB read), context 41 tokens, experts 87 MiB read, cache hit 68%

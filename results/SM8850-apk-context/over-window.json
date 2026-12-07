@@ -1,0 +1,4 @@
+{
+  "reference_digits": 620,
+  "error": "生成失败 · the conversation (2344 tokens) is longer than \"Context\" (2048 tokens): start a new conversation, or load the model with a larger \"Context\""
+}

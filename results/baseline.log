@@ -1,0 +1,6 @@
+q4_lite: dense=1790 routed=12320 row_tables=11259 available=9072 expert_cache=0 row_window=0 MiB
+bmoe: expert streaming ON  n_expert=256 o_direct=1 io_threads=4 cache=0 MiB shards=2
+bmoe: memory: phase=session-ready process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=3350.734 compressed_or_swap_mib=29.500 system_available_mib=9343.789
+bmoe: answer: 32 tokens at 3.5 tok/s, prompt 38 tokens prefilled in 7.7 s (5 tok/s, 5057 MiB read), context 70 tokens, experts 12008 MiB read
+VmHWM:	 6708708 kB
+VmRSS:	 3946976 kB

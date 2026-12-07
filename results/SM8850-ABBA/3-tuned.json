@@ -1,0 +1,32 @@
+{
+  "prompt": "Write the numbers from 1 to 20, separated by commas.",
+  "max_tokens": 32,
+  "text": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1",
+  "reasoning": "",
+  "usage": {
+    "prompt_tokens": 38,
+    "completion_tokens": 32,
+    "total_tokens": 70,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "ttft_s": 12.307,
+  "elapsed_s": 18.795,
+  "approx_stream_tok_s": 4.79,
+  "mode": "tuned",
+  "trial": 3,
+  "memory_kib": {
+    "VmHWM": 8661148,
+    "VmRSS": 6618616
+  },
+  "engine_log": [
+    "q4_lite: dense=1790 routed=12320 row_tables=11259 available=9503 expert_cache=5120 row_window=64 MiB",
+    "load_backend: loaded CPU backend from /data/local/tmp/qwen4-stream/libggml-cpu-android_armv9.2_2.so",
+    "bmoe: dense-weights=mmap — 10986 MiB in 1 tensor(s) exceeds the 9354 MiB available: left mmap'd with random-access advice, outside the warm sweep and the residency sensor",
+    "bmoe: row-stream — 272 MiB in 1 row-gathered table(s) served from flash, 64 MiB window",
+    "bmoe: expert streaming ON  n_expert=256 o_direct=1 io_threads=4 cache=5120 MiB shards=2",
+    "bmoe: memory: phase=session-ready process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=5729.129 compressed_or_swap_mib=51.258 system_available_mib=9354.012",
+    "bmoe: answer: 32 tokens at 4.4 tok/s, prompt 38 tokens prefilled in 11.5 s (3 tok/s, 3666 MiB read), context 70 tokens, experts 1050 MiB read, cache hit 72%"
+  ]
+}

@@ -1,0 +1,28 @@
+ggml-hex: HTP0 profile-op MUL|hc_norm x node_5342 -> node_5343|8192:1 x 8192:1 -> 8192:1|f32 x f32 -> f32|4:32768 x 4:32768 -> 4:32768|nhvx 8 vtcm 98304|usec 12 cycles 23816 start 1964920791 mhz 1984.7
+ggml-hex: HTP0 profile-op CONT| (reshaped) (view) ->  (reshaped) (view) (cont)|2048:1 -> 2048:1|f32 -> f32|4:32768 -> 4:8192|----|usec 6 cycles 13247 start 1964944655 mhz 2207.8
+ggml-hex: HTP0 profile-op ADD_NX| (reshaped) (view) (cont) x  (reshaped) (view) x  (reshaped) (view) x  (reshaped) (view) -> node_5352|2048:1 x 2048:1 x 2048:1 x 2048:1 -> 2048:1|f32 x f32 x f32 x f32 -> f32|4:8192 x 4:32768 x 4:32768 x 4:32768 -> 4:8192|nhvx 8 vtcm 81920|usec 4 cycles 9517 start 1964957935 mhz 2379.2
+ggml-hex: HTP0 profile-op SCALE|node_5352 -> result_norm|512:4 -> 512:4|f32 -> f32|4:2048 -> 4:2048|row-block nhvx 4 vtcm 131072|usec 4 cycles 9087 start 1964967486 mhz 2271.8
+ggml-hex: HTP0 profile-op MUL_MAT|output.weight x result_norm -> result_output|2048:248320 x 2048:1 -> 248320:1|q5_K x f32 -> f32|176:1408 x 4:8192 -> 4:993280|hvx-tiled nhvx 8 vtcm 7366656|usec 5531 cycles 10727282 start 1964976607 mhz 1939.5
+bmoe: expert streaming ON  n_expert=256 o_direct=1 io_threads=4 cache=5120 MiB shards=2
+ggml-hex: HTP0 profile-op OPBATCH|----|n-ops 6|----|----|----|usec 5677 cycles 11011217 start 3055771394800 mhz 1939.6
+ggml-hex: HTP0 profile-op SIGMOID|hc_gate -> node_5342|512:16 -> 512:16|f32 -> f32|4:2048 -> 4:2048|row-block nhvx 8 vtcm 65536|usec 17 cycles 34178 start 2049686062 mhz 2010.5
+ggml-hex: HTP0 profile-op MUL|hc_norm x node_5342 -> node_5343|8192:1 x 8192:1 -> 8192:1|f32 x f32 -> f32|4:32768 x 4:32768 -> 4:32768|nhvx 8 vtcm 98304|usec 12 cycles 23527 start 2049720639 mhz 1960.6
+ggml-hex: HTP0 profile-op CONT| (reshaped) (view) ->  (reshaped) (view) (cont)|2048:1 -> 2048:1|f32 -> f32|4:32768 -> 4:8192|----|usec 6 cycles 12272 start 2049744216 mhz 2045.3
+ggml-hex: HTP0 profile-op ADD_NX| (reshaped) (view) (cont) x  (reshaped) (view) x  (reshaped) (view) x  (reshaped) (view) -> node_5352|2048:1 x 2048:1 x 2048:1 x 2048:1 -> 2048:1|f32 x f32 x f32 x f32 -> f32|4:8192 x 4:32768 x 4:32768 x 4:32768 -> 4:8192|nhvx 8 vtcm 81920|usec 5 cycles 9682 start 2049756522 mhz 1936.4
+ggml-hex: HTP0 profile-op SCALE|node_5352 -> result_norm|512:4 -> 512:4|f32 -> f32|4:2048 -> 4:2048|row-block nhvx 4 vtcm 131072|usec 4 cycles 9220 start 2049766237 mhz 2305.0
+ggml-hex: HTP0 profile-op MUL_MAT|output.weight x result_norm -> result_output|2048:248320 x 2048:1 -> 248320:1|q5_K x f32 -> f32|176:1408 x 4:8192 -> 4:993280|hvx-tiled nhvx 8 vtcm 7366656|usec 5592 cycles 10844326 start 2049775508 mhz 1939.3
+ggml-hex: HTP0 profile-op OPBATCH|----|n-ops 6|----|----|----|usec 5594 cycles 10850358 start 3055788280266 mhz 1939.6
+ggml-hex: HTP0 profile-op SIGMOID|hc_gate -> node_5342|512:16 -> 512:16|f32 -> f32|4:2048 -> 4:2048|row-block nhvx 8 vtcm 65536|usec 13 cycles 26802 start 2066562464 mhz 2061.7
+ggml-hex: HTP0 profile-op MUL|hc_norm x node_5342 -> node_5343|8192:1 x 8192:1 -> 8192:1|f32 x f32 -> f32|4:32768 x 4:32768 -> 4:32768|nhvx 8 vtcm 98304|usec 10 cycles 19494 start 2066589543 mhz 1949.4
+ggml-hex: HTP0 profile-op CONT| (reshaped) (view) ->  (reshaped) (view) (cont)|2048:1 -> 2048:1|f32 -> f32|4:32768 -> 4:8192|----|usec 5 cycles 10657 start 2066609084 mhz 2131.4
+ggml-hex: HTP0 profile-op ADD_NX| (reshaped) (view) (cont) x  (reshaped) (view) x  (reshaped) (view) x  (reshaped) (view) -> node_5352|2048:1 x 2048:1 x 2048:1 x 2048:1 -> 2048:1|f32 x f32 x f32 x f32 -> f32|4:8192 x 4:32768 x 4:32768 x 4:32768 -> 4:8192|nhvx 8 vtcm 81920|usec 4 cycles 8878 start 2066619774 mhz 2219.5
+ggml-hex: HTP0 profile-op SCALE|node_5352 -> result_norm|512:4 -> 512:4|f32 -> f32|4:2048 -> 4:2048|row-block nhvx 4 vtcm 131072|usec 4 cycles 9198 start 2066628685 mhz 2299.5
+ggml-hex: HTP0 profile-op MUL_MAT|output.weight x result_norm -> result_output|2048:248320 x 2048:1 -> 248320:1|q5_K x f32 -> f32|176:1408 x 4:8192 -> 4:993280|hvx-tiled nhvx 8 vtcm 7366656|usec 5522 cycles 10708756 start 2066637916 mhz 1939.3
+ggml-hex: HTP0 profile-op OPBATCH|----|n-ops 6|----|----|----|usec 6193 cycles 12010471 start 3055804188572 mhz 1939.4
+ggml-hex: HTP0 profile-op SIGMOID|hc_gate -> node_5342|512:16 -> 512:16|f32 -> f32|4:2048 -> 4:2048|row-block nhvx 8 vtcm 65536|usec 12 cycles 24767 start 2082470143 mhz 2063.9
+ggml-hex: HTP0 profile-op MUL|hc_norm x node_5342 -> node_5343|8192:1 x 8192:1 -> 8192:1|f32 x f32 -> f32|4:32768 x 4:32768 -> 4:32768|nhvx 8 vtcm 98304|usec 9 cycles 17894 start 2082495250 mhz 1988.2
+ggml-hex: HTP0 profile-op CONT| (reshaped) (view) ->  (reshaped) (view) (cont)|2048:1 -> 2048:1|f32 -> f32|4:32768 -> 4:8192|----|usec 4 cycles 9624 start 2082513191 mhz 2406.0
+ggml-hex: HTP0 profile-op ADD_NX| (reshaped) (view) (cont) x  (reshaped) (view) x  (reshaped) (view) x  (reshaped) (view) -> node_5352|2048:1 x 2048:1 x 2048:1 x 2048:1 -> 2048:1|f32 x f32 x f32 x f32 -> f32|4:8192 x 4:32768 x 4:32768 x 4:32768 -> 4:8192|nhvx 8 vtcm 81920|usec 4 cycles 9239 start 2082522848 mhz 2309.8
+ggml-hex: HTP0 profile-op SCALE|node_5352 -> result_norm|512:4 -> 512:4|f32 -> f32|4:2048 -> 4:2048|row-block nhvx 4 vtcm 131072|usec 4 cycles 8375 start 2082532120 mhz 2093.8
+ggml-hex: HTP0 profile-op MUL_MAT|output.weight x result_norm -> result_output|2048:248320 x 2048:1 -> 248320:1|q5_K x f32 -> f32|176:1408 x 4:8192 -> 4:993280|hvx-tiled nhvx 8 vtcm 7366656|usec 6123 cycles 11875269 start 2082540529 mhz 1939.5
+bmoe: answer: 2 tokens at 3.3 tok/s, prompt 39 tokens prefilled in 5.4 s (7 tok/s, 3715 MiB read), context 41 tokens, experts 110 MiB read, cache hit 36%

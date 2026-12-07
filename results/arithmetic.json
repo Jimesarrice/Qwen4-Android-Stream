@@ -1,0 +1,17 @@
+{
+  "prompt": "只输出计算结果：17 加 25 等于几？",
+  "max_tokens": 12,
+  "text": "42",
+  "reasoning": "",
+  "usage": {
+    "prompt_tokens": 39,
+    "completion_tokens": 2,
+    "total_tokens": 41,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "ttft_s": 20.264,
+  "elapsed_s": 20.597,
+  "approx_stream_tok_s": 3.12
+}

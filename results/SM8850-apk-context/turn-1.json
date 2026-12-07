@@ -1,0 +1,20 @@
+{
+  "turn": 1,
+  "prompt": "List the integers from 1 to 16 in ascending order separated by commas. Output only the list.",
+  "answer": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16",
+  "input_tokens": 129,
+  "output_tokens": 53,
+  "total_tokens": 182,
+  "prefill_s": 47.2,
+  "prefill_tok_s": 2.73,
+  "decode_tok_s": 4.0,
+  "battery_c_before": 30.6,
+  "battery_c_after": 33.0,
+  "engine": [
+    "12-07 17:30:30.940 30898 30299 I Qwen4Stream: q4_lite: dense=1790 routed=12320 row_tables=11259 available=9071 expert_cache=4864 row_window=64 MiB, output=HTP0 ubatch=64 two_wave=1",
+    "12-07 17:30:31.091 30898 30299 I Qwen4Stream: ggml-hex: Hexagon Arch version v81, DMA64 enabled",
+    "12-07 17:30:31.447 30898 30299 I Qwen4Stream: ggml-hex: HTP0 new session : session-id 0 domain-id 3 uri file:///libggml-htp-v81.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=cdsp&_session=0 handle 0xb4000078d7acc140",
+    "12-07 17:30:42.247 30898 30299 I Qwen4Stream: load_tensors:         HTP0 model buffer size =   363.75 MiB",
+    "12-07 17:32:07.170 30898 30299 I Qwen4Stream: bmoe: answer: 53 tokens at 4.0 tok/s, prompt 129 tokens prefilled in 47.2 s (3 tok/s, 5259 MiB read), context 182 tokens, experts 1144 MiB read, cache hit 77%"
+  ]
+}
