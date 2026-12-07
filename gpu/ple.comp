@@ -1,0 +1,38 @@
+#version 450
+// Four tokens reuse each load of the two packed BF16 weights. One workgroup
+// reduces a row of either projection, using FP32 accumulators throughout.
+layout(local_size_x = 64) in;
+layout(binding = 0, std430) readonly buffer Weights { uint w[]; };
+layout(binding = 1, std430) readonly buffer Inputs { uint x[]; };
+layout(binding = 2, std430) writeonly buffer Outputs { float y[]; };
+layout(push_constant) uniform Shape { uint tokens; } shape;
+shared vec4 sums[64];
+
+vec2 unpackBF16(uint bits) {
+    return uintBitsToFloat(uvec2(bits << 16, bits & 0xffff0000u));
+}
+
+void main() {
+    uint lane = gl_LocalInvocationIndex;
+    uint row = gl_WorkGroupID.x;
+    uint base = 4u * gl_WorkGroupID.y;
+    vec4 sum = vec4(0);
+    for (uint col = lane; col < 1024u; col += 64u) {
+        vec2 weight = unpackBF16(w[row * 1024u + col]);
+        for (uint t = 0u; t < min(4u, shape.tokens - base); ++t)
+            sum[t] += dot(weight, unpackBF16(x[(base+t)*1024u+col]));
+    }
+    sums[lane] = sum;
+    barrier();
+    for (uint stride = 32u; stride > 0u; stride >>= 1) {
+        if (lane < stride) sums[lane] += sums[lane + stride];
+        barrier();
+    }
+    if (lane == 0u) {
+        for (uint t = 0u; t < min(4u, shape.tokens - base); ++t) {
+            uint i = row < 8192u ? (base+t)*8192u + row :
+                     shape.tokens*8192u + (base+t)*2048u + row-8192u;
+            y[i] = sums[0][t];
+        }
+    }
+}

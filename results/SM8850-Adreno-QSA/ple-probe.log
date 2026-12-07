@@ -1,0 +1,8 @@
+q4-gpu: Adreno (TM) 840 completed PLE key+value projection, tokens=1
+q4-gpu: Adreno (TM) 840 completed PLE key+value projection, tokens=3
+PASS tokens=1 outputs=10240
+PASS tokens=3 outputs=30720
+PASS tokens=4 outputs=40960
+PASS tokens=5 outputs=51200
+PASS tokens=38 outputs=389120
+PASS tokens=64 outputs=655360

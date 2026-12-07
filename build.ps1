@@ -6,7 +6,7 @@ $cmake = Join-Path $Sdk 'cmake/3.22.1/bin/cmake.exe'
 $toolchain = Join-Path $ndk 'toolchains/llvm/prebuilt/windows-x86_64'
 $build = Join-Path $PSScriptRoot build-native
 $out = Join-Path $PSScriptRoot 'dist/arm64-v8a'
-& $cmake -S "$Harness/references/BigMoeOnEdge" -B $build -G Ninja "-DQ4_PROFILE_APK_NPU=$($ProfileApkNpu.IsPresent)" "-DCMAKE_MAKE_PROGRAM=$Sdk/cmake/3.22.1/bin/ninja.exe" `
+& $cmake -S "$Harness/references/BigMoeOnEdge" -B $build -G Ninja "-DQ4_PROFILE_APK_NPU=$($ProfileApkNpu.IsPresent)" "-DQ4_GLSLC=$ndk/shader-tools/windows-x86_64/glslc.exe" "-DCMAKE_MAKE_PROGRAM=$Sdk/cmake/3.22.1/bin/ninja.exe" `
   "-DCMAKE_TOOLCHAIN_FILE=$ndk/build/cmake/android.toolchain.cmake" "-DCMAKE_PROJECT_INCLUDE=$PSScriptRoot/qwen4.cmake" `
   -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-29 -DANDROID_STL=c++_shared -DCMAKE_BUILD_TYPE=Release `
   '-DCMAKE_CXX_STANDARD_LIBRARIES=-latomic -lm -lc++_shared' '-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-z,max-page-size=16384' `

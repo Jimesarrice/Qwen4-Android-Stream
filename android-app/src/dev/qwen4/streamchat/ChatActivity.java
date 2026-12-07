@@ -59,7 +59,7 @@ public final class ChatActivity extends Activity {
     private Button settings;
     private Button clear;
     private Button importModels;
-    private boolean npu;
+    private Engine.Mode mode;
     private boolean busy;
     private boolean generating;
 
@@ -67,7 +67,7 @@ public final class ChatActivity extends Activity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         prefs = getSharedPreferences("chat", MODE_PRIVATE);
-        npu = prefs.getBoolean("npu", false);
+        mode = Engine.Mode.fromIndex(prefs.getInt("mode", prefs.getBoolean("npu", false) ? 1 : 0));
         engine = new Engine(this);
         restoreTurns();
         buildView();
@@ -176,7 +176,7 @@ public final class ChatActivity extends Activity {
 
     private void refresh() {
         int present = models == null ? 0 : models.present();
-        if (present == 2) status.setText("35B-A3B · UD-IQ2_M · " + (npu ? "NPU 实验模式" : "CPU"));
+        if (present == 2) status.setText("35B-A3B · UD-IQ2_M · " + mode.label);
         else status.setText("首次使用需要导入两片 UD-IQ2_M 模型（" + present + "/2）");
         controls();
     }
@@ -196,10 +196,10 @@ public final class ChatActivity extends Activity {
 
     private void showSettings() {
         new AlertDialog.Builder(this).setTitle("Qwen4-35B-A3B")
-                .setSingleChoiceItems(new String[]{"CPU", "NPU 输出投影（实验）"}, npu ? 1 : 0,
+                .setSingleChoiceItems(new String[]{Engine.Mode.CPU.label, Engine.Mode.NPU.label, Engine.Mode.HYBRID.label}, mode.ordinal(),
                         (dialog, index) -> {
-                            npu = index == 1;
-                            prefs.edit().putBoolean("npu", npu).apply();
+                            mode = Engine.Mode.fromIndex(index);
+                            prefs.edit().putInt("mode", mode.ordinal()).apply();
                             engine.resetFallback();
                             engine.stop();
                             refresh();
@@ -270,11 +270,11 @@ public final class ChatActivity extends Activity {
         cancelled.set(false);
         controls();
         status.setText("正在准备推理…");
-        boolean useNpu = npu;
+        Engine.Mode requested = mode;
         worker.execute(() -> {
             String error = null;
             try {
-                engine.generate(models.first(), useNpu, cancelled, messages, this::postStatus, text ->
+                engine.generate(models.first(), requested, cancelled, messages, this::postStatus, text ->
                     runOnUiThread(() -> {
                         if (isDestroyed() || cancelled.get()) return;
                         turn.answer = text;

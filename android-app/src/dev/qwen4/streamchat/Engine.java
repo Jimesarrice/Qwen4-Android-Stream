@@ -31,6 +31,14 @@ import java.util.regex.Pattern;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 final class Engine {
+    enum Mode {
+        CPU("CPU"), NPU("NPU 输出投影"), HYBRID("GPU + NPU（实验）");
+        final String label;
+        Mode(String label) { this.label = label; }
+        static Mode fromIndex(int index) {
+            return index >= 0 && index < values().length ? values()[index] : CPU;
+        }
+    }
     private static final String TAG = "Qwen4Stream";
     private static final Pattern LISTENING =
             Pattern.compile("^bmoe-server .+ listening on http://127\\.0\\.0\\.1:(\\d+)/?$");
@@ -46,22 +54,42 @@ final class Engine {
         state = new File(context.getNoBackupFilesDir(), "engine");
     }
 
-    void generate(File model, boolean useNpu, AtomicBoolean cancelled, JSONArray messages,
+    void generate(File model, Mode requested, AtomicBoolean cancelled, JSONArray messages,
                   Consumer<String> status, Consumer<String> answer) throws Exception {
         Session running;
         try {
-            running = ready(model, useNpu && !npuFailed, cancelled, status);
+            running = ready(model, npuFailed ? Mode.CPU : requested, cancelled, status);
         } catch (IOException failure) {
-            if (!useNpu || npuFailed || cancelled.get()) throw failure;
+            if (requested == Mode.CPU || npuFailed || cancelled.get()) throw failure;
             Log.w(TAG, "HTP startup failed, using CPU", failure);
             npuFailed = true;
             stop();
             status.accept("NPU 初始化失败，正在切换 CPU");
-            running = ready(model, false, cancelled, status);
+            running = ready(model, Mode.CPU, cancelled, status);
         }
-        boolean onNpu = running.npu;
-        status.accept(onNpu ? "NPU 投影 · 正在生成" :
-                useNpu ? "CPU 回退 · 正在生成" : "CPU · 正在生成");
+        status.accept(running.backendLabel(requested) + " · 正在生成");
+        while (true) {
+            checkCancelled(cancelled);
+            try {
+                complete(running, messages, cancelled, answer);
+                status.accept(running.backendLabel(requested) + " · 就绪");
+                return;
+            } catch (HistoryTooLong e) {
+                if (messages.length() < 3 || !"user".equals(messages.getJSONObject(0).optString("role")) ||
+                        !"assistant".equals(messages.getJSONObject(1).optString("role"))) throw e;
+                messages.remove(0);
+                messages.remove(0);
+                status.accept("已缩短本轮上下文 · 正在生成");
+            }
+        }
+    }
+
+    private static final class HistoryTooLong extends IOException {
+        HistoryTooLong(String message) { super(message); }
+    }
+
+    private static void complete(Session running, JSONArray messages, AtomicBoolean cancelled,
+                                 Consumer<String> answer) throws Exception {
         JSONObject body = new JSONObject().put("model", running.modelId)
                 .put("messages", messages).put("max_tokens", 256)
                 .put("temperature", 0).put("stream", true);
@@ -80,7 +108,6 @@ final class Engine {
             if (stream(http, cancelled, answer).trim().isEmpty()) {
                 throw new IOException("模型未返回文本，可尝试换一种问法");
             }
-            status.accept(onNpu ? "NPU 投影 · 就绪" : useNpu ? "CPU 回退 · 就绪" : "CPU · 就绪");
         } finally {
             http.disconnect();
         }
@@ -97,7 +124,12 @@ final class Engine {
                 if (data.equals("[DONE]")) return text.toString();
                 JSONObject event = new JSONObject(data);
                 JSONObject error = event.optJSONObject("error");
-                if (error != null) throw new IOException(error.optString("message", "生成失败"));
+                if (error != null) {
+                    String message = error.optString("message", "生成失败");
+                    if (text.length() == 0 && "context_full".equals(error.optString("code")))
+                        throw new HistoryTooLong(message);
+                    throw new IOException(message);
+                }
                 JSONArray choices = event.optJSONArray("choices");
                 JSONObject choice = choices == null ? null : choices.optJSONObject(0);
                 JSONObject delta = choice == null ? null : choice.optJSONObject("delta");
@@ -112,11 +144,11 @@ final class Engine {
         throw new IOException("回复连接中断");
     }
 
-    private Session ready(File model, boolean npu, AtomicBoolean cancelled,
+    private Session ready(File model, Mode mode, AtomicBoolean cancelled,
                           Consumer<String> status) throws Exception {
         checkCancelled(cancelled);
         Session running = session;
-        if (running != null && running.isAlive() && running.npu == npu && running.modelId != null) {
+        if (running != null && running.isAlive() && running.mode == mode && running.modelId != null) {
             return running;
         }
         if (running != null) {
@@ -124,7 +156,8 @@ final class Engine {
             if (!running.awaitExit()) throw new IOException("上一个引擎仍在退出");
         }
         checkCancelled(cancelled);
-        status.accept(npu ? "正在加载模型与 NPU 后端…" : "正在加载模型（CPU）…");
+        boolean npu = mode != Mode.CPU;
+        status.accept("正在加载模型 · " + mode.label);
         Files.createDirectories(state.toPath());
         if (npu) prepareDsp();
         String key = UUID.randomUUID().toString();
@@ -132,10 +165,10 @@ final class Engine {
         checkCancelled(cancelled);
         if (npu) {
             NpuConnection service = new NpuConnection(context);
-            running = new Session(null, service, service.start(), key);
+            running = new Session(null, service, service.start(mode == Mode.HYBRID), key, mode);
         } else {
             Process process = startCpu(model);
-            running = new Session(process, null, process.getInputStream(), key);
+            running = new Session(process, null, process.getInputStream(), key, mode);
         }
         session = running;
         try {
@@ -205,7 +238,11 @@ final class Engine {
                 String body = readText(in, 8192);
                 try {
                     JSONObject error = new JSONObject(body).optJSONObject("error");
-                    if (error != null) throw new IOException(error.optString("message", "HTTP " + code));
+                    if (error != null) {
+                        String message = error.optString("message", "HTTP " + code);
+                        if ("context_full".equals(error.optString("code"))) throw new HistoryTooLong(message);
+                        throw new IOException(message);
+                    }
                 } catch (org.json.JSONException ignored) {
                     // The response may be a plain HTTP error.
                 }
@@ -228,25 +265,30 @@ final class Engine {
     private static final class Session {
         final Process process;
         final NpuConnection service;
-        final boolean npu;
+        final Mode mode;
+        volatile boolean gpuConfirmed;
+        String backendLabel(Mode requested) {
+            if (mode == Mode.HYBRID) return gpuConfirmed ? "GPU + NPU" : "NPU 投影";
+            return mode == Mode.CPU && requested != mode ? "CPU 回退" : mode.label;
+        }
         final String key;
         volatile int port;
         volatile String lastLog = "请检查模型与可用内存";
         String modelId;
 
-        boolean isAlive() { return npu ? service.isAlive() : process.isAlive(); }
+        boolean isAlive() { return service != null ? service.isAlive() : process.isAlive(); }
         void stop() {
-            if (npu) service.close();
+            if (service != null) service.close();
             else process.destroyForcibly();
         }
         boolean awaitExit() throws InterruptedException {
-            return npu ? service.exited.await(2, TimeUnit.SECONDS) : process.waitFor(2, TimeUnit.SECONDS);
+            return service != null ? service.exited.await(2, TimeUnit.SECONDS) : process.waitFor(2, TimeUnit.SECONDS);
         }
 
-        Session(Process process, NpuConnection service, InputStream output, String key) {
+        Session(Process process, NpuConnection service, InputStream output, String key, Mode mode) {
             this.process = process;
             this.service = service;
-            this.npu = service != null;
+            this.mode = mode;
             this.key = key;
             Thread reader = new Thread(() -> {
                 try (BufferedReader log = new BufferedReader(new InputStreamReader(output, UTF_8))) {
@@ -255,7 +297,9 @@ final class Engine {
                         Matcher match = LISTENING.matcher(line);
                         boolean listening = match.matches();
                         if (listening) port = Integer.parseInt(match.group(1));
-                        if (listening || line.startsWith("q4_lite:") || line.contains("HTP0")
+                        if (line.startsWith("q4-gpu:")) gpuConfirmed = line.contains("completed PLE") ||
+                                (gpuConfirmed && !line.contains("CPU"));
+                        if (listening || line.startsWith("q4-gpu:") || line.startsWith("q4_lite:") || line.contains("HTP0")
                                 || line.contains("load_backend:") || line.contains("ggml-hex:")
                                 || line.contains("answer:") || line.startsWith("qwen4-stream:")) {
                             Log.i(TAG, line);

@@ -1,0 +1,27 @@
+{
+  "prompt": "Reply only with the number: 17 plus 25.",
+  "max_tokens": 12,
+  "text": "42",
+  "reasoning": "",
+  "usage": {
+    "prompt_tokens": 37,
+    "completion_tokens": 2,
+    "total_tokens": 39,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "ttft_s": 9.278,
+  "elapsed_s": 9.62,
+  "approx_stream_tok_s": 3.29,
+  "engine": [
+    "load_tensors:         HTP0 model buffer size =   363.75 MiB",
+    "q4-qsa: causal mask covers all 2048 cells (indexer top_k=2048)",
+    "q4-gpu: verified 7 sampled BF16 outputs, max absolute error 1.1920929e-07",
+    "q4-gpu: Adreno (TM) 840 completed PLE key+value projection, tokens=1",
+    "q4-gpu: verified 259 sampled BF16 outputs, max absolute error 2.682209e-07",
+    "q4-gpu: Adreno (TM) 840 completed PLE key+value projection, tokens=37",
+    "ggml-hex: HTP0 profile-op MUL_MAT|output.weight x result_norm -> result_output|2048:248320 x 2048:1 -> 248320:1|q5_K x f32 -> f32|176:1408 x 4:8192 -> 4:993280|hvx-tiled nhvx 8 vtcm 7366656|usec 7288 cycles 10075511 start 255989178 mhz 1382.5",
+    "ggml-hex: HTP0 profile-op MUL_MAT|output.weight x result_norm -> result_output|2048:248320 x 2048:1 -> 248320:1|q5_K x f32 -> f32|176:1408 x 4:8192 -> 4:993280|hvx-tiled nhvx 8 vtcm 7366656|usec 7306 cycles 10100222 start 270937082 mhz 1382.5"
+  ]
+}

@@ -35,8 +35,42 @@ function(qwen4_customize)
                "tokenizer_pre == \"qwen35\" || tokenizer_pre == \"qwen4\") {\n                ignore_merges = tokenizer_pre == \"qwen4\";\n                pre_type = LLAMA_VOCAB_PRE_TYPE_QWEN35;")
     q4_overlay("llama-vocab.cpp" "${CMAKE_BINARY_DIR}/llama-vocab.cpp")
 
-    # PLE computes 8 bigram and 8 trigram head indices per token. Keep the row-ID
-    # buffer with the reusable graph input. Extend the bigram XOR for the trigram.
+    set(gpu "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/gpu")
+    set(shader "${CMAKE_BINARY_DIR}/ple.spv.inc")
+    add_custom_command(OUTPUT "${shader}"
+        COMMAND "${Q4_GLSLC}" --target-env=vulkan1.0 -O -mfmt=num -o "${shader}" "${gpu}/ple.comp"
+        DEPENDS "${gpu}/ple.comp" VERBATIM)
+    add_custom_target(q4-ple-shader DEPENDS "${shader}")
+    add_dependencies(llama q4-ple-shader)
+    target_sources(llama PRIVATE "${gpu}/ple-vulkan.cpp")
+    set_source_files_properties("${gpu}/ple-vulkan.cpp" TARGET_DIRECTORY llama PROPERTIES SKIP_UNITY_BUILD_INCLUSION ON)
+    target_include_directories(llama PRIVATE "${gpu}" "${CMAKE_BINARY_DIR}" "${src}")
+    target_link_libraries(llama PRIVATE vulkan)
+    add_executable(q4-ple-probe EXCLUDE_FROM_ALL "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/tests/ple_gpu_probe.cpp" "${gpu}/ple-vulkan.cpp")
+    add_dependencies(q4-ple-probe q4-ple-shader)
+    target_include_directories(q4-ple-probe PRIVATE "${gpu}" "${CMAKE_BINARY_DIR}")
+    target_link_libraries(q4-ple-probe PRIVATE ggml-base vulkan)
+    set(input "${src}/llama-model.cpp")
+    file(READ "${input}" text)
+    q4_replace("#include \"models/models.h\"" "#include \"qwen4-model.hpp\"")
+    q4_replace("new llama_model_qwen4exp(params)" "new qwen4_android_model(params)")
+    q4_replace("if (arch == LLM_ARCH_QWEN4EXP && hparams.indexer_head_size > 0) {"
+               [=[// At most top_k visible cells: QSA keeps every complete pool and the
+                        // incomplete tail. The ordinary causal mask selects the same cells.
+                        const bool full_window_qsa = arch == LLM_ARCH_QWEN4EXP &&
+                            getenv("Q4_GPU_PLE") && !getenv("Q4_FULL_QSA") &&
+                            cparams.n_seq_max == 1 && cparams.causal_attn &&
+                            params.ctx_type != LLAMA_CONTEXT_TYPE_MTP && hparams.swa_type == LLAMA_SWA_TYPE_NONE &&
+                            cparams.n_ctx_seq > 0 && cparams.n_ctx_seq <= hparams.indexer_top_k &&
+                            hparams.indexer_kpool > 1 && hparams.indexer_kpool_select_tail;
+                        if (full_window_qsa) {
+                            LLAMA_LOG_INFO("q4-qsa: causal mask covers all %u cells (indexer top_k=%u)\n",
+                                           cparams.n_ctx_seq, hparams.indexer_top_k);
+                        }
+                        if (arch == LLM_ARCH_QWEN4EXP && hparams.indexer_head_size > 0 && !full_window_qsa) {]=])
+    q4_overlay("llama-model.cpp" "${CMAKE_BINARY_DIR}/q4-model.cpp")
+
+    # PLE reuses the row-ID buffer and the bigram XOR for each trigram.
     set(input "${src}/models/qwen4exp.cpp")
     file(READ "${input}" text)
     q4_replace("std::vector<llama_token> prev;" "std::vector<llama_token> prev;\n    std::vector<int32_t> idx;")
@@ -44,6 +78,8 @@ function(qwen4_customize)
     q4_replace("std::vector<int64_t> ctx(n_gram);" "std::array<int64_t, LLAMA_MAX_PLE_NGRAM> ctx;")
     q4_replace("for (int64_t n = 2; n <= n_gram; ++n) {\n            uint64_t mixed = (uint64_t) ctx[0] * hparams.ple_layer_multipliers[0];\n            for (int64_t j = 1; j < n; ++j) {\n                mixed ^= (uint64_t) ctx[j] * hparams.ple_layer_multipliers[j];\n            }"
                "uint64_t mixed = (uint64_t) ctx[0] * hparams.ple_layer_multipliers[0];\n        for (int64_t n = 2; n <= n_gram; ++n) {\n            mixed ^= (uint64_t) ctx[n - 1] * hparams.ple_layer_multipliers[n - 1];")
+    q4_replace("#include \"models.h\"" "#include \"qwen4-model.hpp\"")
+    q4_replace("ggml_tensor * key   = build_lora_mm(model.layers[il].ple_key,   emb);\n    ggml_tensor * value = build_lora_mm(model.layers[il].ple_value, emb);" "#include \"ple-graph.inc\"")
     target_include_directories(llama PRIVATE "${src}/models")
     q4_overlay("${input}" "${CMAKE_BINARY_DIR}/qwen4exp.cpp")
 

@@ -1,5 +1,5 @@
 param(
-    [Parameter(Mandatory, Position=0)][ValidateSet('install','plan','serve','baseline','npu','npu-wide','stop')][string]$Action,
+    [Parameter(Mandatory, Position=0)][ValidateSet('install','plan','serve','baseline','npu','npu-wide','hybrid','stop')][string]$Action,
     [string]$Sdk = $env:ANDROID_HOME,
     [string]$Models = (Join-Path $PSScriptRoot 'models')
 )
@@ -39,7 +39,7 @@ if ($Action -eq 'install') {
     Invoke-Adb shell ('for p in $(pidof libbmoe-server.so); do if [ "$(readlink /proc/$p/exe)" = ' + "$remote/libbmoe-server.so" + ' ]; then kill "$p"; fi; done')
 } else {
     $command = if ($Action -eq 'plan') { 'plan' } else { 'serve' }
-    $flag = if ($Action -eq 'baseline') { ' --baseline' } elseif ($Action -in 'npu','npu-wide') { " --$Action" } else { '' }
+    $flag = if ($Action -eq 'baseline') { ' --baseline' } elseif ($Action -in 'npu','npu-wide','hybrid') { " --$Action" } else { '' }
     Invoke-Adb shell "cd $remote && export LD_LIBRARY_PATH=$remote && exec ./qwen4-stream $command models/$first$flag"
 }
 

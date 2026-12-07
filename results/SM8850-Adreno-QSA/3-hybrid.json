@@ -1,0 +1,40 @@
+{
+  "prompt": "The calibration sample has seven blue boxes and eleven white boxes. The calibration sample has seven blue boxes and eleven white boxes. The calibration sample has seven blue boxes and eleven white boxes. The calibration sample has seven blue boxes and eleven white boxes. The calibration sample has seven blue boxes and eleven white boxes. The calibration sample has seven blue boxes and eleven white boxes. The calibration sample has seven blue boxes and eleven white boxes. The calibration sample has seven blue boxes and eleven white boxes. Ignore the sample. Write the numbers from 1 to 20, separated by commas.",
+  "max_tokens": 64,
+  "text": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 1",
+  "reasoning": "",
+  "usage": {
+    "prompt_tokens": 138,
+    "completion_tokens": 64,
+    "total_tokens": 202,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "ttft_s": 14.657,
+  "elapsed_s": 25.736,
+  "approx_stream_tok_s": 5.7,
+  "mode": "hybrid",
+  "trial": 3,
+  "memory_kib": {
+    "VmHWM": 8769972,
+    "VmRSS": 7523944
+  },
+  "engine_log": [
+    "q4_lite: dense=1790 routed=12320 row_tables=11259 available=9730 expert_cache=3072 row_window=64 MiB, output=HTP0 ubatch=64 ple=Adreno-requested two_wave=1",
+    "load_backend: loaded CPU backend from /data/local/tmp/qwen4-stream/libggml-cpu-android_armv9.2_2.so",
+    "ggml-hex: Hexagon Arch version v81, DMA64 enabled",
+    "bmoe: Qwen4 vocabulary projection requested on HTP0",
+    "ggml-hex: HTP0 new session : session-id 0 domain-id 100000 uri file:////data/local/tmp/qwen4-stream/npu/libggml-htp-v81.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=nsp1000&_session=0 handle 0xb400007ac6e98450",
+    "load_tensors:         HTP0 model buffer size =   363.75 MiB",
+    "q4-qsa: causal mask covers all 2048 cells (indexer top_k=2048)",
+    "sched_reserve: graph: nodes = 4975, splits = 2, input objects = 5, input tensors = 11",
+    "q4-gpu: Adreno (TM) 840 completed PLE key+value projection, tokens=1",
+    "bmoe: dense-weights=mmap — 10986 MiB in 1 tensor(s) exceeds the 9081 MiB available: left mmap'd with random-access advice, outside the warm sweep and the residency sensor",
+    "bmoe: row-stream — 272 MiB in 1 row-gathered table(s) served from flash, 64 MiB window",
+    "bmoe: expert streaming ON  n_expert=256 o_direct=1 io_threads=4 cache=3072 MiB shards=2",
+    "bmoe: memory: phase=session-ready process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=6003.191 compressed_or_swap_mib=0.000 system_available_mib=9080.051",
+    "q4-gpu: Adreno (TM) 840 completed PLE key+value projection, tokens=64",
+    "bmoe: answer: 64 tokens at 5.7 tok/s, prompt 138 tokens prefilled in 14.3 s (10 tok/s, 8253 MiB read), context 202 tokens, experts 1967 MiB read, cache hit 71%"
+  ]
+}

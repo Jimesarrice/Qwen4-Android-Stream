@@ -105,10 +105,11 @@ static int run_engine(int argc, char **argv, const char *service_libs = nullptr)
             std::to_string(getppid()) != parent)
             throw std::runtime_error("App process unavailable");
     }
-    if (argc < 3 || argc > 4) throw std::runtime_error("Usage: qwen4-stream plan|serve FIRST.gguf [--baseline|--npu|--npu-wide]");
+    if (argc < 3 || argc > 4) throw std::runtime_error("Usage: qwen4-stream plan|serve FIRST.gguf [--baseline|--npu|--npu-wide|--hybrid]");
     std::string mode = argv[1];
     bool baseline = argc == 4 && std::string(argv[3]) == "--baseline";
-    bool wide = argc == 4 && std::string(argv[3]) == "--npu-wide";
+    bool gpu = argc == 4 && std::string(argv[3]) == "--hybrid";
+    bool wide = gpu || (argc == 4 && std::string(argv[3]) == "--npu-wide");
     bool npu = wide || (argc == 4 && std::string(argv[3]) == "--npu");
     if ((argc == 4 && !baseline && !npu) || (mode != "plan" && mode != "serve")) throw std::runtime_error("Invalid option");
     auto model = fs::canonical(argv[2]);
@@ -117,17 +118,26 @@ static int run_engine(int argc, char **argv, const char *service_libs = nullptr)
     // Reserve space for Android, the recurrent state, attention KV and scratch buffers.
     const int row_window = 64;
     const int ubatch = wide ? 64 : 16;
-    auto spare = avail - static_cast<int64_t>((w.dense + MiB-1)/MiB) - 2304 - row_window;
+    auto spare = avail - static_cast<int64_t>((w.dense + MiB-1)/MiB) - 2304 - row_window - (gpu ? 64 : 0);
     int cache = (baseline || spare < 1500) ? 0 : static_cast<int>(std::min<int64_t>(spare / 128 * 128, 5120));
+    if (const char *cap = getenv("Q4_CACHE_CAP_MIB")) {
+        size_t end = 0;
+        int limit = std::stoi(cap, &end);
+        if (end != strlen(cap) || limit < 0 || limit > 5120)
+            throw std::runtime_error("Q4_CACHE_CAP_MIB must be between 0 and 5120");
+        cache = std::min(cache, limit);
+    }
     if (cache < 1500) cache = 0;
     std::cerr << "q4_lite: dense=" << w.dense/MiB << " routed=" << w.expert/MiB << " row_tables=" << w.rows/MiB
               << " available=" << avail << " expert_cache=" << cache << " row_window=" << (baseline ? 0 : row_window)
               << " MiB, output=" << (npu ? "HTP0" : "CPU") << " ubatch=" << ubatch
-              << " two_wave=" << (wide && cache > 0) << "\n";
+              << " ple=" << (gpu ? "Adreno-requested" : "CPU") << " two_wave=" << (wide && cache > 0) << "\n";
     if (mode == "plan") return 0;
     if (spare < 0) throw std::runtime_error("Insufficient available memory for dense weights and working buffers");
     auto bin = service_libs ? fs::canonical(service_libs) : fs::canonical("/proc/self/exe").parent_path();
     auto state = app_dir ? fs::canonical(app_dir) : bin / "state";
+    if (gpu) setenv("Q4_GPU_PLE", "1", 1);
+    else unsetenv("Q4_GPU_PLE");
     unsetenv("Q4_HTP_MODULE");
     if (npu) {
         auto drivers = app_dir ? state / "dsp" : bin / "npu";
@@ -166,7 +176,7 @@ static int run_engine(int argc, char **argv, const char *service_libs = nullptr)
 #ifdef Q4_ANDROID_SERVICE
 extern "C" JNIEXPORT void JNICALL
 Java_dev_qwen4_streamchat_NpuService_serve(JNIEnv *env, jclass, jstring libs, jstring state,
-                                           jstring model, jint log_fd) {
+                                           jstring model, jint log_fd, jboolean gpu) {
     if (dup2(log_fd, STDOUT_FILENO) == -1 || dup2(log_fd, STDERR_FILENO) == -1) return;
     const char *dir = env->GetStringUTFChars(libs, nullptr);
     const char *data = env->GetStringUTFChars(state, nullptr);
@@ -177,8 +187,8 @@ Java_dev_qwen4_streamchat_NpuService_serve(JNIEnv *env, jclass, jstring libs, js
     setenv("GGML_HEXAGON_PROFILE", "1", 1);
 #endif
     std::string path(file);
-    char name[] = "qwen4-stream", command[] = "serve", mode[] = "--npu-wide";
-    char *argv[] = {name, command, path.data(), mode};
+    char name[] = "qwen4-stream", command[] = "serve", npu_mode[] = "--npu-wide", hybrid_mode[] = "--hybrid";
+    char *argv[] = {name, command, path.data(), gpu ? hybrid_mode : npu_mode};
     run_engine(4, argv, dir);
     env->ReleaseStringUTFChars(model, file);
     env->ReleaseStringUTFChars(state, data);

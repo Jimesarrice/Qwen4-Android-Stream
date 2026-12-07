@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "device": "SM8850",
+  "prompt": "Reply only with the number: 29 plus 13.",
+  "answer": "42",
+  "status": "GPU + NPU · 就绪",
+  "engine": [
+    "q4_lite: dense=1790 routed=12320 row_tables=11259 available=8837 expert_cache=4608 row_window=64 MiB, output=HTP0 ubatch=64 ple=Adreno-requested two_wave=1",
+    "load_tensors:         HTP0 model buffer size =   363.75 MiB",
+    "q4-gpu: Adreno (TM) 840 completed PLE key+value projection, tokens=1",
+    "q4-gpu: Adreno (TM) 840 completed PLE key+value projection, tokens=64",
+    "bmoe: answer: 2 tokens at 1.6 tok/s, prompt 2038 tokens prefilled in 228.9 s (9 tok/s, 42335 MiB read), context 2040 tokens, experts 264 MiB read, cache hit 54%"
+  ]
+}

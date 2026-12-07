@@ -17,7 +17,7 @@ public final class NpuService extends Service {
     static final String INTERFACE = "dev.qwen4.streamchat.NpuService";
     static final int START = IBinder.FIRST_CALL_TRANSACTION;
     private final AtomicBoolean started = new AtomicBoolean();
-    private static native void serve(String libs, String state, String model, int logFd);
+    private static native void serve(String libs, String state, String model, int logFd, boolean gpu);
 
     private final Binder binder = new Binder() {
         @Override
@@ -27,12 +27,13 @@ public final class NpuService extends Service {
             data.enforceInterface(INTERFACE);
             if (!started.compareAndSet(false, true)) throw new IllegalStateException("引擎已经启动");
             ParcelFileDescriptor output = ParcelFileDescriptor.CREATOR.createFromParcel(data);
+            boolean gpu = data.readInt() != 0;
             new Thread(() -> {
                 try (ParcelFileDescriptor log = output) {
                     System.loadLibrary("qwen4-service");
                     serve(getApplicationInfo().nativeLibraryDir,
                             new File(getNoBackupFilesDir(), "engine").getPath(),
-                            new Models(NpuService.this).first().getPath(), log.getFd());
+                            new Models(NpuService.this).first().getPath(), log.getFd(), gpu);
                 } catch (Exception | LinkageError e) {
                     Log.e("Qwen4Stream", "NPU service failed", e);
                 } finally {

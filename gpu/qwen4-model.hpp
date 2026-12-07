@@ -1,0 +1,12 @@
+#pragma once
+#include "models/models.h"
+#include "ple-vulkan.hpp"
+#include <mutex>
+
+// Keep immutable GPU weights across prompt and decode graphs, and drop them
+// when the backing model is unloaded or replaced.
+struct qwen4_android_model final : llama_model_qwen4exp {
+    using llama_model_qwen4exp::llama_model_qwen4exp;
+    mutable std::once_flag gpu_init;
+    mutable std::shared_ptr<PleVulkan> ple_gpu;
+};

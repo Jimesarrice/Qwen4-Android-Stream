@@ -47,7 +47,7 @@ python fetch_model.py
 
 启动时从 `/proc/meminfo` 读取 `MemAvailable`，扣除当前量化的稠密权重估算、2304 MiB 系统及计算余量和 64 MiB 行窗口，按 128 MiB 向下取整。专家缓存上限为 5120 MiB，低于引擎的 1500 MiB 门槛时切换为共享槽位。设置 4 个计算线程、4 个 I/O 通道和 16 token 预填充微批。缓存预算是启动估值，RSS 高水位和当前可用内存可因文件页缓存、其他应用及 Android 回收策略而波动。
 
-运行范围为双分片文本 GGUF 和单会话。默认使用 CPU，在 Hexagon 实验模式下可将输出投影交给 HTP。`.strata` 原生量化、视觉、MTP、Loop 适配器和 Adreno 尚未验证。
+运行范围为双分片文本 GGUF 和单会话。默认使用 CPU，在 Hexagon 实验模式下可将输出投影交给 HTP。Adreno 混合模式见下文。`.strata` 原生量化、视觉、MTP 和 Loop 适配器尚待验证。
 
 ## 复测
 
@@ -115,6 +115,25 @@ python compare.py results/my-end-to-end --adb $adb --combined --tokens 96 --prom
 32-token 短答中，单独卸载输出投影后，平均解码吞吐提高 13.5%，请求总耗时增加 0.76 秒。96-token 对照使用 44-token 提示，要求输出逗号分隔的数字序列。四轮均生成到 96-token 上限，文本逐字一致。宽批 NPU 的平均解码吞吐提高 10.9%，平均总耗时缩短 2.81 秒（9.5%）。引擎记录的解码阶段专家读取量从平均 2280 MiB 降至 1465 MiB。此组同时改变输出投影位置、微批大小和读取调度，无法单独量化三项改动各自的贡献。
 
 四轮的总耗时依次为 CPU 29.53、NPU 宽批 30.35、NPU 宽批 23.38、CPU 29.83 秒。NPU 有一轮慢于两轮 CPU。三组对照中，每组返回的文本均一致。此结果覆盖单台 SM8850 的短提示及至多 96 个输出 token；长提示、持续发热、能耗与骁龙 8 Gen 2 的表现仍待实测。原始记录按表格顺序位于 `results/SM8850-HTP-ABBA/`、`results/SM8850-HTP-wide-ABBA/` 和 `results/SM8850-HTP-combined-96/`。
+
+## Adreno、Hexagon 与 CPU 混合推理
+
+在 App 的「模型」菜单选择「GPU + NPU（实验）」，或通过 ADB 执行 `./device.ps1 hybrid`。上下文为 2,048 token，预填充微批上限为 64。服务继续按 top-8 路由在 CPU 上从 GGUF 读取专家，Hexagon 执行最终词表投影。
+
+这个量化版本的第 1 号块（按零起始编号）包含两组使用相同输入的 PLE 投影。Vulkan 计算着色器将 2,048 → 8,192 的 key 投影和 2,048 → 2,048 的 value 投影合并为一次调度，每组权重最多供四个 token 复用。GPU 缓存两组原始 BF16 权重（共 40 MiB），用 FP32 累加。CPU 继续按需从第二个 GGUF 分片读取 PLE 哈希行。驱动初始化失败时使用框架的原投影路径。日志中的 `q4-gpu: ... completed PLE` 表示 GPU 已执行且结果已读回。
+
+此 GGUF 的 QSA 索引预算也是 2,048。在单序列因果文本推理且预算覆盖整个窗口时，所有可见池和尾部 token 都会入选。混合模式直接使用因果掩码，跳过索引器 KV 缓存、池评分和 top-k 选取。窗口大于预算时仍执行原索引算法。适配在构建时应用到 BigMoeOnEdge 所用 llama.cpp 的模型工厂、上下文创建和 Qwen4 计算图。着色器随 NDK 构建，由引擎直接调用系统 Vulkan。
+
+```powershell
+.\build.ps1
+.\device.ps1 install
+.\device.ps1 hybrid
+# 先停止服务，再跑四轮对照
+.\device.ps1 stop
+python compare.py results/my-hybrid --hybrid --cache-mib 3072 --tokens 64 --adb "$env:ANDROID_HOME/platform-tools/adb.exe"
+```
+
+`--projection-only` 保留原 QSA 索引器，用于单独测量 GPU 投影。原始数据见 [PLE 投影对照](results/SM8850-Adreno-PLE) 和 [PLE 与短窗口 QSA 组合对照](results/SM8850-Adreno-QSA/README.md)。
 
 ## 许可证
 
