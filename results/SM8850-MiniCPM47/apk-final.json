@@ -1,0 +1,12 @@
+{
+  "device": "SM8850",
+  "apk_sha256": "B3620E9E50088CCD521CBCAC8016E34015304F294396D3732637586BD0C96483",
+  "image": "168x168 RGB(255,128,0) selected via Android file picker",
+  "response": "Orange",
+  "log": [
+    "12-08 21:40:46.075  1324 18170 I Qwen4Stream: minicpm_v47: dense=1113 routed=12480 row_tables=208 available=8823 expert_cache=3328 row_window=64 MiB, output=HTP0 ubatch=128 ple=CPU two_wave=1 prefetch=off",
+    "12-08 21:40:53.194  1324 18170 I Qwen4Stream: load_tensors:         HTP0 model buffer size =   424.10 MiB",
+    "12-08 21:42:25.561  1324 18170 I Qwen4Stream: bmoe: image: 65 tokens encoded in 52.3 s",
+    "12-08 21:42:49.749  1324 18170 I Qwen4Stream: bmoe: answer: 1 tokens at 2.7 tok/s, prompt 122 tokens prefilled in 94.2 s (1 tok/s, 8984 MiB read), context 123 tokens, experts 177 MiB read, cache hit 19%"
+  ]
+}

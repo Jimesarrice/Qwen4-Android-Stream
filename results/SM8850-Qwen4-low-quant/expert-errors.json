@@ -1,0 +1,98 @@
+[
+  {
+    "model": "Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf",
+    "layer": 3,
+    "expert": 158,
+    "rows": 32,
+    "types": [
+      "IQ2_S",
+      "IQ2_S",
+      "IQ3_XXS"
+    ],
+    "relative_l2": 0.2771383821964264
+  },
+  {
+    "model": "Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf",
+    "layer": 18,
+    "expert": 24,
+    "rows": 32,
+    "types": [
+      "IQ3_XXS",
+      "IQ3_XXS",
+      "IQ3_S"
+    ],
+    "relative_l2": 0.2319570779800415
+  },
+  {
+    "model": "Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "layer": 3,
+    "expert": 158,
+    "rows": 32,
+    "types": [
+      "IQ2_XXS",
+      "IQ2_XXS",
+      "IQ2_XS"
+    ],
+    "relative_l2": 0.40709415078163147
+  },
+  {
+    "model": "Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "layer": 18,
+    "expert": 24,
+    "rows": 32,
+    "types": [
+      "IQ2_XXS",
+      "IQ2_XXS",
+      "IQ2_XS"
+    ],
+    "relative_l2": 0.4617694616317749
+  },
+  {
+    "model": "Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf",
+    "layer": 3,
+    "expert": 158,
+    "rows": 32,
+    "types": [
+      "IQ1_M",
+      "IQ1_M",
+      "IQ2_XXS"
+    ],
+    "relative_l2": 0.5078608989715576
+  },
+  {
+    "model": "Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf",
+    "layer": 18,
+    "expert": 24,
+    "rows": 32,
+    "types": [
+      "IQ2_XXS",
+      "IQ2_XXS",
+      "IQ2_XS"
+    ],
+    "relative_l2": 0.4618764817714691
+  },
+  {
+    "model": "Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+    "layer": 3,
+    "expert": 158,
+    "rows": 32,
+    "types": [
+      "IQ1_S",
+      "IQ1_S",
+      "IQ2_XXS"
+    ],
+    "relative_l2": 0.5276029109954834
+  },
+  {
+    "model": "Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+    "layer": 18,
+    "expert": 24,
+    "rows": 32,
+    "types": [
+      "IQ1_S",
+      "IQ1_S",
+      "IQ2_XXS"
+    ],
+    "relative_l2": 0.580801784992218
+  }
+]

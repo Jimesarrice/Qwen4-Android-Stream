@@ -1,0 +1,14 @@
+[
+  {
+    "Path": "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+    "Size": 9752076384,
+    "Sha256": "4356054864a5999aabbf931e13198f0c05bc3e9a65f95ab625caa412a2ce25ee",
+    "Revision": "294ca79bf6aa31757eff9dd25b8598100f86d8a9"
+  },
+  {
+    "Path": "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf",
+    "Size": 11520258240,
+    "Sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+    "Revision": "0cf55b45d14d0748b18b60b317acef3f8acf6091"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "device": "SM8850",
+  "apk_sha256": "CB89C8928DCF865AA3EACA7AC090427865BD921CA4E4D25CF33A9440234BAF44",
+  "prompt": "Reply only with the number: 31 plus 12.",
+  "answer": "43",
+  "status": "GPU + NPU · 微批 128 · 就绪",
+  "engine_log": [
+    "q4_lite: dense=1790 routed=12320 row_tables=11259 available=8736 expert_cache=3968 row_window=64 MiB, output=HTP0 ubatch=128 ple=Adreno-requested two_wave=1",
+    "load_tensors:         HTP0 model buffer size =   363.75 MiB",
+    "q4-gpu: Adreno (TM) 840 completed PLE key+value projection, tokens=1",
+    "q4-gpu: Adreno (TM) 840 completed PLE key+value projection, tokens=128",
+    "bmoe: answer: 2 tokens at 0.8 tok/s, prompt 2038 tokens prefilled in 225.7 s (9 tok/s, 38498 MiB read), context 2040 tokens, experts 379 MiB read, cache hit 35%"
+  ]
+}

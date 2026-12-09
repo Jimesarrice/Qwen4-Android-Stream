@@ -1,0 +1,16 @@
+[
+  {
+    "Path": "MiniCPM-V-4_7-35B-A3B-IQ3_XS.gguf",
+    "Revision": "5fcbaa6634a98f5c8c52cd199ca93682cfaedb28",
+    "Size": 14483689408,
+    "Sha256": "a01df9378ee4c53ad2f7c2fda93bb2e2ece8a40112a81687b204717ed8896d32",
+    "Repository": "OpenBMB/MiniCPM-V-4.7-35B-A3B-gguf"
+  },
+  {
+    "Path": "mmproj-model-f16.gguf",
+    "Revision": "34ee05912b63ba7c712b32b35211cb528c9f8753",
+    "Size": 1119575840,
+    "Sha256": "bff3b688e14c300eca273092c37c50a0ddfcc2054e079af1a0480edeed5d20f1",
+    "Repository": "OpenBMB/MiniCPM-V-4.7-35B-A3B-gguf"
+  }
+]

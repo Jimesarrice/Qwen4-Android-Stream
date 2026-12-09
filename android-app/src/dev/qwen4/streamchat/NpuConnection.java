@@ -24,7 +24,7 @@ final class NpuConnection implements ServiceConnection {
 
     NpuConnection(Context context) { this.context = context; }
 
-    InputStream start(boolean gpu) throws IOException {
+    InputStream start(int gpuBatch, boolean minicpm) throws IOException {
         if (!context.bindService(new Intent(context, NpuService.class), this, Context.BIND_AUTO_CREATE))
             throw new IOException("无法绑定 NPU 服务");
         try {
@@ -37,7 +37,8 @@ final class NpuConnection implements ServiceConnection {
                 try {
                     request.writeInterfaceToken(NpuService.INTERFACE);
                     writer.writeToParcel(request, 0);
-                    request.writeInt(gpu ? 1 : 0);
+                    request.writeInt(gpuBatch);
+                    request.writeInt(minicpm ? 1 : 0);
                     if (!binder.transact(NpuService.START, request, reply, 0))
                         throw new IOException("NPU 服务启动失败");
                     reply.readException();

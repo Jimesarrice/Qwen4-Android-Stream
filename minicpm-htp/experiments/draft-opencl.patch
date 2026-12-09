@@ -1,0 +1,44 @@
+--- a/ggml/src/ggml-opencl/ggml-opencl.cpp
++++ b/ggml/src/ggml-opencl/ggml-opencl.cpp
+@@ -4801,4 +4801,9 @@
+ 
+         bool ok = ggml_cl_compute_forward(backend, node);
++        static thread_local unsigned traced_matmuls = 0;
++        if (ok && node->op == GGML_OP_MUL_MAT && traced_matmuls < 3) {
++            ++traced_matmuls;
++            fprintf(stderr, "hybrid OpenCL matmul executed %s\n", node->name);
++        }
+         if (!ok) {
+             GGML_LOG_ERROR("%s: error: op not supported %s (%s)\n", __func__, node->name, ggml_op_name(node->op));
+@@ -7782,5 +7787,5 @@
+     /* .get_alignment       = */ ggml_backend_opencl_buffer_type_get_alignment,
+     /* .get_max_size        = */ ggml_backend_opencl_buffer_type_get_max_size,
+-    /* .get_alloc_size      = */ ggml_backend_opencl_buffer_type_get_alloc_size,
++    /* .get_alloc_size      = */ nullptr,
+     /* .get_alloc_size_n    = */ NULL,
+     /* .is_host             = */ NULL,
+--- a/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp
++++ b/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp
+@@ -326,4 +326,22 @@
+             p.speculative.draft.n_gpu_layers = 99;
+             p.speculative.draft.devices = p.devices;
++            if (const char * lib = getenv("MINICPM_DRAFT_OPENCL")) {
++                auto reg = ggml_backend_load(lib);
++                if (!reg || ggml_backend_reg_dev_count(reg) < 1) throw std::runtime_error("Adreno unavailable");
++                auto dev = ggml_backend_reg_dev_get(reg, 0);
++                static auto early = ggml_backend_dev_init(dev, nullptr);
++                if (!early) throw std::runtime_error("OpenCL init failed");
++                fprintf(stderr, "hybrid: draft on %s %s\n", ggml_backend_dev_name(dev), ggml_backend_dev_description(dev));
++                p.speculative.draft.devices = {dev, htp0};
++                if (htp1) p.speculative.draft.devices.push_back(htp1);
++                p.speculative.draft.devices.push_back(nullptr);
++                const char *subset = getenv("MINICPM_CL_SUBSET");
++                if (subset) {
++                    p.speculative.draft.devices = p.devices;
++                    p.speculative.draft.devices.insert(p.speculative.draft.devices.end() - 1, dev);
++                }
++                p.speculative.draft.tensor_buft_overrides = {{subset ? subset : "blk[.].*", ggml_backend_dev_buffer_type(dev)}, {nullptr, nullptr}};
++            }
++
+             // DSpark keeps the memory-config value; DFlash defaults to n_max=5.
+             // Measured on vivo (Qwen3.5-35B-A3B Q2_K, same prompt, chat template,

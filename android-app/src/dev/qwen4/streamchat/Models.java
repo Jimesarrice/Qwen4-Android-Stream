@@ -22,12 +22,16 @@ final class Models {
     private final Context context;
     private final File directory;
     private final JSONArray manifest;
+    final boolean minicpm;
 
-    Models(Context context) throws Exception {
+    Models(Context context, boolean minicpm) throws Exception {
+        this.minicpm = minicpm;
         this.context = context.getApplicationContext();
-        directory = context.getExternalFilesDir("models");
-        if (directory == null) throw new IOException("手机存储暂不可用");
-        try (InputStream in = context.getAssets().open("model.json")) {
+        File root = context.getExternalFilesDir("models");
+        if (root == null) throw new IOException("手机存储暂不可用");
+        directory = minicpm ? new File(root, "minicpm") : root;
+        Files.createDirectories(directory.toPath());
+        try (InputStream in = context.getAssets().open(minicpm ? "minicpm.json" : "model.json")) {
             manifest = new JSONArray(Engine.readText(in, 8192));
         }
     }
@@ -66,7 +70,7 @@ final class Models {
                     break;
                 }
             }
-            if (shard == null) throw new IOException("请选择原始文件名的 UD-IQ2_M GGUF 分片");
+            if (shard == null) throw new IOException("所选文件与当前模型清单不匹配：" + name);
             copy(uri, shard, progress);
         }
     }

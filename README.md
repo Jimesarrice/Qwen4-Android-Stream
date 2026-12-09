@@ -4,6 +4,14 @@ Android arm64 原生服务，目标是骁龙 8 Gen 2 及后续旗舰、标称 16
 
 ## 在本工作区运行
 
+Qwen4-35B-A3B 的真机解码目标为 **8 token/s**（平均 125 ms/token）。测速分开记录预填充、首段和解码；启用原生 MTP 时，解码指标包含起草时间。[SM8850 路线验证](results/SM8850-Qwen4-decode8/README.md)
+
+SM8850 真机上，实验构建使用 UD-IQ1_M 和整数归约内核，中文 229 token、英文 295 token 的提示分别测得平均解码 7.33 和 6.73 token/s。每次生成 64 token，每题每种配置两轮。发布 APK 使用 UD-IQ2_M，实验内核默认关闭。[低位宽对照](results/SM8850-Qwen4-low-quant/README.md) · [内核与整机实测](results/SM8850-Qwen4-iqdot/README.md)
+
+已验证按专家混用原 IQ、全宽 Q4_0 和经过通道裁剪及权重校正的 Q4_0。两位专家常驻 Hexagon 的中文对照中，引擎解码均值为 5.81 token/s，同组原 IQ 为 5.96 token/s。[权重修改、误差与整机对照](results/SM8850-Qwen4-weight-variants/README.md)
+
+Qwen4 混合模式新增可选的两层前瞻专家预取。启动设备进程前设置 `Q4_PREFETCH_EXPERTS=adaptive`，每层最多提前读一个预计缺失的专家；累计预取至少 128 个专家、实际复用率低于 25% 时，本会话停止预测和投机读取。默认关闭。服务完成事件记录预填充 I/O、等待、缓存管理耗时，以及投机读取量、完成数和实际复用数。用 `compare.py --prefetch`、`--adaptive`、`--adaptive-vs-off` 分别复测固定预取对关闭、自适应对固定、自适应对关闭。选择与 128 微批匹配的长提示，如前一轮样本。[测试提示](results/SM8850-hybrid-batch/short/1-hybrid-64.json)
+
 Windows PowerShell 中进入本目录。首次运行请执行 `python fetch_model.py`，将两片 GGUF 权重下载并校验到 `models/`。随后可直接安装仓库中的预编译引擎。手机内置存储需有约 27 GB 以上可用空间。脚本从 `ANDROID_HOME` 或 `-Sdk` 获取 SDK 路径。
 
 ```powershell
@@ -47,7 +55,7 @@ python fetch_model.py
 
 启动时从 `/proc/meminfo` 读取 `MemAvailable`，扣除当前量化的稠密权重估算、2304 MiB 系统及计算余量和 64 MiB 行窗口，按 128 MiB 向下取整。专家缓存上限为 5120 MiB，低于引擎的 1500 MiB 门槛时切换为共享槽位。设置 4 个计算线程、4 个 I/O 通道和 16 token 预填充微批。缓存预算是启动估值，RSS 高水位和当前可用内存可因文件页缓存、其他应用及 Android 回收策略而波动。
 
-运行范围为双分片文本 GGUF 和单会话。默认使用 CPU，在 Hexagon 实验模式下可将输出投影交给 HTP。Adreno 混合模式见下文。`.strata` 原生量化、视觉、MTP 和 Loop 适配器尚待验证。
+运行范围为双分片文本 GGUF 和单会话。默认使用 CPU，在 Hexagon 实验模式下可将输出投影交给 HTP。Adreno 混合模式见下文。双分片内置的 Qwen4 MTP 草稿头已通过真机生成测试；`.strata` 原生量化、视觉和 Loop 适配器尚待验证。
 
 ## 复测
 
@@ -118,7 +126,7 @@ python compare.py results/my-end-to-end --adb $adb --combined --tokens 96 --prom
 
 ## Adreno、Hexagon 与 CPU 混合推理
 
-在 App 的「模型」菜单选择「GPU + NPU（实验）」，或通过 ADB 执行 `./device.ps1 hybrid`。上下文为 2,048 token，预填充微批上限为 64。服务继续按 top-8 路由在 CPU 上从 GGUF 读取专家，Hexagon 执行最终词表投影。
+在 App 的「模型」菜单选择「GPU + NPU」，或通过 ADB 执行 `./device.ps1 hybrid`。上下文为 2,048 token。常规混合模式的预填充微批为 64，可在 App 中另选 128-token 实验模式。命令行在手机端启动混合服务前设置 `Q4_HYBRID_UBATCH=128` 即可启用。较宽的计算图使用更多临时内存，启动器从可分配给专家缓存的预算中额外预留 512 MiB。服务继续按 top-8 路由在 CPU 上从 GGUF 读取专家，Hexagon 执行最终词表投影。[两种批宽的真机对照](results/SM8850-hybrid-batch/README.md)
 
 这个量化版本的第 1 号块（按零起始编号）包含两组使用相同输入的 PLE 投影。Vulkan 计算着色器将 2,048 → 8,192 的 key 投影和 2,048 → 2,048 的 value 投影合并为一次调度，每组权重最多供四个 token 复用。GPU 缓存两组原始 BF16 权重（共 40 MiB），用 FP32 累加。CPU 继续按需从第二个 GGUF 分片读取 PLE 哈希行。驱动初始化失败时使用框架的原投影路径。日志中的 `q4-gpu: ... completed PLE` 表示 GPU 已执行且结果已读回。
 
@@ -135,6 +143,8 @@ python compare.py results/my-hybrid --hybrid --cache-mib 3072 --tokens 64 --adb 
 
 `--projection-only` 保留原 QSA 索引器，用于单独测量 GPU 投影。原始数据见 [PLE 投影对照](results/SM8850-Adreno-PLE) 和 [PLE 与短窗口 QSA 组合对照](results/SM8850-Adreno-QSA/README.md)。
 
+Qwen4 工作区构建还可通过 `Q4_HYBRID_UBATCH=256` 试验较宽的预填充，通过 `Q4_ADJACENT_READ=1` 试验相邻专家的合并读取。两项可单独开启。真机逐轮数据、正确性检查和适用范围见[专家流式调度设计与实测](docs/streaming-engine-design.md)。
+
 ## 许可证
 
-本项目的原创代码采用 [Apache License 2.0](LICENSE)。随附组件保留各自的授权和版权声明，见 [第三方许可证](dist/THIRD_PARTY_LICENSES.txt)。GGUF 权重另行下载，适用模型发布方的条款。
+本项目新版本的原创部分采用 [Apache 2.0 正文及商用附加条款](LICENSE)。个人学习、研究、教学和其他非商用用途可按 Apache 2.0 使用。营利活动、商业产品预装、付费服务和企业内部商业运营须事先与本项目权利人签订书面协议，可经本仓库维护者联系。此前按 Apache 2.0 发布的材料（包括提交 `ce05607`）继续适用当时的授权。随附组件保留各自的授权和版权声明，见 [第三方许可证](dist/THIRD_PARTY_LICENSES.txt)。GGUF 权重另行下载，适用模型发布方的条款。

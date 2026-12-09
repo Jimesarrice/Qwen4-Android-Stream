@@ -18,9 +18,11 @@ int main() {
     }
     auto gpu = PleVulkan::create(key, value);
     if (!gpu) return 1;
-    for (int tokens : {1, 3, 4, 5, 38, 64}) {
-        auto *input = ggml_new_tensor_2d(ctx.get(), GGML_TYPE_F32, width, tokens);
-        auto *out = ggml_new_tensor_2d(ctx.get(), GGML_TYPE_F32, keys+values, tokens);
+    for (int tokens : {1, 3, 4, 5, 38, 64, 65, 127, 128, 129, 255, PleVulkan::max_tokens}) {
+        std::unique_ptr<ggml_context, decltype(&ggml_free)> batch(
+            ggml_init({16u << 20, nullptr, false}), ggml_free);
+        auto *input = ggml_new_tensor_2d(batch.get(), GGML_TYPE_F32, width, tokens);
+        auto *out = ggml_new_tensor_2d(batch.get(), GGML_TYPE_F32, keys+values, tokens);
         out->src[0] = input;
         auto *x = static_cast<float *>(input->data);
         for (int i = 0; i < tokens*width; ++i) x[i] = float((i*13 % 1009)-503) / 7;

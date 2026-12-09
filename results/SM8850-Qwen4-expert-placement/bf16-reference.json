@@ -1,0 +1,50 @@
+[
+  {
+    "layer": 0,
+    "expert": 227,
+    "width": 86,
+    "backend": "CPU",
+    "relative_l2": 0.1783863753080368,
+    "cosine": 0.9841942191123962
+  },
+  {
+    "layer": 0,
+    "expert": 227,
+    "width": 86,
+    "backend": "HTP0",
+    "relative_l2": 0.17700152099132538,
+    "cosine": 0.9844306707382202
+  },
+  {
+    "layer": 0,
+    "expert": 227,
+    "width": 86,
+    "backend": "CPU-IQ",
+    "relative_l2": 0.2569602131843567,
+    "cosine": 0.9676963686943054
+  },
+  {
+    "layer": 8,
+    "expert": 220,
+    "width": 103,
+    "backend": "CPU",
+    "relative_l2": 0.20292451977729797,
+    "cosine": 0.979712724685669
+  },
+  {
+    "layer": 8,
+    "expert": 220,
+    "width": 103,
+    "backend": "HTP0",
+    "relative_l2": 0.2020287662744522,
+    "cosine": 0.9798873066902161
+  },
+  {
+    "layer": 8,
+    "expert": 220,
+    "width": 103,
+    "backend": "CPU-IQ",
+    "relative_l2": 0.22594042122364044,
+    "cosine": 0.976338803768158
+  }
+]

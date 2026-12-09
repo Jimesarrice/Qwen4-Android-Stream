@@ -9,4 +9,8 @@ struct qwen4_android_model final : llama_model_qwen4exp {
     using llama_model_qwen4exp::llama_model_qwen4exp;
     mutable std::once_flag gpu_init;
     mutable std::shared_ptr<PleVulkan> ple_gpu;
+#ifdef Q4_ROUTED_EXPERIMENT
+    mutable std::once_flag routed_init[40];
+    mutable std::shared_ptr<class RoutedExpert> routed[40];
+#endif
 };

@@ -1,0 +1,82 @@
+{
+  "prompt": [
+    {
+      "type": "image_url",
+      "image_url": {
+        "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKgAAACoCAIAAAD7KTLjAAABmElEQVR4nO3RQREAIAzAsIF/zyBjjyYKetcz84aeux3ADuOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjI8yPsr4KOOjjJ+mDwFuAk8nziBPAAAAAElFTkSuQmCC"
+      }
+    },
+    {
+      "type": "text",
+      "text": "Name the color filling this image in one word. Then Write the integers from 1 to 100, in order, separated by commas. Do not skip any."
+    }
+  ],
+  "max_tokens": 48,
+  "text": "Blue\n1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,",
+  "reasoning": "",
+  "usage": {
+    "prompt_tokens": 116,
+    "completion_tokens": 48,
+    "total_tokens": 164,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "ttft_s": 84.63,
+  "elapsed_s": 98.866,
+  "approx_stream_tok_s": 3.31,
+  "case": "image",
+  "trial": 4,
+  "engine_summary": {
+    "cancelled": false,
+    "tokens": 48,
+    "tok_s": 3.1864492276279384,
+    "load_s": 10.12748359,
+    "prefill_s": 83.677120957,
+    "prefill_stall_s": 1.314623702,
+    "prefill_io_s": 22.792348477,
+    "prefill_mgmt_s": 0.979180676,
+    "spec_read_mib": 0.0,
+    "spec_experts": 0,
+    "spec_useful": 0,
+    "prefill_tps": 1.3862809651351422,
+    "prefill_read_mib": 7856.015625,
+    "prefill_dev_tokens": 0,
+    "n_prompt": 116,
+    "n_past": 164,
+    "cache_hit_pct": 41.03769478540959,
+    "read_mib": 8656.875,
+    "io_s_tok": 0.27719421079166656,
+    "compute_s_tok": 0.2599965873125,
+    "stall_s_tok": 0.014327077020833329,
+    "flash_wait_s_tok": 0.014327077020833329,
+    "mgmt_s_tok": 0.039505280854166665,
+    "majflt_tok": 256.6666666666667,
+    "cpu_s_tok": 0.9736549768958263,
+    "loop_overhead_s_tok": 0.0015025184374999993,
+    "cache_resident_mib": 569.625,
+    "cache_budget_mib": 569.671875,
+    "cache_evictions": 11639,
+    "cache_rereads": 6451,
+    "cache_discarded": 1439,
+    "token_demand_mib": 390.0,
+    "mtp_drafted": 0,
+    "mtp_accepted": 0,
+    "mtp_decodes": 48,
+    "drafted_steps": 0,
+    "mtp_draft_s_tok": 0.0,
+    "ttft_s": 83.677120957
+  },
+  "battery_start_c": 37.6,
+  "battery_end_c": 38.0,
+  "engine_log": [
+    "minicpm_v47: dense=1113 routed=12480 row_tables=208 available=9743 expert_cache=2048 row_window=64 MiB, output=HTP0 ubatch=128 ple=CPU two_wave=1 prefetch=off",
+    "load_tensors:         HTP0 model buffer size =   424.10 MiB",
+    "bmoe: O_DIRECT returns wrong data on this storage — using buffered I/O",
+    "bmoe: O_DIRECT returns wrong data on this storage — using buffered I/O",
+    "bmoe: expert streaming ON  n_expert=256 o_direct=0 io_threads=4 cache=2048 MiB shards=1",
+    "bmoe: memory: phase=session-ready process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=7601.422 compressed_or_swap_mib=44.988 system_available_mib=8038.594",
+    "bmoe: image: 65 tokens encoded in 62.9 s",
+    "bmoe: answer: 48 tokens at 3.2 tok/s, prompt 116 tokens prefilled in 83.7 s (1 tok/s, 7856 MiB read), context 164 tokens, experts 8657 MiB read, cache hit 41%"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "fused_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "shards": [
+    {
+      "file": "Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf",
+      "sha256": "9a7c06624bd24afe3dcf5a2a258864e3b8d0fe761080558dd5b9cdd57e66b54c",
+      "bytes": 15092735552,
+      "tensors": 903
+    },
+    {
+      "file": "Qwen4-35B-A3B-UD-IQ2_M-00002-of-00002.gguf",
+      "sha256": "3c4088c3fc79f656230cb7156cb404975e7aea82072c89d484bde2ef3b27b14f",
+      "bytes": 11520258240,
+      "tensors": 1
+    }
+  ]
+}

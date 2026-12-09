@@ -1,0 +1,1 @@
+In Python, a function removes items from a list while looping over that same list. It seems to skip every other matching item. Explain the cause, show a safe short replacement using a list comprehension, and mention one alternative that preserves the original list. Keep the code valid.

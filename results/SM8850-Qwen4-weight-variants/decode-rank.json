@@ -1,0 +1,1496 @@
+{
+  "calibration": [
+    "01-library",
+    "02-garden",
+    "03-debugging",
+    "04-budget",
+    "05-energy"
+  ],
+  "heldout": [
+    "06-schedule",
+    "07-summary",
+    "08-chinese"
+  ],
+  "ranking": [
+    [
+      3,
+      158,
+      115
+    ],
+    [
+      18,
+      24,
+      105
+    ],
+    [
+      6,
+      40,
+      95
+    ],
+    [
+      17,
+      69,
+      90
+    ],
+    [
+      2,
+      112,
+      86
+    ],
+    [
+      18,
+      46,
+      84
+    ],
+    [
+      18,
+      52,
+      79
+    ],
+    [
+      35,
+      58,
+      71
+    ],
+    [
+      12,
+      52,
+      69
+    ],
+    [
+      24,
+      112,
+      67
+    ],
+    [
+      9,
+      120,
+      66
+    ],
+    [
+      3,
+      115,
+      65
+    ],
+    [
+      17,
+      89,
+      64
+    ],
+    [
+      1,
+      228,
+      63
+    ],
+    [
+      7,
+      237,
+      61
+    ],
+    [
+      20,
+      99,
+      61
+    ],
+    [
+      3,
+      60,
+      60
+    ],
+    [
+      17,
+      218,
+      59
+    ],
+    [
+      16,
+      146,
+      57
+    ],
+    [
+      4,
+      186,
+      56
+    ],
+    [
+      9,
+      218,
+      56
+    ],
+    [
+      17,
+      161,
+      56
+    ],
+    [
+      28,
+      67,
+      56
+    ],
+    [
+      1,
+      162,
+      55
+    ],
+    [
+      6,
+      250,
+      55
+    ],
+    [
+      9,
+      108,
+      55
+    ],
+    [
+      13,
+      197,
+      55
+    ],
+    [
+      33,
+      251,
+      55
+    ],
+    [
+      13,
+      41,
+      53
+    ],
+    [
+      34,
+      114,
+      53
+    ],
+    [
+      3,
+      225,
+      52
+    ],
+    [
+      8,
+      122,
+      52
+    ],
+    [
+      24,
+      194,
+      52
+    ],
+    [
+      34,
+      178,
+      51
+    ],
+    [
+      36,
+      129,
+      51
+    ],
+    [
+      11,
+      27,
+      50
+    ],
+    [
+      24,
+      86,
+      50
+    ],
+    [
+      32,
+      243,
+      50
+    ],
+    [
+      38,
+      208,
+      50
+    ],
+    [
+      10,
+      180,
+      49
+    ],
+    [
+      13,
+      98,
+      49
+    ],
+    [
+      15,
+      209,
+      49
+    ],
+    [
+      17,
+      187,
+      49
+    ],
+    [
+      23,
+      3,
+      49
+    ],
+    [
+      4,
+      104,
+      48
+    ],
+    [
+      10,
+      3,
+      48
+    ],
+    [
+      10,
+      160,
+      48
+    ],
+    [
+      16,
+      128,
+      48
+    ],
+    [
+      28,
+      225,
+      48
+    ],
+    [
+      10,
+      99,
+      47
+    ],
+    [
+      11,
+      119,
+      47
+    ],
+    [
+      11,
+      128,
+      47
+    ],
+    [
+      12,
+      55,
+      47
+    ],
+    [
+      19,
+      184,
+      47
+    ],
+    [
+      22,
+      155,
+      47
+    ],
+    [
+      22,
+      255,
+      47
+    ],
+    [
+      11,
+      188,
+      46
+    ],
+    [
+      19,
+      182,
+      46
+    ],
+    [
+      19,
+      216,
+      46
+    ],
+    [
+      21,
+      171,
+      46
+    ],
+    [
+      22,
+      56,
+      46
+    ],
+    [
+      22,
+      153,
+      46
+    ],
+    [
+      35,
+      87,
+      46
+    ],
+    [
+      30,
+      95,
+      45
+    ]
+  ],
+  "cases": {
+    "previous": {
+      "experts": [
+        [
+          0,
+          227
+        ],
+        [
+          8,
+          220
+        ]
+      ],
+      "calibration": {
+        "steps": 160,
+        "slots": 51200,
+        "hits": 36,
+        "coverage_pct": 0.0703125,
+        "hits_per_token": 0.225,
+        "resident_hits": 36,
+        "miss_bytes": 0,
+        "all_miss_bytes": 11821629440,
+        "matched_groups": 36,
+        "multi_hit_groups": 0
+      },
+      "heldout": {
+        "steps": 96,
+        "slots": 30720,
+        "hits": 4,
+        "coverage_pct": 0.013020833333333334,
+        "hits_per_token": 0.041666666666666664,
+        "resident_hits": 3,
+        "miss_bytes": 1253376,
+        "all_miss_bytes": 7540097024,
+        "matched_groups": 4,
+        "multi_hit_groups": 0
+      },
+      "by_prompt": {
+        "06-schedule": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 3,
+          "coverage_pct": 0.029296875,
+          "hits_per_token": 0.09375,
+          "resident_hits": 3,
+          "miss_bytes": 0,
+          "all_miss_bytes": 2631950336,
+          "matched_groups": 3,
+          "multi_hit_groups": 0
+        },
+        "07-summary": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 0,
+          "coverage_pct": 0.0,
+          "hits_per_token": 0.0,
+          "resident_hits": 0,
+          "miss_bytes": 0,
+          "all_miss_bytes": 2769952768,
+          "matched_groups": 0,
+          "multi_hit_groups": 0
+        },
+        "08-chinese": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 1,
+          "coverage_pct": 0.009765625,
+          "hits_per_token": 0.03125,
+          "resident_hits": 0,
+          "miss_bytes": 1253376,
+          "all_miss_bytes": 2138193920,
+          "matched_groups": 1,
+          "multi_hit_groups": 0
+        }
+      }
+    },
+    "layers_0_8": {
+      "experts": [
+        [
+          0,
+          36
+        ],
+        [
+          8,
+          122
+        ]
+      ],
+      "calibration": {
+        "steps": 160,
+        "slots": 51200,
+        "hits": 80,
+        "coverage_pct": 0.15625,
+        "hits_per_token": 0.5,
+        "resident_hits": 80,
+        "miss_bytes": 0,
+        "all_miss_bytes": 11821629440,
+        "matched_groups": 80,
+        "multi_hit_groups": 0
+      },
+      "heldout": {
+        "steps": 96,
+        "slots": 30720,
+        "hits": 44,
+        "coverage_pct": 0.14322916666666666,
+        "hits_per_token": 0.4583333333333333,
+        "resident_hits": 44,
+        "miss_bytes": 0,
+        "all_miss_bytes": 7540097024,
+        "matched_groups": 44,
+        "multi_hit_groups": 0
+      },
+      "by_prompt": {
+        "06-schedule": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 11,
+          "coverage_pct": 0.107421875,
+          "hits_per_token": 0.34375,
+          "resident_hits": 11,
+          "miss_bytes": 0,
+          "all_miss_bytes": 2631950336,
+          "matched_groups": 11,
+          "multi_hit_groups": 0
+        },
+        "07-summary": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 11,
+          "coverage_pct": 0.107421875,
+          "hits_per_token": 0.34375,
+          "resident_hits": 11,
+          "miss_bytes": 0,
+          "all_miss_bytes": 2769952768,
+          "matched_groups": 11,
+          "multi_hit_groups": 0
+        },
+        "08-chinese": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 22,
+          "coverage_pct": 0.21484375,
+          "hits_per_token": 0.6875,
+          "resident_hits": 22,
+          "miss_bytes": 0,
+          "all_miss_bytes": 2138193920,
+          "matched_groups": 22,
+          "multi_hit_groups": 0
+        }
+      }
+    },
+    "top_2": {
+      "experts": [
+        [
+          3,
+          158
+        ],
+        [
+          18,
+          24
+        ]
+      ],
+      "calibration": {
+        "steps": 160,
+        "slots": 51200,
+        "hits": 220,
+        "coverage_pct": 0.4296875,
+        "hits_per_token": 1.375,
+        "resident_hits": 219,
+        "miss_bytes": 1253376,
+        "all_miss_bytes": 11821629440,
+        "matched_groups": 220,
+        "multi_hit_groups": 0
+      },
+      "heldout": {
+        "steps": 96,
+        "slots": 30720,
+        "hits": 132,
+        "coverage_pct": 0.4296875,
+        "hits_per_token": 1.375,
+        "resident_hits": 130,
+        "miss_bytes": 2506752,
+        "all_miss_bytes": 7540097024,
+        "matched_groups": 132,
+        "multi_hit_groups": 0
+      },
+      "by_prompt": {
+        "06-schedule": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 45,
+          "coverage_pct": 0.439453125,
+          "hits_per_token": 1.40625,
+          "resident_hits": 45,
+          "miss_bytes": 0,
+          "all_miss_bytes": 2631950336,
+          "matched_groups": 45,
+          "multi_hit_groups": 0
+        },
+        "07-summary": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 43,
+          "coverage_pct": 0.419921875,
+          "hits_per_token": 1.34375,
+          "resident_hits": 42,
+          "miss_bytes": 1253376,
+          "all_miss_bytes": 2769952768,
+          "matched_groups": 43,
+          "multi_hit_groups": 0
+        },
+        "08-chinese": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 44,
+          "coverage_pct": 0.4296875,
+          "hits_per_token": 1.375,
+          "resident_hits": 43,
+          "miss_bytes": 1253376,
+          "all_miss_bytes": 2138193920,
+          "matched_groups": 44,
+          "multi_hit_groups": 0
+        }
+      }
+    },
+    "top_8": {
+      "experts": [
+        [
+          3,
+          158
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          6,
+          40
+        ],
+        [
+          17,
+          69
+        ],
+        [
+          2,
+          112
+        ],
+        [
+          18,
+          46
+        ],
+        [
+          18,
+          52
+        ],
+        [
+          35,
+          58
+        ]
+      ],
+      "calibration": {
+        "steps": 160,
+        "slots": 51200,
+        "hits": 725,
+        "coverage_pct": 1.416015625,
+        "hits_per_token": 4.53125,
+        "resident_hits": 718,
+        "miss_bytes": 8773632,
+        "all_miss_bytes": 11821629440,
+        "matched_groups": 603,
+        "multi_hit_groups": 88
+      },
+      "heldout": {
+        "steps": 96,
+        "slots": 30720,
+        "hits": 362,
+        "coverage_pct": 1.1783854166666667,
+        "hits_per_token": 3.7708333333333335,
+        "resident_hits": 357,
+        "miss_bytes": 6266880,
+        "all_miss_bytes": 7540097024,
+        "matched_groups": 299,
+        "multi_hit_groups": 51
+      },
+      "by_prompt": {
+        "06-schedule": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 116,
+          "coverage_pct": 1.1328125,
+          "hits_per_token": 3.625,
+          "resident_hits": 115,
+          "miss_bytes": 1253376,
+          "all_miss_bytes": 2631950336,
+          "matched_groups": 99,
+          "multi_hit_groups": 15
+        },
+        "07-summary": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 120,
+          "coverage_pct": 1.171875,
+          "hits_per_token": 3.75,
+          "resident_hits": 118,
+          "miss_bytes": 2506752,
+          "all_miss_bytes": 2769952768,
+          "matched_groups": 91,
+          "multi_hit_groups": 22
+        },
+        "08-chinese": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 126,
+          "coverage_pct": 1.23046875,
+          "hits_per_token": 3.9375,
+          "resident_hits": 124,
+          "miss_bytes": 2506752,
+          "all_miss_bytes": 2138193920,
+          "matched_groups": 109,
+          "multi_hit_groups": 14
+        }
+      }
+    },
+    "top_32": {
+      "experts": [
+        [
+          3,
+          158
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          6,
+          40
+        ],
+        [
+          17,
+          69
+        ],
+        [
+          2,
+          112
+        ],
+        [
+          18,
+          46
+        ],
+        [
+          18,
+          52
+        ],
+        [
+          35,
+          58
+        ],
+        [
+          12,
+          52
+        ],
+        [
+          24,
+          112
+        ],
+        [
+          9,
+          120
+        ],
+        [
+          3,
+          115
+        ],
+        [
+          17,
+          89
+        ],
+        [
+          1,
+          228
+        ],
+        [
+          7,
+          237
+        ],
+        [
+          20,
+          99
+        ],
+        [
+          3,
+          60
+        ],
+        [
+          17,
+          218
+        ],
+        [
+          16,
+          146
+        ],
+        [
+          4,
+          186
+        ],
+        [
+          9,
+          218
+        ],
+        [
+          17,
+          161
+        ],
+        [
+          28,
+          67
+        ],
+        [
+          1,
+          162
+        ],
+        [
+          6,
+          250
+        ],
+        [
+          9,
+          108
+        ],
+        [
+          13,
+          197
+        ],
+        [
+          33,
+          251
+        ],
+        [
+          13,
+          41
+        ],
+        [
+          34,
+          114
+        ],
+        [
+          3,
+          225
+        ],
+        [
+          8,
+          122
+        ]
+      ],
+      "calibration": {
+        "steps": 160,
+        "slots": 51200,
+        "hits": 2126,
+        "coverage_pct": 4.15234375,
+        "hits_per_token": 13.2875,
+        "resident_hits": 2088,
+        "miss_bytes": 47448064,
+        "all_miss_bytes": 11821629440,
+        "matched_groups": 1573,
+        "multi_hit_groups": 423
+      },
+      "heldout": {
+        "steps": 96,
+        "slots": 30720,
+        "hits": 922,
+        "coverage_pct": 3.0013020833333335,
+        "hits_per_token": 9.604166666666666,
+        "resident_hits": 900,
+        "miss_bytes": 27574272,
+        "all_miss_bytes": 7540097024,
+        "matched_groups": 687,
+        "multi_hit_groups": 199
+      },
+      "by_prompt": {
+        "06-schedule": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 299,
+          "coverage_pct": 2.919921875,
+          "hits_per_token": 9.34375,
+          "resident_hits": 293,
+          "miss_bytes": 7520256,
+          "all_miss_bytes": 2631950336,
+          "matched_groups": 229,
+          "multi_hit_groups": 61
+        },
+        "07-summary": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 249,
+          "coverage_pct": 2.431640625,
+          "hits_per_token": 7.78125,
+          "resident_hits": 240,
+          "miss_bytes": 11280384,
+          "all_miss_bytes": 2769952768,
+          "matched_groups": 182,
+          "multi_hit_groups": 56
+        },
+        "08-chinese": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 374,
+          "coverage_pct": 3.65234375,
+          "hits_per_token": 11.6875,
+          "resident_hits": 367,
+          "miss_bytes": 8773632,
+          "all_miss_bytes": 2138193920,
+          "matched_groups": 276,
+          "multi_hit_groups": 82
+        }
+      }
+    },
+    "top_64": {
+      "experts": [
+        [
+          3,
+          158
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          6,
+          40
+        ],
+        [
+          17,
+          69
+        ],
+        [
+          2,
+          112
+        ],
+        [
+          18,
+          46
+        ],
+        [
+          18,
+          52
+        ],
+        [
+          35,
+          58
+        ],
+        [
+          12,
+          52
+        ],
+        [
+          24,
+          112
+        ],
+        [
+          9,
+          120
+        ],
+        [
+          3,
+          115
+        ],
+        [
+          17,
+          89
+        ],
+        [
+          1,
+          228
+        ],
+        [
+          7,
+          237
+        ],
+        [
+          20,
+          99
+        ],
+        [
+          3,
+          60
+        ],
+        [
+          17,
+          218
+        ],
+        [
+          16,
+          146
+        ],
+        [
+          4,
+          186
+        ],
+        [
+          9,
+          218
+        ],
+        [
+          17,
+          161
+        ],
+        [
+          28,
+          67
+        ],
+        [
+          1,
+          162
+        ],
+        [
+          6,
+          250
+        ],
+        [
+          9,
+          108
+        ],
+        [
+          13,
+          197
+        ],
+        [
+          33,
+          251
+        ],
+        [
+          13,
+          41
+        ],
+        [
+          34,
+          114
+        ],
+        [
+          3,
+          225
+        ],
+        [
+          8,
+          122
+        ],
+        [
+          24,
+          194
+        ],
+        [
+          34,
+          178
+        ],
+        [
+          36,
+          129
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          24,
+          86
+        ],
+        [
+          32,
+          243
+        ],
+        [
+          38,
+          208
+        ],
+        [
+          10,
+          180
+        ],
+        [
+          13,
+          98
+        ],
+        [
+          15,
+          209
+        ],
+        [
+          17,
+          187
+        ],
+        [
+          23,
+          3
+        ],
+        [
+          4,
+          104
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          10,
+          160
+        ],
+        [
+          16,
+          128
+        ],
+        [
+          28,
+          225
+        ],
+        [
+          10,
+          99
+        ],
+        [
+          11,
+          119
+        ],
+        [
+          11,
+          128
+        ],
+        [
+          12,
+          55
+        ],
+        [
+          19,
+          184
+        ],
+        [
+          22,
+          155
+        ],
+        [
+          22,
+          255
+        ],
+        [
+          11,
+          188
+        ],
+        [
+          19,
+          182
+        ],
+        [
+          19,
+          216
+        ],
+        [
+          21,
+          171
+        ],
+        [
+          22,
+          56
+        ],
+        [
+          22,
+          153
+        ],
+        [
+          35,
+          87
+        ],
+        [
+          30,
+          95
+        ]
+      ],
+      "calibration": {
+        "steps": 160,
+        "slots": 51200,
+        "hits": 3661,
+        "coverage_pct": 7.150390625,
+        "hits_per_token": 22.88125,
+        "resident_hits": 3545,
+        "miss_bytes": 145211392,
+        "all_miss_bytes": 11821629440,
+        "matched_groups": 2632,
+        "multi_hit_groups": 837
+      },
+      "heldout": {
+        "steps": 96,
+        "slots": 30720,
+        "hits": 1619,
+        "coverage_pct": 5.270182291666667,
+        "hits_per_token": 16.864583333333332,
+        "resident_hits": 1549,
+        "miss_bytes": 87736320,
+        "all_miss_bytes": 7540097024,
+        "matched_groups": 1206,
+        "multi_hit_groups": 353
+      },
+      "by_prompt": {
+        "06-schedule": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 598,
+          "coverage_pct": 5.83984375,
+          "hits_per_token": 18.6875,
+          "resident_hits": 573,
+          "miss_bytes": 31334400,
+          "all_miss_bytes": 2631950336,
+          "matched_groups": 468,
+          "multi_hit_groups": 115
+        },
+        "07-summary": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 390,
+          "coverage_pct": 3.80859375,
+          "hits_per_token": 12.1875,
+          "resident_hits": 368,
+          "miss_bytes": 27574272,
+          "all_miss_bytes": 2769952768,
+          "matched_groups": 303,
+          "multi_hit_groups": 74
+        },
+        "08-chinese": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 631,
+          "coverage_pct": 6.162109375,
+          "hits_per_token": 19.71875,
+          "resident_hits": 608,
+          "miss_bytes": 28827648,
+          "all_miss_bytes": 2138193920,
+          "matched_groups": 435,
+          "multi_hit_groups": 164
+        }
+      }
+    },
+    "miss_bytes_64": {
+      "experts": [
+        [
+          30,
+          52
+        ],
+        [
+          12,
+          142
+        ],
+        [
+          13,
+          61
+        ],
+        [
+          14,
+          66
+        ],
+        [
+          17,
+          52
+        ],
+        [
+          17,
+          226
+        ],
+        [
+          18,
+          13
+        ],
+        [
+          18,
+          152
+        ],
+        [
+          18,
+          165
+        ],
+        [
+          18,
+          169
+        ],
+        [
+          18,
+          214
+        ],
+        [
+          20,
+          105
+        ],
+        [
+          20,
+          141
+        ],
+        [
+          21,
+          43
+        ],
+        [
+          21,
+          69
+        ],
+        [
+          21,
+          105
+        ],
+        [
+          21,
+          171
+        ],
+        [
+          21,
+          208
+        ],
+        [
+          22,
+          29
+        ],
+        [
+          22,
+          44
+        ],
+        [
+          22,
+          56
+        ],
+        [
+          22,
+          100
+        ],
+        [
+          22,
+          110
+        ],
+        [
+          22,
+          145
+        ],
+        [
+          22,
+          178
+        ],
+        [
+          22,
+          216
+        ],
+        [
+          22,
+          239
+        ],
+        [
+          22,
+          255
+        ],
+        [
+          23,
+          30
+        ],
+        [
+          23,
+          45
+        ],
+        [
+          23,
+          57
+        ],
+        [
+          23,
+          103
+        ],
+        [
+          23,
+          125
+        ],
+        [
+          23,
+          133
+        ],
+        [
+          23,
+          141
+        ],
+        [
+          23,
+          200
+        ],
+        [
+          23,
+          214
+        ],
+        [
+          23,
+          218
+        ],
+        [
+          23,
+          226
+        ],
+        [
+          23,
+          252
+        ],
+        [
+          24,
+          0
+        ],
+        [
+          24,
+          10
+        ],
+        [
+          24,
+          86
+        ],
+        [
+          24,
+          222
+        ],
+        [
+          24,
+          237
+        ],
+        [
+          24,
+          244
+        ],
+        [
+          25,
+          42
+        ],
+        [
+          25,
+          46
+        ],
+        [
+          25,
+          65
+        ],
+        [
+          25,
+          77
+        ],
+        [
+          25,
+          90
+        ],
+        [
+          25,
+          91
+        ],
+        [
+          25,
+          112
+        ],
+        [
+          25,
+          119
+        ],
+        [
+          25,
+          163
+        ],
+        [
+          25,
+          214
+        ],
+        [
+          25,
+          231
+        ],
+        [
+          25,
+          237
+        ],
+        [
+          26,
+          21
+        ],
+        [
+          26,
+          45
+        ],
+        [
+          26,
+          47
+        ],
+        [
+          26,
+          56
+        ],
+        [
+          26,
+          82
+        ],
+        [
+          26,
+          98
+        ]
+      ],
+      "calibration": {
+        "steps": 160,
+        "slots": 51200,
+        "hits": 1211,
+        "coverage_pct": 2.365234375,
+        "hits_per_token": 7.56875,
+        "resident_hits": 890,
+        "miss_bytes": 402333696,
+        "all_miss_bytes": 11821629440,
+        "matched_groups": 834,
+        "multi_hit_groups": 281
+      },
+      "heldout": {
+        "steps": 96,
+        "slots": 30720,
+        "hits": 608,
+        "coverage_pct": 1.9791666666666667,
+        "hits_per_token": 6.333333333333333,
+        "resident_hits": 456,
+        "miss_bytes": 190513152,
+        "all_miss_bytes": 7540097024,
+        "matched_groups": 428,
+        "multi_hit_groups": 142
+      },
+      "by_prompt": {
+        "06-schedule": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 251,
+          "coverage_pct": 2.451171875,
+          "hits_per_token": 7.84375,
+          "resident_hits": 193,
+          "miss_bytes": 72695808,
+          "all_miss_bytes": 2631950336,
+          "matched_groups": 167,
+          "multi_hit_groups": 63
+        },
+        "07-summary": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 160,
+          "coverage_pct": 1.5625,
+          "hits_per_token": 5.0,
+          "resident_hits": 109,
+          "miss_bytes": 63922176,
+          "all_miss_bytes": 2769952768,
+          "matched_groups": 122,
+          "multi_hit_groups": 33
+        },
+        "08-chinese": {
+          "steps": 32,
+          "slots": 10240,
+          "hits": 197,
+          "coverage_pct": 1.923828125,
+          "hits_per_token": 6.15625,
+          "resident_hits": 154,
+          "miss_bytes": 53895168,
+          "all_miss_bytes": 2138193920,
+          "matched_groups": 139,
+          "multi_hit_groups": 46
+        }
+      }
+    }
+  }
+}

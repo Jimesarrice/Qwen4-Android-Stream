@@ -1,0 +1,44 @@
+[
+  {
+    "layer": 3,
+    "expert": 158,
+    "backend": "iq_fp32",
+    "rows": 32,
+    "relative_l2": 0.2771383821964264
+  },
+  {
+    "layer": 3,
+    "expert": 158,
+    "backend": "HTP0",
+    "rows": 32,
+    "relative_l2": 0.12541452050209045
+  },
+  {
+    "layer": 3,
+    "expert": 158,
+    "backend": "CPU",
+    "rows": 32,
+    "relative_l2": 0.12549151480197906
+  },
+  {
+    "layer": 18,
+    "expert": 24,
+    "backend": "iq_fp32",
+    "rows": 32,
+    "relative_l2": 0.2319570779800415
+  },
+  {
+    "layer": 18,
+    "expert": 24,
+    "backend": "HTP0",
+    "rows": 32,
+    "relative_l2": 0.1380806267261505
+  },
+  {
+    "layer": 18,
+    "expert": 24,
+    "backend": "CPU",
+    "rows": 32,
+    "relative_l2": 0.13812005519866943
+  }
+]

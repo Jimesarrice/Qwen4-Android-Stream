@@ -1,0 +1,167 @@
+[
+  {
+    "case": "text",
+    "output": {
+      "role": "assistant",
+      "content": "42"
+    },
+    "usage": {
+      "prompt_tokens": 26,
+      "completion_tokens": 2,
+      "total_tokens": 28,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "summary": {
+      "cancelled": false,
+      "tokens": 2,
+      "tok_s": 0.7402015535299131,
+      "load_s": 25.965937699,
+      "prefill_s": 9.287272965,
+      "prefill_stall_s": 1.793260996,
+      "prefill_io_s": 10.968362257,
+      "prefill_mgmt_s": 0.02119323,
+      "spec_read_mib": 0.0,
+      "spec_experts": 0,
+      "spec_useful": 0,
+      "prefill_tps": 2.7995300771263594,
+      "prefill_read_mib": 3198.6796875,
+      "prefill_dev_tokens": 0,
+      "n_prompt": 26,
+      "n_past": 28,
+      "cache_hit_pct": 15.096655415771709,
+      "read_mib": 182.625,
+      "io_s_tok": 0.2699835179999992,
+      "compute_s_tok": 1.1780638290000003,
+      "stall_s_tok": 0.05641494549999992,
+      "flash_wait_s_tok": 0.05641494549999992,
+      "mgmt_s_tok": 0.11650461000000001,
+      "majflt_tok": 4020.5,
+      "cpu_s_tok": 2.991372189500005,
+      "loop_overhead_s_tok": 0.0047432555,
+      "cache_resident_mib": 2705.15625,
+      "cache_budget_mib": 2705.15625,
+      "cache_evictions": 203,
+      "cache_rereads": 29,
+      "cache_discarded": 328,
+      "token_demand_mib": 390.0,
+      "mtp_drafted": 0,
+      "mtp_accepted": 0,
+      "mtp_decodes": 2,
+      "drafted_steps": 0,
+      "mtp_draft_s_tok": 0.0,
+      "ttft_s": 9.287272965
+    }
+  },
+  {
+    "case": "color-blue",
+    "output": {
+      "role": "assistant",
+      "content": "Blue"
+    },
+    "usage": {
+      "prompt_tokens": 94,
+      "completion_tokens": 1,
+      "total_tokens": 95,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "summary": {
+      "cancelled": false,
+      "tokens": 1,
+      "tok_s": 2.325046039980422,
+      "load_s": 25.965937699,
+      "prefill_s": 66.393862943,
+      "prefill_stall_s": 1.2733221920000002,
+      "prefill_io_s": 13.136308724,
+      "prefill_mgmt_s": 0.9730055209999999,
+      "spec_read_mib": 0.0,
+      "spec_experts": 0,
+      "spec_useful": 0,
+      "prefill_tps": 1.4157935061061326,
+      "prefill_read_mib": 5973.8203125,
+      "prefill_dev_tokens": 0,
+      "n_prompt": 94,
+      "n_past": 95,
+      "cache_hit_pct": 23.233016370944025,
+      "read_mib": 203.7421875,
+      "io_s_tok": 0.4104777040000016,
+      "compute_s_tok": 0.29274593899999984,
+      "stall_s_tok": 0.05073624600000003,
+      "flash_wait_s_tok": 0.05073624600000003,
+      "mgmt_s_tok": 0.08661682500000012,
+      "majflt_tok": 18.0,
+      "cpu_s_tok": 1.3040777230000344,
+      "loop_overhead_s_tok": 0.0035398440000000003,
+      "cache_resident_mib": 2210.4375,
+      "cache_budget_mib": 2210.4375,
+      "cache_evictions": 5066,
+      "cache_rereads": 1846,
+      "cache_discarded": 957,
+      "token_demand_mib": 2778.2578125,
+      "mtp_drafted": 0,
+      "mtp_accepted": 0,
+      "mtp_decodes": 1,
+      "drafted_steps": 0,
+      "mtp_draft_s_tok": 0.0,
+      "ttft_s": 66.393862943
+    }
+  },
+  {
+    "case": "color-red",
+    "output": {
+      "role": "assistant",
+      "content": "Red"
+    },
+    "usage": {
+      "prompt_tokens": 94,
+      "completion_tokens": 1,
+      "total_tokens": 95,
+      "prompt_tokens_details": {
+        "cached_tokens": 7
+      }
+    },
+    "summary": {
+      "cancelled": false,
+      "tokens": 1,
+      "tok_s": 0.7985194784501329,
+      "load_s": 25.965937699,
+      "prefill_s": 72.246386274,
+      "prefill_stall_s": 0.8666881760000003,
+      "prefill_io_s": 11.174834335,
+      "prefill_mgmt_s": 0.8473504680000001,
+      "spec_read_mib": 0.0,
+      "spec_experts": 0,
+      "spec_useful": 0,
+      "prefill_tps": 1.2042124801930685,
+      "prefill_read_mib": 5317.125,
+      "prefill_dev_tokens": 0,
+      "n_prompt": 87,
+      "n_past": 95,
+      "cache_hit_pct": 23.155724904741085,
+      "read_mib": 131.0859375,
+      "io_s_tok": 0.3213952070000019,
+      "compute_s_tok": 1.1422904180000004,
+      "stall_s_tok": 0.03888484099999978,
+      "flash_wait_s_tok": 0.03888484099999978,
+      "mgmt_s_tok": 0.07114234499999972,
+      "majflt_tok": 473.0,
+      "cpu_s_tok": 2.796327746999964,
+      "loop_overhead_s_tok": 0.002373906,
+      "cache_resident_mib": 1495.8515625,
+      "cache_budget_mib": 1496.5078125,
+      "cache_evictions": 9537,
+      "cache_rereads": 5380,
+      "cache_discarded": 1540,
+      "token_demand_mib": 2795.90625,
+      "mtp_drafted": 0,
+      "mtp_accepted": 0,
+      "mtp_decodes": 1,
+      "drafted_steps": 0,
+      "mtp_draft_s_tok": 0.0,
+      "ttft_s": 72.246386274
+    }
+  }
+]

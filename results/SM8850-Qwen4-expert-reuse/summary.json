@@ -1,0 +1,129 @@
+{
+  "trials": [
+    {
+      "mode": "hybrid-128",
+      "trial": 1,
+      "decode": 6.200601700343415,
+      "prefill": 9.547200026891252,
+      "ttft": 24.382,
+      "compute_ms": 136.79788274999999,
+      "stall_ms": 13.963885265625004,
+      "rss_gib": 6.923252105712891,
+      "final_cache_mib": 3072.0,
+      "battery_start": 24.6,
+      "battery_end": 25.0
+    },
+    {
+      "mode": "hybrid-ranked",
+      "trial": 2,
+      "decode": 6.088507939162396,
+      "prefill": 12.013453991351374,
+      "ttft": 19.495,
+      "compute_ms": 140.44185560937493,
+      "stall_ms": 13.290239593749996,
+      "rss_gib": 7.792255401611328,
+      "final_cache_mib": 3072.0,
+      "battery_start": 25.0,
+      "battery_end": 27.0,
+      "layer3_hits": 53,
+      "layer3_merge_median_ms": 1.508,
+      "layer18_hits": 38,
+      "layer18_merge_median_ms": 1.346,
+      "merge_ms_per_token": 2.057875
+    },
+    {
+      "mode": "hybrid-ranked-reuse",
+      "trial": 3,
+      "decode": 6.178962236754223,
+      "prefill": 9.186961726602616,
+      "ttft": 25.377,
+      "compute_ms": 136.53025775000003,
+      "stall_ms": 14.559203890624998,
+      "rss_gib": 8.04366683959961,
+      "final_cache_mib": 3072.0,
+      "battery_start": 27.0,
+      "battery_end": 29.0,
+      "layer3_hits": 53,
+      "layer3_merge_median_ms": 0.307,
+      "layer18_hits": 38,
+      "layer18_merge_median_ms": 0.282,
+      "merge_ms_per_token": 0.45259375
+    },
+    {
+      "mode": "hybrid-ranked-reuse",
+      "trial": 4,
+      "decode": 6.246772242759186,
+      "prefill": 12.400095132165301,
+      "ttft": 18.902,
+      "compute_ms": 136.533594765625,
+      "stall_ms": 12.40280509375,
+      "rss_gib": 8.359077453613281,
+      "final_cache_mib": 3072.0,
+      "battery_start": 29.0,
+      "battery_end": 30.1,
+      "layer3_hits": 53,
+      "layer3_merge_median_ms": 0.307,
+      "layer18_hits": 38,
+      "layer18_merge_median_ms": 0.277,
+      "merge_ms_per_token": 0.44396875
+    },
+    {
+      "mode": "hybrid-ranked",
+      "trial": 5,
+      "decode": 6.092186262107165,
+      "prefill": 11.648260310719904,
+      "ttft": 20.098,
+      "compute_ms": 140.00257029687504,
+      "stall_ms": 13.371029843749996,
+      "rss_gib": 8.104400634765625,
+      "final_cache_mib": 3072.0,
+      "battery_start": 30.1,
+      "battery_end": 31.0,
+      "layer3_hits": 53,
+      "layer3_merge_median_ms": 1.511,
+      "layer18_hits": 38,
+      "layer18_merge_median_ms": 1.3685,
+      "merge_ms_per_token": 2.059796875
+    },
+    {
+      "mode": "hybrid-128",
+      "trial": 6,
+      "decode": 6.218971068786007,
+      "prefill": 8.06076067071037,
+      "ttft": 28.812,
+      "compute_ms": 135.75984756249997,
+      "stall_ms": 14.281794406249995,
+      "rss_gib": 8.341697692871094,
+      "final_cache_mib": 3072.0,
+      "battery_start": 31.0,
+      "battery_end": 32.1
+    }
+  ],
+  "means": {
+    "hybrid-128": {
+      "decode": 6.209786384564711,
+      "prefill": 8.80398034880081,
+      "ttft": 26.597,
+      "rss_gib": 7.632474899291992,
+      "compute_ms": 136.27886515625,
+      "stall_ms": 14.1228398359375
+    },
+    "hybrid-ranked": {
+      "decode": 6.09034710063478,
+      "prefill": 11.830857151035639,
+      "ttft": 19.7965,
+      "rss_gib": 7.948328018188477,
+      "compute_ms": 140.222212953125,
+      "stall_ms": 13.330634718749996
+    },
+    "hybrid-ranked-reuse": {
+      "decode": 6.212867239756704,
+      "prefill": 10.793528429383958,
+      "ttft": 22.139499999999998,
+      "rss_gib": 8.201372146606445,
+      "compute_ms": 136.53192625781253,
+      "stall_ms": 13.481004492187498
+    }
+  },
+  "ranked_routes_and_text_equal": true
+}

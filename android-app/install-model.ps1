@@ -1,7 +1,8 @@
 param(
     [string]$Sdk = $env:ANDROID_HOME,
     [string]$Models = (Join-Path (Split-Path $PSScriptRoot) 'models'),
-    [string]$Device
+    [string]$Device,
+    [switch]$MiniCPM
 )
 $ErrorActionPreference = 'Stop'
 if (!$Sdk) { $Sdk = 'D:\Program Files\Android\Sdk' }
@@ -9,7 +10,12 @@ $adb = Join-Path $Sdk 'platform-tools/adb.exe'
 $selector = if ($Device) { @('-s', $Device) } else { @() }
 $package = 'dev.qwen4.streamchat'
 $dest = "/sdcard/Android/data/$package/files/models"
-$manifest = Get-Content -Raw (Join-Path (Split-Path $PSScriptRoot) 'model.json') | ConvertFrom-Json
+$catalog = if ($MiniCPM) { 'minicpm.json' } else { 'model.json' }
+if ($MiniCPM) {
+    $dest += '/minicpm'
+    if (!$PSBoundParameters.ContainsKey('Models')) { $Models = Join-Path $Models 'minicpm' }
+}
+$manifest = Get-Content -Raw (Join-Path (Split-Path $PSScriptRoot) $catalog) | ConvertFrom-Json
 
 function Invoke-Adb {
     & $adb @selector @args
@@ -17,7 +23,7 @@ function Invoke-Adb {
 }
 
 Invoke-Adb shell "pm path $package | grep -q '^package:'"
-Invoke-Adb shell "test -d $dest || { echo 'Open Qwen4 once to prepare the model directory'; exit 1; }"
+Invoke-Adb shell "test -d $dest || { echo 'Open the app and select the target model to prepare its directory'; exit 1; }"
 foreach ($entry in $manifest) {
     $name = Split-Path -Leaf $entry.Path
     $target = "$dest/$name"

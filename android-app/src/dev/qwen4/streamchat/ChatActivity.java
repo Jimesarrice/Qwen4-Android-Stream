@@ -36,7 +36,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 public final class ChatActivity extends Activity {
+    private static final boolean SHOW_MODEL_SWITCH = false;
     private static final int IMPORT = 1;
+    private static final int PICK_IMAGE = 2;
     private static final int INK = Color.rgb(23, 45, 43);
     private static final int MUTED = Color.rgb(69, 95, 88);
     private static final int PAPER = Color.rgb(246, 248, 246);
@@ -59,6 +61,10 @@ public final class ChatActivity extends Activity {
     private Button settings;
     private Button clear;
     private Button importModels;
+    private Button attach;
+    private TextView title;
+    private boolean minicpm;
+    private String imageData;
     private Engine.Mode mode;
     private boolean busy;
     private boolean generating;
@@ -67,12 +73,14 @@ public final class ChatActivity extends Activity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         prefs = getSharedPreferences("chat", MODE_PRIVATE);
+        minicpm = SHOW_MODEL_SWITCH && prefs.getBoolean("minicpm", false);
         mode = Engine.Mode.fromIndex(prefs.getInt("mode", prefs.getBoolean("npu", false) ? 1 : 0));
+        if (minicpm) mode = Engine.Mode.fromIndex(prefs.getInt("minicpm-mode", 1));
         engine = new Engine(this);
         restoreTurns();
         buildView();
         try {
-            models = new Models(this);
+            models = new Models(this, minicpm);
             refresh();
         } catch (Exception e) {
             status.setText("模型目录不可用 · " + e.getMessage());
@@ -111,7 +119,7 @@ public final class ChatActivity extends Activity {
         });
 
         LinearLayout bar = row();
-        TextView title = label("Qwen4", 26, INK);
+        title = label(minicpm ? "MiniCPM-V" : "Qwen4", 24, INK);
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         bar.addView(title, new LinearLayout.LayoutParams(0, dp(48), 1));
         clear = button("新对话", false);
@@ -138,6 +146,17 @@ public final class ChatActivity extends Activity {
         importModels = button("导入 GGUF 分片", true);
         importModels.setOnClickListener(v -> pickModels());
         root.addView(importModels);
+        attach = button("选择本轮图片", false);
+        attach.setOnClickListener(v -> {
+            if (imageData != null) {
+                imageData = null;
+                controls();
+            } else {
+                startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("image/*")
+                        .addCategory(Intent.CATEGORY_OPENABLE), PICK_IMAGE);
+            }
+        });
+        root.addView(attach);
         scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         conversation = column();
@@ -176,13 +195,17 @@ public final class ChatActivity extends Activity {
 
     private void refresh() {
         int present = models == null ? 0 : models.present();
-        if (present == 2) status.setText("35B-A3B · UD-IQ2_M · " + mode.label);
-        else status.setText("首次使用需要导入两片 UD-IQ2_M 模型（" + present + "/2）");
+        title.setText(minicpm ? "MiniCPM-V" : "Qwen4");
+        if (present == 2) status.setText((minicpm ? "4.7 · IQ3_XS" : "35B-A3B · UD-IQ2_M") + " · " + mode.label);
+        else status.setText((minicpm ? "请导入 IQ3_XS 主模型和 mmproj-model-f16.gguf" : "请导入两片 UD-IQ2_M 模型") + "（" + present + "/2）");
         controls();
     }
 
     private void controls() {
         boolean ready = models != null && models.present() == 2;
+        attach.setVisibility(minicpm && ready ? View.VISIBLE : View.GONE);
+        attach.setEnabled(!busy);
+        attach.setText(imageData == null ? "选择本轮图片" : "移除本轮图片");
         importModels.setVisibility(ready ? View.GONE : View.VISIBLE);
         importModels.setEnabled(!busy);
         clear.setEnabled(!busy && !turns.isEmpty());
@@ -195,18 +218,43 @@ public final class ChatActivity extends Activity {
     }
 
     private void showSettings() {
-        new AlertDialog.Builder(this).setTitle("Qwen4-35B-A3B")
-                .setSingleChoiceItems(new String[]{Engine.Mode.CPU.label, Engine.Mode.NPU.label, Engine.Mode.HYBRID.label}, mode.ordinal(),
+        String[] labels = java.util.Arrays.stream(Engine.Mode.values()).limit(minicpm ? 2 : Engine.Mode.values().length)
+                .map(m -> m.label).toArray(String[]::new);
+        AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(this).setTitle(minicpm ? "MiniCPM-V 4.7" : "Qwen4-35B-A3B")
+                .setSingleChoiceItems(labels, mode.ordinal(),
                         (dialog, index) -> {
                             mode = Engine.Mode.fromIndex(index);
-                            prefs.edit().putInt("mode", mode.ordinal()).apply();
+                            prefs.edit().putInt(minicpm ? "minicpm-mode" : "mode", mode.ordinal()).apply();
                             engine.resetFallback();
                             engine.stop();
                             refresh();
                             dialog.dismiss();
                         })
                 .setNeutralButton("导入 GGUF", (dialog, which) -> pickModels())
-                .setNegativeButton("关闭", null).show();
+                .setNegativeButton("关闭", null);
+        if (SHOW_MODEL_SWITCH) {
+            dialogBuilder.setPositiveButton(minicpm ? "切换至 Qwen4" : "切换至 MiniCPM-V", (dialog, which) -> switchModel());
+        }
+        dialogBuilder.show();
+    }
+
+    private void switchModel() {
+        try {
+            Models next = new Models(this, !minicpm);
+            engine.stop();
+            engine.resetFallback();
+            models = next;
+            minicpm = next.minicpm;
+            prefs.edit().putBoolean("minicpm", minicpm).apply();
+            mode = Engine.Mode.fromIndex(prefs.getInt(minicpm ? "minicpm-mode" : "mode", minicpm ? 1 : 0));
+            imageData = null;
+            turns.clear();
+            restoreTurns();
+            drawTurns();
+            refresh();
+        } catch (Exception e) {
+            status.setText("模型目录不可用 · " + e.getMessage());
+        }
     }
 
     private void pickModels() {
@@ -219,6 +267,20 @@ public final class ChatActivity extends Activity {
     @Override
     protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
+        if (request == PICK_IMAGE && result == RESULT_OK && data != null && data.getData() != null && minicpm) {
+            Uri uri = data.getData();
+            busy = true;
+            controls();
+            worker.execute(() -> {
+                try {
+                    String encoded = encodeImage(uri);
+                    runOnUiThread(() -> { if (!isDestroyed()) { imageData = encoded; busy = false; refresh(); } });
+                } catch (Exception e) {
+                    runOnUiThread(() -> { if (!isDestroyed()) { busy = false; controls(); status.setText("图片读取失败 · " + e.getMessage()); } });
+                }
+            });
+            return;
+        }
         if (request != IMPORT || result != RESULT_OK || data == null || models == null) return;
         List<Uri> files = new ArrayList<>();
         ClipData clip = data.getClipData();
@@ -248,19 +310,44 @@ public final class ChatActivity extends Activity {
         });
     }
 
+    private String encodeImage(Uri uri) throws java.io.IOException {
+        android.graphics.ImageDecoder.Source source = android.graphics.ImageDecoder.createSource(getContentResolver(), uri);
+        android.graphics.Bitmap bitmap = android.graphics.ImageDecoder.decodeBitmap(source, (decoder, info, src) -> {
+            int w = info.getSize().getWidth(), h = info.getSize().getHeight();
+            double scale = Math.min(1.0, 896.0 / Math.max(w, h));
+            decoder.setTargetSize(Math.max(1, (int)(w * scale)), Math.max(1, (int)(h * scale)));
+            decoder.setAllocator(android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE);
+        });
+        try {
+            java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+            if (!bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, bytes))
+                throw new java.io.IOException("JPEG 编码失败");
+            return "data:image/jpeg;base64," + android.util.Base64.encodeToString(bytes.toByteArray(), android.util.Base64.NO_WRAP);
+        } finally {
+            bitmap.recycle();
+        }
+    }
+
     private void submit() {
         String prompt = composer.getText().toString().trim();
         if (prompt.isEmpty() || busy || models == null || models.present() != 2) return;
         JSONArray messages;
         try {
             messages = buildMessages(prompt);
+            if (imageData != null) {
+                JSONArray parts = new JSONArray().put(new JSONObject().put("type", "image_url")
+                        .put("image_url", new JSONObject().put("url", imageData)))
+                        .put(new JSONObject().put("type", "text").put("text", prompt));
+                messages.getJSONObject(messages.length() - 1).put("content", parts);
+            }
         } catch (Exception e) {
             status.setText(e.getMessage());
             return;
         }
         composer.setText("");
         getSystemService(InputMethodManager.class).hideSoftInputFromWindow(composer.getWindowToken(), 0);
-        Turn turn = new Turn(prompt, "", false);
+        Turn turn = new Turn(imageData == null ? prompt : "[图片] " + prompt, "", false);
+        imageData = null;
         turns.add(turn);
         if (turns.size() > HISTORY_LIMIT) turns.remove(0);
         drawTurns();
@@ -351,7 +438,7 @@ public final class ChatActivity extends Activity {
 
     private void restoreTurns() {
         try {
-            JSONArray history = new JSONArray(prefs.getString("turns", "[]"));
+            JSONArray history = new JSONArray(prefs.getString(minicpm ? "minicpm-turns" : "turns", "[]"));
             for (int i = 0; i < history.length(); i++) {
                 JSONObject turn = history.getJSONObject(i);
                 turns.add(new Turn(turn.getString("prompt"), turn.getString("answer"),
@@ -372,7 +459,7 @@ public final class ChatActivity extends Activity {
         } catch (JSONException invalid) {
             return;
         }
-        prefs.edit().putString("turns", history.toString()).apply();
+        prefs.edit().putString(minicpm ? "minicpm-turns" : "turns", history.toString()).apply();
     }
 
     private void drawTurns() {

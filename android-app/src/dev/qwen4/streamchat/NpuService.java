@@ -27,13 +27,16 @@ public final class NpuService extends Service {
             data.enforceInterface(INTERFACE);
             if (!started.compareAndSet(false, true)) throw new IllegalStateException("引擎已经启动");
             ParcelFileDescriptor output = ParcelFileDescriptor.CREATOR.createFromParcel(data);
-            boolean gpu = data.readInt() != 0;
+            int gpuBatch = data.readInt();
+            boolean minicpm = data.readInt() != 0;
             new Thread(() -> {
                 try (ParcelFileDescriptor log = output) {
                     System.loadLibrary("qwen4-service");
+                    if (gpuBatch > 0)
+                        android.system.Os.setenv("Q4_HYBRID_UBATCH", Integer.toString(gpuBatch), true);
                     serve(getApplicationInfo().nativeLibraryDir,
                             new File(getNoBackupFilesDir(), "engine").getPath(),
-                            new Models(NpuService.this).first().getPath(), log.getFd(), gpu);
+                            new Models(NpuService.this, minicpm).first().getPath(), log.getFd(), gpuBatch > 0);
                 } catch (Exception | LinkageError e) {
                     Log.e("Qwen4Stream", "NPU service failed", e);
                 } finally {

@@ -13,7 +13,7 @@
 #include <vector>
 
 namespace {
-constexpr uint32_t width = 2048, keys = 8192, values = 2048, max_tokens = 64;
+constexpr uint32_t width = 2048, keys = 8192, values = 2048;
 constexpr uint32_t code[] = {
 #include "ple.spv.inc"
 };

@@ -1,0 +1,36 @@
+{
+  "vision_htp": true,
+  "dspark": false,
+  "label": "pf0",
+  "images": 0,
+  "wall_ms": 10833,
+  "ttft_ms": 1958,
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 40,
+    "prompt_ms": 1957.233,
+    "prompt_per_token_ms": 48.930825,
+    "prompt_per_second": 20.43701490829145,
+    "predicted_n": 128,
+    "predicted_ms": 8875.213,
+    "predicted_per_token_ms": 69.3376015625,
+    "predicted_per_second": 14.422189078729717
+  },
+  "response": "你好！很高兴能为你解释这个技术概念。我们可以把“大语言模型”想象成一个超级聪明的“大脑”，而手机是它的“载体”。以下是向高中生解释的三个要点：\n\n### 1. 为什么要量化？（为了解决“空间”和“力气”的问题）\n\n*   **模型太大了，手机“装不下”：** 现代大语言模型（比如 70 亿参数规模的模型）如果以最高精度（16 位或 32 位）存储，体积非常庞大。手机存储芯片的容量有限，就像一个大书包，如果模型占满了一半，",
+  "request": {
+    "prompt": "请用中文分三点向高中生解释，为什么手机在本地运行大语言模型时需要量化，以及量化会怎样影响速度和回答质量。",
+    "max_tokens": 128
+  },
+  "client": {
+    "done": true,
+    "prompt_tokens": 40,
+    "completion_tokens": 128,
+    "prefill_ms": 1957.233,
+    "decode_ms": 8875.213,
+    "decode_tok_s": 14.422189078729717,
+    "ttft_s": 1.971295989,
+    "elapsed_s": 10.847278381
+  },
+  "budget_mb": 12700,
+  "ctx": 2048
+}

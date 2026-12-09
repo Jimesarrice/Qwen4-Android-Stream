@@ -1,0 +1,1428 @@
+{
+  "device": "SM8850 / Adreno 840 / Hexagon v81",
+  "runtime": "MobiInfer Android v0.4.7",
+  "model": "MiniCPM-V 4.7 Q2_K dense / Q1 experts / DSpark",
+  "context": 2048,
+  "budget_decimal_mb": 12700,
+  "repeat_order": "per prompt: npu gpu limited host hvx hvx host limited gpu npu; official: npu host host npu",
+  "cases": {
+    "code": {
+      "prompt": "Write a Python function that performs binary search on a sorted list. Include a short docstring and a test example.",
+      "max_tokens": 128
+    },
+    "zh": {
+      "prompt": "请用中文分三点向高中生解释，为什么手机在本地运行大语言模型时需要量化，以及量化会怎样影响速度和回答质量。",
+      "max_tokens": 128
+    }
+  },
+  "trials": [
+    {
+      "case": "code",
+      "entry": "hybrid",
+      "arm": "npu",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 1591.11,
+        "prompt_per_token_ms": 45.46028571428571,
+        "prompt_per_second": 21.99722206509921,
+        "predicted_n": 128,
+        "predicted_ms": 5159.733,
+        "predicted_per_token_ms": 40.3104140625,
+        "predicted_per_second": 24.807485193516797,
+        "draft_n": 108,
+        "draft_n_accepted": 90
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 35,
+        "completion_tokens": 128,
+        "prefill_ms": 1591.11,
+        "decode_ms": 5159.733,
+        "decode_tok_s": 24.807485193516797,
+        "ttft_s": 1.610355989,
+        "elapsed_s": 6.772006612
+      },
+      "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+      "draft_gen_ms": 539.036,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=8 reserved=[240,256) workers=8 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     36     36, #gen drafts =     36, #acc drafts =    34, #gen tokens =    108, #acc tokens =    90, dur(b,g,a) = 0.000, 539.036, 0.005 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=44644 promoted=0 joined=41 reused=28303 reads=8122 evicted=2417 stale_tasks=0 failed=0 own_reads=2708 retry_reads=0 pf_reads=5414 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": []
+    },
+    {
+      "case": "code",
+      "entry": "hybrid",
+      "arm": "npu",
+      "run": 2,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 1638.262,
+        "prompt_per_token_ms": 46.80748571428571,
+        "prompt_per_second": 21.364104154280575,
+        "predicted_n": 128,
+        "predicted_ms": 5253.769,
+        "predicted_per_token_ms": 41.0450703125,
+        "predicted_per_second": 24.363461735755795,
+        "draft_n": 108,
+        "draft_n_accepted": 90
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 35,
+        "completion_tokens": 128,
+        "prefill_ms": 1638.262,
+        "decode_ms": 5253.769,
+        "decode_tok_s": 24.363461735755795,
+        "ttft_s": 1.659280781,
+        "elapsed_s": 6.915193279
+      },
+      "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+      "draft_gen_ms": 550.895,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=8 reserved=[240,256) workers=8 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     36     36, #gen drafts =     36, #acc drafts =    34, #gen tokens =    108, #acc tokens =    90, dur(b,g,a) = 0.000, 550.895, 0.003 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=44644 promoted=0 joined=16 reused=28326 reads=8120 evicted=2415 stale_tasks=0 failed=0 own_reads=2710 retry_reads=0 pf_reads=5410 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": []
+    },
+    {
+      "case": "code",
+      "entry": "hybrid",
+      "arm": "host",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 1647.997,
+        "prompt_per_token_ms": 47.08562857142857,
+        "prompt_per_second": 21.237902738900615,
+        "predicted_n": 128,
+        "predicted_ms": 5124.876,
+        "predicted_per_token_ms": 40.03809375,
+        "predicted_per_second": 24.97621405864259,
+        "draft_n": 108,
+        "draft_n_accepted": 90
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 35,
+        "completion_tokens": 128,
+        "prefill_ms": 1647.997,
+        "decode_ms": 5124.876,
+        "decode_tok_s": 24.97621405864259,
+        "ttft_s": 1.661432968,
+        "elapsed_s": 6.788117028
+      },
+      "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+      "draft_gen_ms": 549.129,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=8 reserved=[240,256) workers=4 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     36     36, #gen drafts =     36, #acc drafts =    34, #gen tokens =    108, #acc tokens =    90, dur(b,g,a) = 0.001, 549.129, 0.007 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=44645 promoted=0 joined=11 reused=28331 reads=8123 evicted=2418 stale_tasks=0 failed=0 own_reads=2710 retry_reads=0 pf_reads=5413 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "LLAMA_MOE_PREFETCH_WORKERS=4"
+      ]
+    },
+    {
+      "case": "code",
+      "entry": "hybrid",
+      "arm": "host",
+      "run": 2,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 1676.486,
+        "prompt_per_token_ms": 47.8996,
+        "prompt_per_second": 20.877001060551653,
+        "predicted_n": 128,
+        "predicted_ms": 5167.957,
+        "predicted_per_token_ms": 40.3746640625,
+        "predicted_per_second": 24.768007938146543,
+        "draft_n": 108,
+        "draft_n_accepted": 90
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 35,
+        "completion_tokens": 128,
+        "prefill_ms": 1676.486,
+        "decode_ms": 5167.957,
+        "decode_tok_s": 24.768007938146543,
+        "ttft_s": 1.692654583,
+        "elapsed_s": 6.862623643
+      },
+      "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+      "draft_gen_ms": 556.918,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=8 reserved=[240,256) workers=4 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     36     36, #gen drafts =     36, #acc drafts =    34, #gen tokens =    108, #acc tokens =    90, dur(b,g,a) = 0.001, 556.918, 0.006 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=44643 promoted=0 joined=18 reused=28324 reads=8124 evicted=2419 stale_tasks=0 failed=0 own_reads=2710 retry_reads=0 pf_reads=5414 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "LLAMA_MOE_PREFETCH_WORKERS=4"
+      ]
+    },
+    {
+      "case": "code",
+      "entry": "hybrid",
+      "arm": "limited",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 1636.94,
+        "prompt_per_token_ms": 46.76971428571429,
+        "prompt_per_second": 21.3813578994954,
+        "predicted_n": 128,
+        "predicted_ms": 6080.777,
+        "predicted_per_token_ms": 47.5060703125,
+        "predicted_per_second": 21.04994147951816,
+        "draft_n": 108,
+        "draft_n_accepted": 90
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 35,
+        "completion_tokens": 128,
+        "prefill_ms": 1636.94,
+        "decode_ms": 6080.777,
+        "decode_tok_s": 21.04994147951816,
+        "ttft_s": 1.653299479,
+        "elapsed_s": 7.735039841
+      },
+      "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+      "draft_gen_ms": 907.356,
+      "evidence": [
+        "hybrid: draft on GPUOpenCL QUALCOMM Adreno(TM) 840",
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=8 reserved=[240,256) workers=8 queue_cap=4",
+        "hybrid OpenCL matmul executed node_143",
+        "hybrid OpenCL matmul executed node_148",
+        "hybrid OpenCL matmul executed node_150",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     36     36, #gen drafts =     36, #acc drafts =    34, #gen tokens =    108, #acc tokens =    90, dur(b,g,a) = 0.001, 907.356, 0.011 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=44643 promoted=0 joined=28 reused=28317 reads=8119 evicted=2414 stale_tasks=0 failed=0 own_reads=2707 retry_reads=0 pf_reads=5412 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "MINICPM_CL_SUBSET='blk[.]4[.].*'"
+      ]
+    },
+    {
+      "case": "code",
+      "entry": "hybrid",
+      "arm": "limited",
+      "run": 2,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 1679.836,
+        "prompt_per_token_ms": 47.99531428571429,
+        "prompt_per_second": 20.835367262042247,
+        "predicted_n": 128,
+        "predicted_ms": 6098.698,
+        "predicted_per_token_ms": 47.646078125,
+        "predicted_per_second": 20.98808630956968,
+        "draft_n": 108,
+        "draft_n_accepted": 90
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 35,
+        "completion_tokens": 128,
+        "prefill_ms": 1679.836,
+        "decode_ms": 6098.698,
+        "decode_tok_s": 20.98808630956968,
+        "ttft_s": 1.696669635,
+        "elapsed_s": 7.796008434
+      },
+      "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+      "draft_gen_ms": 906.861,
+      "evidence": [
+        "hybrid: draft on GPUOpenCL QUALCOMM Adreno(TM) 840",
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=8 reserved=[240,256) workers=8 queue_cap=4",
+        "hybrid OpenCL matmul executed node_143",
+        "hybrid OpenCL matmul executed node_148",
+        "hybrid OpenCL matmul executed node_150",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     36     36, #gen drafts =     36, #acc drafts =    34, #gen tokens =    108, #acc tokens =    90, dur(b,g,a) = 0.001, 906.861, 0.013 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=44642 promoted=0 joined=34 reused=28310 reads=8124 evicted=2419 stale_tasks=0 failed=0 own_reads=2708 retry_reads=0 pf_reads=5416 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "MINICPM_CL_SUBSET='blk[.]4[.].*'"
+      ]
+    },
+    {
+      "case": "code",
+      "entry": "hybrid",
+      "arm": "gpu",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 1700.005,
+        "prompt_per_token_ms": 48.57157142857143,
+        "prompt_per_second": 20.588174740662527,
+        "predicted_n": 128,
+        "predicted_ms": 7649.179,
+        "predicted_per_token_ms": 59.7592109375,
+        "predicted_per_second": 16.7338220219451,
+        "draft_n": 108,
+        "draft_n_accepted": 90
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 35,
+        "completion_tokens": 128,
+        "prefill_ms": 1700.005,
+        "decode_ms": 7649.179,
+        "decode_tok_s": 16.7338220219451,
+        "ttft_s": 1.718821562,
+        "elapsed_s": 9.371172444
+      },
+      "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+      "draft_gen_ms": 2046.484,
+      "evidence": [
+        "hybrid: draft on GPUOpenCL QUALCOMM Adreno(TM) 840",
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=8 reserved=[240,256) workers=8 queue_cap=4",
+        "hybrid OpenCL matmul executed node_3",
+        "hybrid OpenCL matmul executed node_8",
+        "hybrid OpenCL matmul executed node_10",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     36     36, #gen drafts =     36, #acc drafts =    34, #gen tokens =    108, #acc tokens =    90, dur(b,g,a) = 0.002, 2046.484, 0.008 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=44609 promoted=0 joined=35 reused=28255 reads=8092 evicted=2388 stale_tasks=0 failed=0 own_reads=2714 retry_reads=0 pf_reads=5378 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": []
+    },
+    {
+      "case": "code",
+      "entry": "hybrid",
+      "arm": "gpu",
+      "run": 2,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 1674.515,
+        "prompt_per_token_ms": 47.84328571428572,
+        "prompt_per_second": 20.901574485746618,
+        "predicted_n": 128,
+        "predicted_ms": 7750.468,
+        "predicted_per_token_ms": 60.55053125,
+        "predicted_per_second": 16.51513173139996,
+        "draft_n": 108,
+        "draft_n_accepted": 90
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 35,
+        "completion_tokens": 128,
+        "prefill_ms": 1674.515,
+        "decode_ms": 7750.468,
+        "decode_tok_s": 16.51513173139996,
+        "ttft_s": 1.691417135,
+        "elapsed_s": 9.442976195
+      },
+      "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+      "draft_gen_ms": 2061.181,
+      "evidence": [
+        "hybrid: draft on GPUOpenCL QUALCOMM Adreno(TM) 840",
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=8 reserved=[240,256) workers=8 queue_cap=4",
+        "hybrid OpenCL matmul executed node_3",
+        "hybrid OpenCL matmul executed node_8",
+        "hybrid OpenCL matmul executed node_10",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     36     36, #gen drafts =     36, #acc drafts =    34, #gen tokens =    108, #acc tokens =    90, dur(b,g,a) = 0.001, 2061.181, 0.012 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=44606 promoted=0 joined=32 reused=28258 reads=8092 evicted=2388 stale_tasks=0 failed=0 own_reads=2714 retry_reads=0 pf_reads=5378 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": []
+    },
+    {
+      "case": "code",
+      "entry": "hybrid",
+      "arm": "hvx",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 1623.938,
+        "prompt_per_token_ms": 46.398228571428575,
+        "prompt_per_second": 21.552546956841947,
+        "predicted_n": 128,
+        "predicted_ms": 5342.349,
+        "predicted_per_token_ms": 41.7371015625,
+        "predicted_per_second": 23.959497966156835,
+        "draft_n": 108,
+        "draft_n_accepted": 90
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 35,
+        "completion_tokens": 128,
+        "prefill_ms": 1623.938,
+        "decode_ms": 5342.349,
+        "decode_tok_s": 23.959497966156835,
+        "ttft_s": 1.637487551,
+        "elapsed_s": 6.981404424
+      },
+      "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+      "draft_gen_ms": 567.344,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=8 reserved=[240,256) workers=8 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     36     36, #gen drafts =     36, #acc drafts =    34, #gen tokens =    108, #acc tokens =    90, dur(b,g,a) = 0.001, 567.344, 0.005 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=44643 promoted=0 joined=20 reused=28324 reads=8122 evicted=2417 stale_tasks=0 failed=0 own_reads=2708 retry_reads=0 pf_reads=5414 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "GGML_HEXAGON_MM_DENSE_HVX_MAX_ROWS=4"
+      ]
+    },
+    {
+      "case": "code",
+      "entry": "hybrid",
+      "arm": "hvx",
+      "run": 2,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 1630.295,
+        "prompt_per_token_ms": 46.57985714285714,
+        "prompt_per_second": 21.46850723335347,
+        "predicted_n": 128,
+        "predicted_ms": 5332.377,
+        "predicted_per_token_ms": 41.6591953125,
+        "predicted_per_second": 24.004304271809737,
+        "draft_n": 108,
+        "draft_n_accepted": 90
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 35,
+        "completion_tokens": 128,
+        "prefill_ms": 1630.295,
+        "decode_ms": 5332.377,
+        "decode_tok_s": 24.004304271809737,
+        "ttft_s": 1.646496302,
+        "elapsed_s": 6.980804373
+      },
+      "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+      "draft_gen_ms": 564.336,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=8 reserved=[240,256) workers=8 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     36     36, #gen drafts =     36, #acc drafts =    34, #gen tokens =    108, #acc tokens =    90, dur(b,g,a) = 0.001, 564.336, 0.004 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=44642 promoted=0 joined=21 reused=28324 reads=8120 evicted=2415 stale_tasks=0 failed=0 own_reads=2707 retry_reads=0 pf_reads=5413 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "GGML_HEXAGON_MM_DENSE_HVX_MAX_ROWS=4"
+      ]
+    },
+    {
+      "case": "code",
+      "entry": "placement",
+      "arm": "one",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 1645.914,
+        "prompt_per_token_ms": 47.026114285714286,
+        "prompt_per_second": 21.26478054138916,
+        "predicted_n": 128,
+        "predicted_ms": 5416.523,
+        "predicted_per_token_ms": 42.3165859375,
+        "predicted_per_second": 23.63139600810335,
+        "draft_n": 108,
+        "draft_n_accepted": 90
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 35,
+        "completion_tokens": 128,
+        "prefill_ms": 1645.914,
+        "decode_ms": 5416.523,
+        "decode_tok_s": 23.63139600810335,
+        "ttft_s": 1.659977396,
+        "elapsed_s": 7.078835154
+      },
+      "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+      "draft_gen_ms": 566.2,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=8 reserved=[240,256) workers=4 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     36     36, #gen drafts =     36, #acc drafts =    34, #gen tokens =    108, #acc tokens =    90, dur(b,g,a) = 0.001, 566.200, 0.005 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=44642 promoted=0 joined=12 reused=28331 reads=8124 evicted=2419 stale_tasks=0 failed=0 own_reads=2709 retry_reads=0 pf_reads=5415 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "MINICPM_TOP_ONE=1 LLAMA_MOE_PREFETCH_WORKERS=4"
+      ]
+    },
+    {
+      "case": "code",
+      "entry": "placement",
+      "arm": "two",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 1645.911,
+        "prompt_per_token_ms": 47.026028571428576,
+        "prompt_per_second": 21.264819300679076,
+        "predicted_n": 128,
+        "predicted_ms": 5345.914,
+        "predicted_per_token_ms": 41.764953125,
+        "predicted_per_second": 23.943520228720477,
+        "draft_n": 108,
+        "draft_n_accepted": 90
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 35,
+        "completion_tokens": 128,
+        "prefill_ms": 1645.911,
+        "decode_ms": 5345.914,
+        "decode_tok_s": 23.943520228720477,
+        "ttft_s": 1.672225468,
+        "elapsed_s": 7.021363487
+      },
+      "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+      "draft_gen_ms": 568.126,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=8 reserved=[240,256) workers=2 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     36     36, #gen drafts =     36, #acc drafts =    34, #gen tokens =    108, #acc tokens =    90, dur(b,g,a) = 0.001, 568.126, 0.009 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=44666 promoted=0 joined=44 reused=28268 reads=8096 evicted=2396 stale_tasks=0 failed=0 own_reads=2740 retry_reads=0 pf_reads=5356 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "LLAMA_MOE_PREFETCH_WORKERS=2"
+      ]
+    },
+    {
+      "case": "code",
+      "entry": "placement",
+      "arm": "merge",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 1632.558,
+        "prompt_per_token_ms": 46.64451428571429,
+        "prompt_per_second": 21.438748271118087,
+        "predicted_n": 128,
+        "predicted_ms": 5437.959,
+        "predicted_per_token_ms": 42.4840546875,
+        "predicted_per_second": 23.538242932688533,
+        "draft_n": 108,
+        "draft_n_accepted": 90
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 35,
+        "completion_tokens": 128,
+        "prefill_ms": 1632.558,
+        "decode_ms": 5437.959,
+        "decode_tok_s": 23.538242932688533,
+        "ttft_s": 1.659237083,
+        "elapsed_s": 7.099448903
+      },
+      "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+      "draft_gen_ms": 567.739,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=8 reserved=[240,256) workers=4 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     36     36, #gen drafts =     36, #acc drafts =    34, #gen tokens =    108, #acc tokens =    90, dur(b,g,a) = 0.001, 567.739, 0.002 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=44665 promoted=0 joined=181 reused=28157 reads=8116 evicted=2415 stale_tasks=0 failed=0 own_reads=2714 retry_reads=0 pf_reads=5402 prewarm_reads=0 quota_skipped=2 capacity_skipped=0"
+      ],
+      "settings": [
+        "LLAMA_MOE_PREFETCH_WORKERS=4 LLAMA_MOE_MERGE_READS=2 LLAMA_MOE_MERGE_PREFETCH=2"
+      ]
+    },
+    {
+      "case": "code",
+      "entry": "official",
+      "arm": "npu",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 1697.181,
+        "prompt_per_token_ms": 48.49088571428572,
+        "prompt_per_second": 20.622432138940987,
+        "predicted_n": 128,
+        "predicted_ms": 5697.311,
+        "predicted_per_token_ms": 44.5102421875,
+        "predicted_per_second": 22.466739133601802,
+        "draft_n": 108,
+        "draft_n_accepted": 90
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 35,
+        "completion_tokens": 128,
+        "prefill_ms": 1697.181,
+        "decode_ms": 5697.311,
+        "decode_tok_s": 22.466739133601802,
+        "ttft_s": 1.727379895,
+        "elapsed_s": 7.425446455
+      },
+      "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+      "draft_gen_ms": 604.93,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=8 reserved=[240,256) workers=8 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     36     36, #gen drafts =     36, #acc drafts =    34, #gen tokens =    108, #acc tokens =    90, dur(b,g,a) = 0.001, 604.930, 0.012 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=44644 promoted=0 joined=9 reused=28335 reads=8119 evicted=2414 stale_tasks=0 failed=0 own_reads=2708 retry_reads=0 pf_reads=5411 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": []
+    },
+    {
+      "case": "code",
+      "entry": "official",
+      "arm": "host",
+      "run": 2,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 1687.582,
+        "prompt_per_token_ms": 48.21662857142857,
+        "prompt_per_second": 20.73973294334734,
+        "predicted_n": 128,
+        "predicted_ms": 5628.524,
+        "predicted_per_token_ms": 43.97284375,
+        "predicted_per_second": 22.741308378537603,
+        "draft_n": 108,
+        "draft_n_accepted": 90
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 35,
+        "completion_tokens": 128,
+        "prefill_ms": 1687.582,
+        "decode_ms": 5628.524,
+        "decode_tok_s": 22.741308378537603,
+        "ttft_s": 1.715525051,
+        "elapsed_s": 7.345132913
+      },
+      "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+      "draft_gen_ms": 601.151,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=8 reserved=[240,256) workers=4 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     36     36, #gen drafts =     36, #acc drafts =    34, #gen tokens =    108, #acc tokens =    90, dur(b,g,a) = 0.001, 601.151, 0.011 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=44644 promoted=0 joined=13 reused=28330 reads=8124 evicted=2419 stale_tasks=0 failed=0 own_reads=2709 retry_reads=0 pf_reads=5415 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "LLAMA_MOE_PREFETCH_WORKERS=4"
+      ]
+    },
+    {
+      "case": "code",
+      "entry": "official",
+      "arm": "host",
+      "run": 3,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 1671.941,
+        "prompt_per_token_ms": 47.76974285714286,
+        "prompt_per_second": 20.933753045113434,
+        "predicted_n": 128,
+        "predicted_ms": 5621.583,
+        "predicted_per_token_ms": 43.9186171875,
+        "predicted_per_second": 22.76938719929956,
+        "draft_n": 108,
+        "draft_n_accepted": 90
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 35,
+        "completion_tokens": 128,
+        "prefill_ms": 1671.941,
+        "decode_ms": 5621.583,
+        "decode_tok_s": 22.76938719929956,
+        "ttft_s": 1.700613073,
+        "elapsed_s": 7.323585571
+      },
+      "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+      "draft_gen_ms": 608.819,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=8 reserved=[240,256) workers=4 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     36     36, #gen drafts =     36, #acc drafts =    34, #gen tokens =    108, #acc tokens =    90, dur(b,g,a) = 0.001, 608.819, 0.007 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=44642 promoted=0 joined=7 reused=28336 reads=8124 evicted=2419 stale_tasks=0 failed=0 own_reads=2709 retry_reads=0 pf_reads=5415 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "LLAMA_MOE_PREFETCH_WORKERS=4"
+      ]
+    },
+    {
+      "case": "code",
+      "entry": "official",
+      "arm": "npu",
+      "run": 4,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 1675.932,
+        "prompt_per_token_ms": 47.88377142857143,
+        "prompt_per_second": 20.883902210829557,
+        "predicted_n": 128,
+        "predicted_ms": 5713.418,
+        "predicted_per_token_ms": 44.636078125,
+        "predicted_per_second": 22.40340195658711,
+        "draft_n": 108,
+        "draft_n_accepted": 90
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 35,
+        "completion_tokens": 128,
+        "prefill_ms": 1675.932,
+        "decode_ms": 5713.418,
+        "decode_tok_s": 22.40340195658711,
+        "ttft_s": 1.704843645,
+        "elapsed_s": 7.418420986
+      },
+      "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+      "draft_gen_ms": 608.835,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=8 reserved=[240,256) workers=8 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     36     36, #gen drafts =     36, #acc drafts =    34, #gen tokens =    108, #acc tokens =    90, dur(b,g,a) = 0.001, 608.835, 0.006 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=44644 promoted=0 joined=24 reused=28320 reads=8119 evicted=2414 stale_tasks=0 failed=0 own_reads=2708 retry_reads=0 pf_reads=5411 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": []
+    },
+    {
+      "case": "zh",
+      "entry": "hybrid",
+      "arm": "npu",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 2059.083,
+        "prompt_per_token_ms": 51.477075,
+        "prompt_per_second": 19.4261231820184,
+        "predicted_n": 128,
+        "predicted_ms": 8192.512,
+        "predicted_per_token_ms": 64.004,
+        "predicted_per_second": 15.62402349853134,
+        "draft_n": 145,
+        "draft_n_accepted": 54
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 40,
+        "completion_tokens": 128,
+        "prefill_ms": 2059.083,
+        "decode_ms": 8192.512,
+        "decode_tok_s": 15.62402349853134,
+        "ttft_s": 2.073553645,
+        "elapsed_s": 10.268182339
+      },
+      "response_sha256": "4bbd823d1785030fcf695e8e21433c41a4a6a02cdbb64c6243897bdcbb430bd0",
+      "draft_gen_ms": 953.494,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=12 reserved=[232,256) workers=8 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     73     73, #gen drafts =     73, #acc drafts =    35, #gen tokens =    145, #acc tokens =    54, dur(b,g,a) = 0.001, 953.494, 0.002 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=116342 promoted=0 joined=320 reused=48203 reads=10439 evicted=4683 stale_tasks=0 failed=0 own_reads=1570 retry_reads=0 pf_reads=8869 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": []
+    },
+    {
+      "case": "zh",
+      "entry": "hybrid",
+      "arm": "npu",
+      "run": 2,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 2040.192,
+        "prompt_per_token_ms": 51.0048,
+        "prompt_per_second": 19.605997866867433,
+        "predicted_n": 128,
+        "predicted_ms": 8217.564,
+        "predicted_per_token_ms": 64.19971875,
+        "predicted_per_second": 15.576392225238525,
+        "draft_n": 145,
+        "draft_n_accepted": 54
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 40,
+        "completion_tokens": 128,
+        "prefill_ms": 2040.192,
+        "decode_ms": 8217.564,
+        "decode_tok_s": 15.576392225238525,
+        "ttft_s": 2.055822863,
+        "elapsed_s": 10.27569135
+      },
+      "response_sha256": "4bbd823d1785030fcf695e8e21433c41a4a6a02cdbb64c6243897bdcbb430bd0",
+      "draft_gen_ms": 946.049,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=12 reserved=[232,256) workers=8 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     73     73, #gen drafts =     73, #acc drafts =    35, #gen tokens =    145, #acc tokens =    54, dur(b,g,a) = 0.001, 946.049, 0.007 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=116357 promoted=0 joined=340 reused=48174 reads=10433 evicted=4677 stale_tasks=0 failed=0 own_reads=1579 retry_reads=0 pf_reads=8854 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": []
+    },
+    {
+      "case": "zh",
+      "entry": "hybrid",
+      "arm": "host",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 2039.85,
+        "prompt_per_token_ms": 50.996249999999996,
+        "prompt_per_second": 19.609284996445815,
+        "predicted_n": 128,
+        "predicted_ms": 7908.385,
+        "predicted_per_token_ms": 61.7842578125,
+        "predicted_per_second": 16.185352635209338,
+        "draft_n": 145,
+        "draft_n_accepted": 54
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 40,
+        "completion_tokens": 128,
+        "prefill_ms": 2039.85,
+        "decode_ms": 7908.385,
+        "decode_tok_s": 16.185352635209338,
+        "ttft_s": 2.053540312,
+        "elapsed_s": 9.963997653
+      },
+      "response_sha256": "4bbd823d1785030fcf695e8e21433c41a4a6a02cdbb64c6243897bdcbb430bd0",
+      "draft_gen_ms": 956.53,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=12 reserved=[232,256) workers=4 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     73     73, #gen drafts =     73, #acc drafts =    35, #gen tokens =    145, #acc tokens =    54, dur(b,g,a) = 0.001, 956.530, 0.007 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=116013 promoted=0 joined=402 reused=48012 reads=10364 evicted=4626 stale_tasks=0 failed=0 own_reads=1679 retry_reads=0 pf_reads=8685 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "LLAMA_MOE_PREFETCH_WORKERS=4"
+      ]
+    },
+    {
+      "case": "zh",
+      "entry": "hybrid",
+      "arm": "host",
+      "run": 2,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 2028.117,
+        "prompt_per_token_ms": 50.702925,
+        "prompt_per_second": 19.722728028018107,
+        "predicted_n": 128,
+        "predicted_ms": 7919.251,
+        "predicted_per_token_ms": 61.8691484375,
+        "predicted_per_second": 16.163144721640972,
+        "draft_n": 145,
+        "draft_n_accepted": 54
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 40,
+        "completion_tokens": 128,
+        "prefill_ms": 2028.117,
+        "decode_ms": 7919.251,
+        "decode_tok_s": 16.163144721640972,
+        "ttft_s": 2.041918801,
+        "elapsed_s": 9.963498017
+      },
+      "response_sha256": "4bbd823d1785030fcf695e8e21433c41a4a6a02cdbb64c6243897bdcbb430bd0",
+      "draft_gen_ms": 956.935,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=12 reserved=[232,256) workers=4 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     73     73, #gen drafts =     73, #acc drafts =    35, #gen tokens =    145, #acc tokens =    54, dur(b,g,a) = 0.001, 956.935, 0.005 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=115960 promoted=0 joined=437 reused=47960 reads=10352 evicted=4616 stale_tasks=0 failed=0 own_reads=1696 retry_reads=0 pf_reads=8656 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "LLAMA_MOE_PREFETCH_WORKERS=4"
+      ]
+    },
+    {
+      "case": "zh",
+      "entry": "hybrid",
+      "arm": "limited",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 2048.902,
+        "prompt_per_token_ms": 51.22255,
+        "prompt_per_second": 19.52265164463698,
+        "predicted_n": 128,
+        "predicted_ms": 9534.712,
+        "predicted_per_token_ms": 74.4899375,
+        "predicted_per_second": 13.424632018250788,
+        "draft_n": 145,
+        "draft_n_accepted": 54
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 40,
+        "completion_tokens": 128,
+        "prefill_ms": 2048.902,
+        "decode_ms": 9534.712,
+        "decode_tok_s": 13.424632018250788,
+        "ttft_s": 2.066604426,
+        "elapsed_s": 11.603068693
+      },
+      "response_sha256": "4bbd823d1785030fcf695e8e21433c41a4a6a02cdbb64c6243897bdcbb430bd0",
+      "draft_gen_ms": 1559.112,
+      "evidence": [
+        "hybrid: draft on GPUOpenCL QUALCOMM Adreno(TM) 840",
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=12 reserved=[232,256) workers=8 queue_cap=4",
+        "hybrid OpenCL matmul executed node_143",
+        "hybrid OpenCL matmul executed node_148",
+        "hybrid OpenCL matmul executed node_150",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     73     73, #gen drafts =     73, #acc drafts =    35, #gen tokens =    145, #acc tokens =    54, dur(b,g,a) = 0.001, 1559.112, 0.019 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=116258 promoted=0 joined=328 reused=48188 reads=10496 evicted=4740 stale_tasks=0 failed=0 own_reads=1581 retry_reads=0 pf_reads=8915 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "MINICPM_CL_SUBSET='blk[.]4[.].*'"
+      ]
+    },
+    {
+      "case": "zh",
+      "entry": "hybrid",
+      "arm": "limited",
+      "run": 2,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 2057.585,
+        "prompt_per_token_ms": 51.439625,
+        "prompt_per_second": 19.44026613724342,
+        "predicted_n": 128,
+        "predicted_ms": 9562.59,
+        "predicted_per_token_ms": 74.707734375,
+        "predicted_per_second": 13.38549493390389,
+        "draft_n": 145,
+        "draft_n_accepted": 54
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 40,
+        "completion_tokens": 128,
+        "prefill_ms": 2057.585,
+        "decode_ms": 9562.59,
+        "decode_tok_s": 13.38549493390389,
+        "ttft_s": 2.076446926,
+        "elapsed_s": 11.640675933
+      },
+      "response_sha256": "4bbd823d1785030fcf695e8e21433c41a4a6a02cdbb64c6243897bdcbb430bd0",
+      "draft_gen_ms": 1564.204,
+      "evidence": [
+        "hybrid: draft on GPUOpenCL QUALCOMM Adreno(TM) 840",
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=12 reserved=[232,256) workers=8 queue_cap=4",
+        "hybrid OpenCL matmul executed node_143",
+        "hybrid OpenCL matmul executed node_148",
+        "hybrid OpenCL matmul executed node_150",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     73     73, #gen drafts =     73, #acc drafts =    35, #gen tokens =    145, #acc tokens =    54, dur(b,g,a) = 0.001, 1564.204, 0.022 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=116265 promoted=0 joined=316 reused=48198 reads=10503 evicted=4745 stale_tasks=0 failed=0 own_reads=1583 retry_reads=0 pf_reads=8920 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "MINICPM_CL_SUBSET='blk[.]4[.].*'"
+      ]
+    },
+    {
+      "case": "zh",
+      "entry": "hybrid",
+      "arm": "gpu",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 2093.824,
+        "prompt_per_token_ms": 52.345600000000005,
+        "prompt_per_second": 19.10380242083384,
+        "predicted_n": 128,
+        "predicted_ms": 13052.565,
+        "predicted_per_token_ms": 101.9731640625,
+        "predicted_per_second": 9.806501633970027,
+        "draft_n": 145,
+        "draft_n_accepted": 54
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 40,
+        "completion_tokens": 128,
+        "prefill_ms": 2093.824,
+        "decode_ms": 13052.565,
+        "decode_tok_s": 9.806501633970027,
+        "ttft_s": 2.112984478,
+        "elapsed_s": 15.166800671
+      },
+      "response_sha256": "4bbd823d1785030fcf695e8e21433c41a4a6a02cdbb64c6243897bdcbb430bd0",
+      "draft_gen_ms": 3978.107,
+      "evidence": [
+        "hybrid: draft on GPUOpenCL QUALCOMM Adreno(TM) 840",
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=12 reserved=[232,256) workers=8 queue_cap=4",
+        "hybrid OpenCL matmul executed node_3",
+        "hybrid OpenCL matmul executed node_8",
+        "hybrid OpenCL matmul executed node_10",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     73     73, #gen drafts =     73, #acc drafts =    35, #gen tokens =    145, #acc tokens =    54, dur(b,g,a) = 0.001, 3978.107, 0.022 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=116282 promoted=0 joined=268 reused=48250 reads=10497 evicted=4739 stale_tasks=0 failed=0 own_reads=1579 retry_reads=0 pf_reads=8918 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": []
+    },
+    {
+      "case": "zh",
+      "entry": "hybrid",
+      "arm": "gpu",
+      "run": 2,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 2089.349,
+        "prompt_per_token_ms": 52.23372500000001,
+        "prompt_per_second": 19.14471924029925,
+        "predicted_n": 128,
+        "predicted_ms": 12945.259,
+        "predicted_per_token_ms": 101.1348359375,
+        "predicted_per_second": 9.887789807836212,
+        "draft_n": 145,
+        "draft_n_accepted": 54
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 40,
+        "completion_tokens": 128,
+        "prefill_ms": 2089.349,
+        "decode_ms": 12945.259,
+        "decode_tok_s": 9.887789807836212,
+        "ttft_s": 2.111988698,
+        "elapsed_s": 15.059791505
+      },
+      "response_sha256": "4bbd823d1785030fcf695e8e21433c41a4a6a02cdbb64c6243897bdcbb430bd0",
+      "draft_gen_ms": 3948.129,
+      "evidence": [
+        "hybrid: draft on GPUOpenCL QUALCOMM Adreno(TM) 840",
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=12 reserved=[232,256) workers=8 queue_cap=4",
+        "hybrid OpenCL matmul executed node_3",
+        "hybrid OpenCL matmul executed node_8",
+        "hybrid OpenCL matmul executed node_10",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     73     73, #gen drafts =     73, #acc drafts =    35, #gen tokens =    145, #acc tokens =    54, dur(b,g,a) = 0.001, 3948.129, 0.023 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=116273 promoted=0 joined=305 reused=48208 reads=10500 evicted=4742 stale_tasks=0 failed=0 own_reads=1584 retry_reads=0 pf_reads=8916 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": []
+    },
+    {
+      "case": "zh",
+      "entry": "hybrid",
+      "arm": "hvx",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 2057.22,
+        "prompt_per_token_ms": 51.430499999999995,
+        "prompt_per_second": 19.443715305120502,
+        "predicted_n": 128,
+        "predicted_ms": 8219.856,
+        "predicted_per_token_ms": 64.217625,
+        "predicted_per_second": 15.572048950735876,
+        "draft_n": 145,
+        "draft_n_accepted": 54
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 40,
+        "completion_tokens": 128,
+        "prefill_ms": 2057.22,
+        "decode_ms": 8219.856,
+        "decode_tok_s": 15.572048950735876,
+        "ttft_s": 2.078062239,
+        "elapsed_s": 10.300641924
+      },
+      "response_sha256": "4bbd823d1785030fcf695e8e21433c41a4a6a02cdbb64c6243897bdcbb430bd0",
+      "draft_gen_ms": 959.799,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=12 reserved=[232,256) workers=8 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     73     73, #gen drafts =     73, #acc drafts =    35, #gen tokens =    145, #acc tokens =    54, dur(b,g,a) = 0.001, 959.799, 0.004 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=116351 promoted=0 joined=336 reused=48183 reads=10429 evicted=4674 stale_tasks=0 failed=0 own_reads=1574 retry_reads=0 pf_reads=8855 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "GGML_HEXAGON_MM_DENSE_HVX_MAX_ROWS=4"
+      ]
+    },
+    {
+      "case": "zh",
+      "entry": "hybrid",
+      "arm": "hvx",
+      "run": 2,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 2037.149,
+        "prompt_per_token_ms": 50.928725,
+        "prompt_per_second": 19.635284409731444,
+        "predicted_n": 128,
+        "predicted_ms": 8378.199,
+        "predicted_per_token_ms": 65.4546796875,
+        "predicted_per_second": 15.277746446461823,
+        "draft_n": 145,
+        "draft_n_accepted": 54
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 40,
+        "completion_tokens": 128,
+        "prefill_ms": 2037.149,
+        "decode_ms": 8378.199,
+        "decode_tok_s": 15.277746446461823,
+        "ttft_s": 2.070853905,
+        "elapsed_s": 10.451906871
+      },
+      "response_sha256": "4bbd823d1785030fcf695e8e21433c41a4a6a02cdbb64c6243897bdcbb430bd0",
+      "draft_gen_ms": 990.075,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=12 reserved=[232,256) workers=8 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     73     73, #gen drafts =     73, #acc drafts =    35, #gen tokens =    145, #acc tokens =    54, dur(b,g,a) = 0.000, 990.075, 0.012 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=116353 promoted=1 joined=341 reused=48168 reads=10434 evicted=4678 stale_tasks=1 failed=0 own_reads=1584 retry_reads=0 pf_reads=8850 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "GGML_HEXAGON_MM_DENSE_HVX_MAX_ROWS=4"
+      ]
+    },
+    {
+      "case": "zh",
+      "entry": "placement",
+      "arm": "one",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 2031.789,
+        "prompt_per_token_ms": 50.794725,
+        "prompt_per_second": 19.687083648941893,
+        "predicted_n": 128,
+        "predicted_ms": 7897.705,
+        "predicted_per_token_ms": 61.7008203125,
+        "predicted_per_second": 16.207239951352957,
+        "draft_n": 145,
+        "draft_n_accepted": 54
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 40,
+        "completion_tokens": 128,
+        "prefill_ms": 2031.789,
+        "decode_ms": 7897.705,
+        "decode_tok_s": 16.207239951352957,
+        "ttft_s": 2.045512395,
+        "elapsed_s": 9.945698381
+      },
+      "response_sha256": "4bbd823d1785030fcf695e8e21433c41a4a6a02cdbb64c6243897bdcbb430bd0",
+      "draft_gen_ms": 955.954,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=12 reserved=[232,256) workers=4 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     73     73, #gen drafts =     73, #acc drafts =    35, #gen tokens =    145, #acc tokens =    54, dur(b,g,a) = 0.001, 955.954, 0.002 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=115941 promoted=0 joined=462 reused=47908 reads=10358 evicted=4625 stale_tasks=0 failed=0 own_reads=1723 retry_reads=0 pf_reads=8635 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "MINICPM_TOP_ONE=1 LLAMA_MOE_PREFETCH_WORKERS=4"
+      ]
+    },
+    {
+      "case": "zh",
+      "entry": "placement",
+      "arm": "two",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 2053.659,
+        "prompt_per_token_ms": 51.341475,
+        "prompt_per_second": 19.477430284190316,
+        "predicted_n": 128,
+        "predicted_ms": 10690.324,
+        "predicted_per_token_ms": 83.51815625,
+        "predicted_per_second": 11.973444397007984,
+        "draft_n": 145,
+        "draft_n_accepted": 54
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 40,
+        "completion_tokens": 128,
+        "prefill_ms": 2053.659,
+        "decode_ms": 10690.324,
+        "decode_tok_s": 11.973444397007984,
+        "ttft_s": 2.072302447,
+        "elapsed_s": 12.772800412
+      },
+      "response_sha256": "4bbd823d1785030fcf695e8e21433c41a4a6a02cdbb64c6243897bdcbb430bd0",
+      "draft_gen_ms": 1162.541,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=12 reserved=[232,256) workers=2 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     73     73, #gen drafts =     73, #acc drafts =    35, #gen tokens =    145, #acc tokens =    54, dur(b,g,a) = 0.001, 1162.541, 0.011 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=115562 promoted=0 joined=369 reused=47785 reads=9966 evicted=4261 stale_tasks=0 failed=0 own_reads=1939 retry_reads=0 pf_reads=8027 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "LLAMA_MOE_PREFETCH_WORKERS=2"
+      ]
+    },
+    {
+      "case": "zh",
+      "entry": "placement",
+      "arm": "merge",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 2410.758,
+        "prompt_per_token_ms": 60.26895,
+        "prompt_per_second": 16.59229171903609,
+        "predicted_n": 128,
+        "predicted_ms": 8813.891,
+        "predicted_per_token_ms": 68.8585234375,
+        "predicted_per_second": 14.522530401158807,
+        "draft_n": 145,
+        "draft_n_accepted": 54
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 40,
+        "completion_tokens": 128,
+        "prefill_ms": 2410.758,
+        "decode_ms": 8813.891,
+        "decode_tok_s": 14.522530401158807,
+        "ttft_s": 2.432268384,
+        "elapsed_s": 11.248574006
+      },
+      "response_sha256": "4bbd823d1785030fcf695e8e21433c41a4a6a02cdbb64c6243897bdcbb430bd0",
+      "draft_gen_ms": 983.583,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=12 reserved=[232,256) workers=4 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     73     73, #gen drafts =     73, #acc drafts =    35, #gen tokens =    145, #acc tokens =    54, dur(b,g,a) = 0.001, 983.583, 0.007 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=116430 promoted=0 joined=821 reused=47691 reads=10469 evicted=4716 stale_tasks=0 failed=0 own_reads=1581 retry_reads=0 pf_reads=8888 prewarm_reads=0 quota_skipped=1 capacity_skipped=0"
+      ],
+      "settings": [
+        "LLAMA_MOE_PREFETCH_WORKERS=4 LLAMA_MOE_MERGE_READS=2 LLAMA_MOE_MERGE_PREFETCH=2"
+      ]
+    },
+    {
+      "case": "zh",
+      "entry": "official",
+      "arm": "npu",
+      "run": 1,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 2133.292,
+        "prompt_per_token_ms": 53.3323,
+        "prompt_per_second": 18.75036328828871,
+        "predicted_n": 128,
+        "predicted_ms": 8809.704,
+        "predicted_per_token_ms": 68.8258125,
+        "predicted_per_second": 14.529432543931103,
+        "draft_n": 145,
+        "draft_n_accepted": 54
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 40,
+        "completion_tokens": 128,
+        "prefill_ms": 2133.292,
+        "decode_ms": 8809.704,
+        "decode_tok_s": 14.529432543931103,
+        "ttft_s": 2.169909114,
+        "elapsed_s": 10.982491402
+      },
+      "response_sha256": "4bbd823d1785030fcf695e8e21433c41a4a6a02cdbb64c6243897bdcbb430bd0",
+      "draft_gen_ms": 980.493,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=12 reserved=[232,256) workers=8 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     73     73, #gen drafts =     73, #acc drafts =    35, #gen tokens =    145, #acc tokens =    54, dur(b,g,a) = 0.001, 980.493, 0.007 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=116351 promoted=0 joined=252 reused=48266 reads=10453 evicted=4696 stale_tasks=0 failed=0 own_reads=1575 retry_reads=0 pf_reads=8878 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": []
+    },
+    {
+      "case": "zh",
+      "entry": "official",
+      "arm": "host",
+      "run": 2,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 2127.682,
+        "prompt_per_token_ms": 53.192049999999995,
+        "prompt_per_second": 18.799801850088503,
+        "predicted_n": 128,
+        "predicted_ms": 8485.061,
+        "predicted_per_token_ms": 66.2895390625,
+        "predicted_per_second": 15.085336451912367,
+        "draft_n": 145,
+        "draft_n_accepted": 54
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 40,
+        "completion_tokens": 128,
+        "prefill_ms": 2127.682,
+        "decode_ms": 8485.061,
+        "decode_tok_s": 15.085336451912367,
+        "ttft_s": 2.164441926,
+        "elapsed_s": 10.653789736
+      },
+      "response_sha256": "4bbd823d1785030fcf695e8e21433c41a4a6a02cdbb64c6243897bdcbb430bd0",
+      "draft_gen_ms": 971.902,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=12 reserved=[232,256) workers=4 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     73     73, #gen drafts =     73, #acc drafts =    35, #gen tokens =    145, #acc tokens =    54, dur(b,g,a) = 0.000, 971.902, 0.003 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=116063 promoted=0 joined=341 reused=48101 reads=10390 evicted=4650 stale_tasks=0 failed=0 own_reads=1651 retry_reads=0 pf_reads=8739 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "LLAMA_MOE_PREFETCH_WORKERS=4"
+      ]
+    },
+    {
+      "case": "zh",
+      "entry": "official",
+      "arm": "host",
+      "run": 3,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 2116.756,
+        "prompt_per_token_ms": 52.918899999999994,
+        "prompt_per_second": 18.896840259340237,
+        "predicted_n": 128,
+        "predicted_ms": 8512.716,
+        "predicted_per_token_ms": 66.50559375,
+        "predicted_per_second": 15.036329180957052,
+        "draft_n": 145,
+        "draft_n_accepted": 54
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 40,
+        "completion_tokens": 128,
+        "prefill_ms": 2116.756,
+        "decode_ms": 8512.716,
+        "decode_tok_s": 15.036329180957052,
+        "ttft_s": 2.15005802,
+        "elapsed_s": 10.666013954
+      },
+      "response_sha256": "4bbd823d1785030fcf695e8e21433c41a4a6a02cdbb64c6243897bdcbb430bd0",
+      "draft_gen_ms": 985.258,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=12 reserved=[232,256) workers=4 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     73     73, #gen drafts =     73, #acc drafts =    35, #gen tokens =    145, #acc tokens =    54, dur(b,g,a) = 0.001, 985.258, 0.008 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=116018 promoted=0 joined=339 reused=48103 reads=10371 evicted=4633 stale_tasks=0 failed=0 own_reads=1651 retry_reads=0 pf_reads=8720 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": [
+        "LLAMA_MOE_PREFETCH_WORKERS=4"
+      ]
+    },
+    {
+      "case": "zh",
+      "entry": "official",
+      "arm": "npu",
+      "run": 4,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 2136.725,
+        "prompt_per_token_ms": 53.418124999999996,
+        "prompt_per_second": 18.72023774701939,
+        "predicted_n": 128,
+        "predicted_ms": 8817.541,
+        "predicted_per_token_ms": 68.8870390625,
+        "predicted_per_second": 14.516518834446021,
+        "draft_n": 145,
+        "draft_n_accepted": 54
+      },
+      "client": {
+        "done": true,
+        "prompt_tokens": 40,
+        "completion_tokens": 128,
+        "prefill_ms": 2136.725,
+        "decode_ms": 8817.541,
+        "decode_tok_s": 14.516518834446021,
+        "ttft_s": 2.174067708,
+        "elapsed_s": 10.993301402
+      },
+      "response_sha256": "4bbd823d1785030fcf695e8e21433c41a4a6a02cdbb64c6243897bdcbb430bd0",
+      "draft_gen_ms": 983.741,
+      "evidence": [
+        "[moe-ssd] init pack=on pack_layers=40/40 bank=256 shared=on experts=256 io_threads=8 stride0=1032192 preadv=on park_window=on",
+        "[moe-ssd] lookahead-prefetch: on depth=12 reserved=[232,256) workers=8 queue_cap=4",
+        "statistics     draft-dspark: #calls(b,g,a) =    1     73     73, #gen drafts =     73, #acc drafts =    35, #gen tokens =    145, #acc tokens =    54, dur(b,g,a) = 0.002, 983.741, 0.009 ms",
+        "[moe-ssd] slot-manager-summary: enabled=1 requested=1 coalesced=116364 promoted=0 joined=245 reused=48276 reads=10444 evicted=4687 stale_tasks=0 failed=0 own_reads=1572 retry_reads=0 pf_reads=8872 prewarm_reads=0 quota_skipped=0 capacity_skipped=0"
+      ],
+      "settings": []
+    }
+  ],
+  "failed_trials": [
+    {
+      "case": "code",
+      "arm": "head",
+      "exit": 134,
+      "evidence": [
+        "hybrid OpenCL matmul executed result_output",
+        "/home/yydh/Mobiinfer-Android/ggml/src/ggml-hexagon/ggml-hexagon.cpp:3111: GGML_ASSERT(htp_kparams_solve(sess, node)) failed"
+      ]
+    },
+    {
+      "case": "zh",
+      "arm": "head",
+      "exit": 134,
+      "evidence": [
+        "hybrid OpenCL matmul executed result_output",
+        "/home/yydh/Mobiinfer-Android/ggml/src/ggml-hexagon/ggml-hexagon.cpp:3111: GGML_ASSERT(htp_kparams_solve(sess, node)) failed"
+      ]
+    }
+  ],
+  "build_verification": {
+    "case": "code",
+    "placement": "last",
+    "client": {
+      "done": true,
+      "prompt_tokens": 35,
+      "completion_tokens": 128,
+      "prefill_ms": 1661.138,
+      "decode_ms": 6308.881,
+      "decode_tok_s": 20.28885946652029,
+      "ttft_s": 1.686691874,
+      "elapsed_s": 7.996780569
+    },
+    "response_sha256": "679d5d8509d50142fdc973ee573093a39f1f2f8e8d471fe9818d32e308f75bee",
+    "evidence": [
+      "hybrid OpenCL matmul executed node_143",
+      "hybrid OpenCL matmul executed node_148",
+      "hybrid OpenCL matmul executed node_150"
+    ]
+  }
+}

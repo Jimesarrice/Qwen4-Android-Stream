@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
-import sys
+import argparse
 
 ROOT = Path(__file__).resolve().parent
 CHUNK = 32 << 20
@@ -22,7 +22,8 @@ def fetch(entry, dest):
         return
     if target.exists():
         raise RuntimeError(f'Existing file failed verification: {target}')
-    url = f"https://www.modelscope.cn/models/unsloth/Qwen4-35B-A3B-GGUF/resolve/{entry['Revision']}/{entry['Path']}"
+    repo = entry.get('Repository', 'unsloth/Qwen4-35B-A3B-GGUF')
+    url = f"https://www.modelscope.cn/models/{repo}/resolve/{entry['Revision']}/{entry['Path']}"
     partial = target.with_suffix('.partial')
     checkpoint = target.with_suffix('.ranges')
     size = entry['Size']
@@ -60,7 +61,11 @@ def fetch(entry, dest):
 
 
 if __name__ == '__main__':
-    destination = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'models'
+    parser = argparse.ArgumentParser()
+    parser.add_argument('destination', nargs='?', type=Path)
+    parser.add_argument('--minicpm', action='store_true')
+    args = parser.parse_args()
+    destination = args.destination or (ROOT / 'models' / 'minicpm' if args.minicpm else ROOT / 'models')
     destination.mkdir(parents=True, exist_ok=True)
-    for item in json.loads((ROOT/'model.json').read_text()):
+    for item in json.loads((ROOT / ('minicpm.json' if args.minicpm else 'model.json')).read_text()):
         fetch(item, destination)

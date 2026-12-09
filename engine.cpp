@@ -43,28 +43,32 @@ static uint32_t integer(const gguf_context *h, const char *key, bool optional = 
     throw std::runtime_error(std::string("Missing or invalid GGUF field ") + key);
 }
 
-struct Weights { uint64_t dense = 0, expert = 0, rows = 0; };
+struct Weights { uint64_t dense = 0, expert = 0, rows = 0; bool minicpm = false; };
 
 static Weights inspect(const fs::path &first) {
     const std::string suffix = "-00001-of-00002.gguf";
     std::string path = first.string();
-    if (path.size() < suffix.size() || path.compare(path.size()-suffix.size(), suffix.size(), suffix) != 0)
-        throw std::runtime_error("Pass the first shard of the Unsloth two-file GGUF");
     auto h = header(first);
     auto k = gguf_find_key(h.get(), "general.architecture");
-    if (k < 0 || gguf_get_kv_type(h.get(), k) != GGUF_TYPE_STRING ||
-        std::string(gguf_get_val_str(h.get(), k)) != "qwen4exp" ||
-        integer(h.get(), "qwen4exp.block_count") != 40 + integer(h.get(), "qwen4exp.nextn_predict_layers", true) ||
-        integer(h.get(), "qwen4exp.embedding_length") != 2048 || integer(h.get(), "qwen4exp.expert_count") != 256 ||
-        integer(h.get(), "qwen4exp.expert_used_count") != 8)
-        throw std::runtime_error("Expected Qwen4-35B-A3B q4_lite geometry");
+    if (k < 0 || gguf_get_kv_type(h.get(), k) != GGUF_TYPE_STRING) throw std::runtime_error("Missing architecture");
+    std::string arch = gguf_get_val_str(h.get(), k);
     Weights w;
-    for (int shard = 0; shard < 2; ++shard) {
+    w.minicpm = arch == "qwen35moe" && first.filename() == "MiniCPM-V-4_7-35B-A3B-IQ3_XS.gguf";
+    if (!w.minicpm && (arch != "qwen4exp" || path.size() < suffix.size() ||
+            path.compare(path.size()-suffix.size(), suffix.size(), suffix) != 0))
+        throw std::runtime_error("Expected Qwen4 first shard or MiniCPM-V 4.7 IQ3_XS");
+    auto field = [&](const char *key, bool optional = false) {
+        return integer(h.get(), (arch + "." + key).c_str(), optional);
+    };
+    if (field("block_count") != 40 + field("nextn_predict_layers", true) ||
+        field("embedding_length") != 2048 || field("expert_count") != 256 || field("expert_used_count") != 8)
+        throw std::runtime_error("Unexpected model geometry");
+    for (int shard = 0; shard < (w.minicpm ? 1 : 2); ++shard) {
         if (shard) {
             path.replace(path.size()-suffix.size(), suffix.size(), "-00002-of-00002.gguf");
             h = header(path);
         }
-        if (integer(h.get(), "split.count") != 2 || integer(h.get(), "split.no") != static_cast<unsigned>(shard))
+        if (!w.minicpm && (integer(h.get(), "split.count") != 2 || integer(h.get(), "split.no") != static_cast<unsigned>(shard)))
             throw std::runtime_error("Unexpected GGUF split numbering");
         auto bytes = fs::file_size(path);
         auto start = gguf_get_data_offset(h.get());
@@ -114,11 +118,24 @@ static int run_engine(int argc, char **argv, const char *service_libs = nullptr)
     if ((argc == 4 && !baseline && !npu) || (mode != "plan" && mode != "serve")) throw std::runtime_error("Invalid option");
     auto model = fs::canonical(argv[2]);
     auto w = inspect(model);
+    if (w.minicpm && gpu) throw std::runtime_error("GPU PLE is specific to Qwen4; choose CPU or NPU");
+    fs::path projector;
+    if (w.minicpm) projector = fs::canonical(model.parent_path() / "mmproj-model-f16.gguf");
     auto avail = available_mib();
     // Reserve space for Android, the recurrent state, attention KV and scratch buffers.
     const int row_window = 64;
-    const int ubatch = wide ? 64 : 16;
-    auto spare = avail - static_cast<int64_t>((w.dense + MiB-1)/MiB) - 2304 - row_window - (gpu ? 64 : 0);
+    int ubatch = w.minicpm ? 128 : wide ? 64 : 16;
+    if (gpu) {
+        if (const char *width = getenv("Q4_HYBRID_UBATCH")) {
+            if (strcmp(width, "256") == 0) ubatch = 256;
+            else if (strcmp(width, "128") == 0) ubatch = 128;
+            else if (strcmp(width, "64") != 0)
+                throw std::runtime_error("Q4_HYBRID_UBATCH must be 64, 128 or 256");
+        }
+    }
+    auto spare = avail - static_cast<int64_t>((w.dense + MiB-1)/MiB) - 2304 - row_window - (gpu ? 64 : 0)
+                 - (ubatch >= 128 ? 4 * ubatch : 0);
+    if (w.minicpm) spare -= static_cast<int64_t>((fs::file_size(projector) + MiB-1)/MiB) + 384;
     int cache = (baseline || spare < 1500) ? 0 : static_cast<int>(std::min<int64_t>(spare / 128 * 128, 5120));
     if (const char *cap = getenv("Q4_CACHE_CAP_MIB")) {
         size_t end = 0;
@@ -128,16 +145,23 @@ static int run_engine(int argc, char **argv, const char *service_libs = nullptr)
         cache = std::min(cache, limit);
     }
     if (cache < 1500) cache = 0;
-    std::cerr << "q4_lite: dense=" << w.dense/MiB << " routed=" << w.expert/MiB << " row_tables=" << w.rows/MiB
+    const char *ahead = getenv("Q4_PREFETCH_EXPERTS");
+    bool adaptive = ahead && !strcmp(ahead, "adaptive");
+    if (ahead && !adaptive && strcmp(ahead, "1") && strcmp(ahead, "2"))
+        throw std::runtime_error("Q4_PREFETCH_EXPERTS expects 1, 2 or adaptive");
+    bool prefetch = ahead && cache > 0;
+    std::cerr << (w.minicpm ? "minicpm_v47:" : "q4_lite:") << " dense=" << w.dense/MiB << " routed=" << w.expert/MiB << " row_tables=" << w.rows/MiB
               << " available=" << avail << " expert_cache=" << cache << " row_window=" << (baseline ? 0 : row_window)
               << " MiB, output=" << (npu ? "HTP0" : "CPU") << " ubatch=" << ubatch
-              << " ple=" << (gpu ? "Adreno-requested" : "CPU") << " two_wave=" << (wide && cache > 0) << "\n";
+              << " ple=" << (gpu ? "Adreno-requested" : "CPU") << " two_wave=" << (wide && cache > 0)
+              << " prefetch=" << (prefetch ? ahead : "off") << "\n";
     if (mode == "plan") return 0;
     if (spare < 0) throw std::runtime_error("Insufficient available memory for dense weights and working buffers");
     auto bin = service_libs ? fs::canonical(service_libs) : fs::canonical("/proc/self/exe").parent_path();
     auto state = app_dir ? fs::canonical(app_dir) : bin / "state";
     if (gpu) setenv("Q4_GPU_PLE", "1", 1);
     else unsetenv("Q4_GPU_PLE");
+    if (!gpu || w.minicpm) unsetenv("Q4_HTP_QKV");
     unsetenv("Q4_HTP_MODULE");
     if (npu) {
         auto drivers = app_dir ? state / "dsp" : bin / "npu";
@@ -148,11 +172,29 @@ static int run_engine(int argc, char **argv, const char *service_libs = nullptr)
     }
     fs::create_directories(state);
     fs::current_path(bin);
+    std::string threads = "4";
+    const char *draft = nullptr;
+    if (gpu && !w.minicpm) {
+        if (const char *value = getenv("Q4_DECODE_THREADS")) {
+            if (strcmp(value, "4") && strcmp(value, "6") && strcmp(value, "8"))
+                throw std::runtime_error("Q4_DECODE_THREADS expects 4, 6 or 8");
+            threads = value;
+        }
+        draft = getenv("Q4_MTP_WIDTH");
+        if (draft && strcmp(draft, "1") && strcmp(draft, "2"))
+            throw std::runtime_error("Q4_MTP_WIDTH expects 1 or 2");
+        std::cerr << "q4-decode: threads=" << threads << " batch_threads=4 mtp_width=" << (draft ? draft : "0") << "\n";
+    }
     std::vector<std::string> args = {(bin/"libbmoe-server.so").string(), "-m", model.string(), "--moe-stream",
-        "--no-auto", "--dense-mapped", "per_layer_token_embd.weight", "--cache-mb", std::to_string(cache), "--dense-weights", "mmap", "--io-threads", "4",
-        "--threads", "4", "--ctx-size", "2048", "--ubatch", std::to_string(ubatch), "--overlap", "--host", "127.0.0.1",
+        "--no-auto", "--cache-mb", std::to_string(cache), "--dense-weights", "mmap", "--io-threads", "4",
+        "--threads", threads, "--ctx-size", "2048", "--ubatch", std::to_string(ubatch), "--overlap", "--host", "127.0.0.1",
         "--port", app_dir ? "0" : "18766", "--no-think", "--chat-only", "--data-dir", state.string(), "--models-dir", model.parent_path().string()};
     if (app_dir) args.insert(args.end(), {"--api-key-file", (state / "key").string()});
+    if (threads != "4") args.insert(args.end(), {"--threads-batch", "4"});
+    if (draft) args.insert(args.end(), {"--mtp", "--draft", draft});
+    if (w.minicpm) args.insert(args.end(), {"--mmproj", projector.string(), "--image-max-tokens", "128"});
+    else args.insert(args.end(), {"--dense-mapped", "per_layer_token_embd.weight"});
+    if (prefetch) args.insert(args.end(), {"--predict-prefetch", "--predict-spec-max", adaptive ? "1" : ahead});
     if (wide && cache > 0) args.emplace_back("--io-two-wave");
     if (npu && getenv("GGML_HEXAGON_PROFILE")) args.emplace_back("--llama-debug");
     if (!baseline) args.insert(args.end(), {"--row-stream", "--row-stream-mb", std::to_string(row_window)});

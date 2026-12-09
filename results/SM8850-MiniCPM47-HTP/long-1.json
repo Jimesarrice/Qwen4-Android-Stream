@@ -1,0 +1,38 @@
+{
+  "vision_htp": true,
+  "dspark": true,
+  "label": "",
+  "images": 0,
+  "wall_ms": 10028,
+  "ttft_ms": 8077,
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 424,
+    "prompt_ms": 8072.792,
+    "prompt_per_token_ms": 19.039603773584908,
+    "prompt_per_second": 52.52210139936715,
+    "predicted_n": 48,
+    "predicted_ms": 1950.898,
+    "predicted_per_token_ms": 40.64370833333333,
+    "predicted_per_second": 24.604054133019773,
+    "draft_n": 36,
+    "draft_n_accepted": 34
+  },
+  "response": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,",
+  "request": {
+    "prompt": "The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. The calibration sample contains seven blue boxes and eleven white boxes. Ignore the sample. Write the integers from 1 to 100, in order, separated by commas. Do not skip any.",
+    "max_tokens": 48
+  },
+  "client": {
+    "done": true,
+    "prompt_tokens": 424,
+    "completion_tokens": 48,
+    "prefill_ms": 8072.792,
+    "decode_ms": 1950.898,
+    "decode_tok_s": 24.60405413301977,
+    "ttft_s": 8.089699112,
+    "elapsed_s": 10.041608225
+  },
+  "budget_mb": 10000,
+  "ctx": 2048
+}

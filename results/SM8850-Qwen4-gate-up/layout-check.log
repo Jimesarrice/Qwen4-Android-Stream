@@ -1,0 +1,26 @@
+split: a file with gate, up and down per layer is streamable                   ok
+split: three slots                                                             ok
+split: the slots are the suffixes, sorted                                      ok
+split: every block is a MoE layer                                              ok
+slot_of: a projection's slot and layer                                         ok
+slot_of: a companion scale stays resident                                      ok
+slot_of: a shared expert is not a routed one                                   ok
+slot_of: the router is not an expert                                           ok
+slot_of: the .weight tail is exact                                             ok
+slot_of: outside a block                                                       ok
+slot_of: answers by name, for a layer the file did not list (the MTP block)    ok
+fused: two slots                                                               ok
+fused: the two suffixes                                                        ok
+fused: the fused tensor's slot                                                 ok
+gate-less: two slots                                                           ok
+gate-less: only the blocks with experts are MoE layers                         ok
+another expert count: ignored, the layer keeps its three slots                 ok
+refused: a dense model (expert_count 0)                                        ok
+refused: an expert count of one                                                ok
+a refused layout claims no tensor                                              ok
+refused: the count is declared but no 3-D weight is indexed by it              ok
+refused: the layers disagree on their expert tensors, and the reason names the layer ok
+refused: four expert tensors in a layer is more than the streamer holds        ok
+
+all expert-layout checks passed
+Eight paired layers (0..7), 33 split layers, slot lookup and missing final projection: passed

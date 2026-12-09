@@ -7,7 +7,7 @@
                ggml_backend_buffer_is_host(w->buffer);
     };
     ggml_tensor *key = nullptr, *value = nullptr;
-    if (getenv("Q4_GPU_PLE") && n_tokens <= 64 && emb->ne[0] == 2048 &&
+    if (getenv("Q4_GPU_PLE") && n_tokens <= PleVulkan::max_tokens && emb->ne[0] == 2048 &&
             emb->type == GGML_TYPE_F32 && ggml_is_contiguous(emb) &&
             loras->empty() && (!hdmd || (hdmd->rot.count(kw) == 0 && hdmd->rot.count(vw) == 0)) &&
             (!prec_policy || (prec_policy->prec_src1.empty() && prec_policy->prec_acc.empty())) &&

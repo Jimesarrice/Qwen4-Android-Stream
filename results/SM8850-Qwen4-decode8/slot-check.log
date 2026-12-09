@@ -1,0 +1,10 @@
+load_backend: loaded CPU backend from ./libggml-cpu-android_armv9.2_2.so
+q4-slots: decoded 8 routed slots with 4 workers
+layer=0 proj=0 threads=4 exact=4096
+layer=0 proj=0 threads=6 exact=4096
+layer=0 proj=2 threads=4 exact=16384
+layer=0 proj=2 threads=6 exact=16384
+layer=8 proj=0 threads=4 exact=4096
+layer=8 proj=0 threads=6 exact=4096
+layer=8 proj=2 threads=4 exact=16384
+layer=8 proj=2 threads=6 exact=16384

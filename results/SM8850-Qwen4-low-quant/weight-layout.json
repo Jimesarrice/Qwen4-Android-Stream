@@ -1,0 +1,45 @@
+{
+  "IQ2_M": {
+    "routed_mib": 12320.0,
+    "expert_types": {
+      "IQ2_S": 16,
+      "IQ3_XXS": 72,
+      "IQ3_S": 32,
+      "Q4_K": 3
+    },
+    "output_type": "Q5_K"
+  },
+  "IQ2_XXS": {
+    "routed_mib": 9312.0,
+    "expert_types": {
+      "IQ2_XXS": 48,
+      "IQ2_XS": 40,
+      "IQ2_S": 24,
+      "IQ3_XXS": 8,
+      "Q4_K": 3
+    },
+    "output_type": "Q5_K"
+  },
+  "IQ1_M": {
+    "routed_mib": 8512.0,
+    "expert_types": {
+      "IQ1_M": 16,
+      "IQ2_XXS": 72,
+      "IQ2_S": 8,
+      "IQ2_XS": 24,
+      "Q4_K": 3
+    },
+    "output_type": "Q4_K"
+  },
+  "IQ1_S": {
+    "routed_mib": 7488.0,
+    "expert_types": {
+      "IQ1_S": 48,
+      "IQ1_M": 16,
+      "IQ2_XXS": 48,
+      "IQ2_XS": 8,
+      "Q4_K": 3
+    },
+    "output_type": "Q4_K"
+  }
+}

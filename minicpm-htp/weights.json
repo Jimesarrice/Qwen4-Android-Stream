@@ -1,0 +1,303 @@
+[
+  {
+    "Path": "dense/dspark-MiniCPM-V-4_7-q2k-q4km.gguf",
+    "Size": 237005120,
+    "Sha256": "60f792435fd2a34f806caf10e314112f7ce5167c6db1b6ae6e141f3b1cde272e",
+    "Revision": "274aade0c29dab89bce9161ee792b4d59cfad68f",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "dense/minicpm47-q2kdense-q1exp-30tps.gguf",
+    "Size": 1279001312,
+    "Sha256": "e9d4dc754bc0440470a064cc639c8d55bb187fb1189424df5558a95da67373b7",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_000.bin",
+    "Size": 264241152,
+    "Sha256": "35e33f002ffc307f0776ac9ba60ff18f7a0a7beb4f0dc1088c0addd3a6eae354",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_001.bin",
+    "Size": 264241152,
+    "Sha256": "3b912612101e29e2af81046639f97282e93c0b2ab1d0d0954351c22451f18850",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_002.bin",
+    "Size": 264241152,
+    "Sha256": "f893f69f4aff54099635bba6b6a6fc3bf4736989169c30e305f7e6c5504e79be",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_003.bin",
+    "Size": 264241152,
+    "Sha256": "2c5a6f1e2f9ac566d566b1eaa08190c8232c60d287bd6e0a5c5132c155b4e985",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_004.bin",
+    "Size": 264241152,
+    "Sha256": "e431604683b18da9c7c8877f6a8697e4b50060188c4596ec2b06681d09009cb8",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_005.bin",
+    "Size": 264241152,
+    "Sha256": "51145e3880467dbb5f879119e48f0c69642d9fb6e4eeee660daf5f8e035234c3",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_006.bin",
+    "Size": 264241152,
+    "Sha256": "ffa5eb1533463871116a6bf7e723b719b1671d80020c7c9ebf221b331af90da7",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_007.bin",
+    "Size": 264241152,
+    "Sha256": "b939d94fef1581f11768c540d4c66783f36191323ea06b5ab489995cd14d6dd3",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_008.bin",
+    "Size": 264241152,
+    "Sha256": "71214eb5cfdc17e0363a511d40d375d1456c899bb40b5d7ba44c45a460b62afc",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_009.bin",
+    "Size": 264241152,
+    "Sha256": "f4dc705c5c248fed3c7a9564e52118eceaebd6396ab0565bd691db02d7881058",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_010.bin",
+    "Size": 264241152,
+    "Sha256": "de030a15c20190c5f5b5eededd88967f3b2c710181784535e3b08a4b09bc2cd2",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_011.bin",
+    "Size": 264241152,
+    "Sha256": "add34876bbcbbd1aa047a7020f2870c9e056642db77bfcd20da8ff3724a3205a",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_012.bin",
+    "Size": 264241152,
+    "Sha256": "4cfa236364172cbfe1de8df0562b67c23bdcca20b9286f1ced992106e799be15",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_013.bin",
+    "Size": 264241152,
+    "Sha256": "5948e48314ca83082bf82e7e2434ef9170e690837e57e9757d3deda6b0a29ae6",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_014.bin",
+    "Size": 264241152,
+    "Sha256": "dbc8dd35b07ae7c26b4df0f1f80d7918c1b160cd772eee8847b6eafad7a6645b",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_015.bin",
+    "Size": 264241152,
+    "Sha256": "6520f6186873667e244a769986de16a4911ec5d1e89590223b70bcee62e1de4f",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_016.bin",
+    "Size": 264241152,
+    "Sha256": "2ca2e1ce00f74f5fcb9871ceb79aa64cab708e448e16166927c5259d9a8964b4",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_017.bin",
+    "Size": 264241152,
+    "Sha256": "0e25050748bf1f2ebf803ec893094cad33684e1482c880bce082d196b688a23e",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_018.bin",
+    "Size": 264241152,
+    "Sha256": "4eb8fc778a7e9d69f11bd3999a2dbe19830f43b055c6cea0160759d8c7f3d0c7",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_019.bin",
+    "Size": 264241152,
+    "Sha256": "a07b5a996690ef623f54cb27e60c4bd6caac4de74c0b793dfc4ffc04a67e0390",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_020.bin",
+    "Size": 264241152,
+    "Sha256": "1a7234cc8cc25080634ead9260253c56ae250a0362273aecef43d8377d212644",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_021.bin",
+    "Size": 264241152,
+    "Sha256": "5c8ec78ab42e1f4849c024e9dd4a69383f3c60f3e5b0f526149a2664b4d07432",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_022.bin",
+    "Size": 264241152,
+    "Sha256": "172eeffef8b30c2a0fc71a9fc4acf3ceeb7f58d103e7820156e02264da6304a4",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_023.bin",
+    "Size": 264241152,
+    "Sha256": "bcf63b2112fd99a28a17274743744cc61b6ef8cfb40ef912ae7fb08fbbcb27cf",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_024.bin",
+    "Size": 264241152,
+    "Sha256": "2eea3703bfa2e69d27849ea4a0106ce250c9851b9b678d79ffb9bf4a44c4bb68",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_025.bin",
+    "Size": 264241152,
+    "Sha256": "e5e07c4ea4ed5858ec00dfe386ed45647f967dfefcbe23464f4062161faaf104",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_026.bin",
+    "Size": 264241152,
+    "Sha256": "c2ee49feb77af72ac4c1f6284cdf121c9db1ff2b23c58d9c631b9cf95fa0095e",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_027.bin",
+    "Size": 264241152,
+    "Sha256": "eeef7999befa30d40bf1e0f5193bdef4437e99a7f952bbb78cb9101bb47750cc",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_028.bin",
+    "Size": 264241152,
+    "Sha256": "a7a8f4289a1f1bb94fa6dd85d7342c15e7be5ad7209822fb71347ef9d39c95fb",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_029.bin",
+    "Size": 264241152,
+    "Sha256": "6e5a6a05e05495a5d9e136b5e30b39f59000d2cd5b6a007e2fa4b2496e87651a",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_030.bin",
+    "Size": 264241152,
+    "Sha256": "2f7f1ecbf5f13e057123e9b0a5604f1065d438ba7ff4ff3c897b12d05c4a8eb1",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_031.bin",
+    "Size": 264241152,
+    "Sha256": "5ad47d6e3517f79921764f54266ca5287bc80ff81f6efd78e3921d8d886f763f",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_032.bin",
+    "Size": 264241152,
+    "Sha256": "012fd27aa8fb2e8c3fe5554dc230812fe65483942109926ea9ddcf049dca0fa9",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_033.bin",
+    "Size": 264241152,
+    "Sha256": "93686f4100415b78778b4f0267a38153d8de3927757e72a2732271e94a1305f8",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_034.bin",
+    "Size": 264241152,
+    "Sha256": "47685d9565aa045a9456c6980c816be978a23b4a2170a17a6b1d697dfd595288",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_035.bin",
+    "Size": 264241152,
+    "Sha256": "ca9936655231242a4340acb448e37510c311d9d69f43e7927bb5b72440a091c0",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_036.bin",
+    "Size": 264241152,
+    "Sha256": "9861c077a129cd338d7f05e50c56aece567e8f4e9f0efcd6c362201cde024a01",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_037.bin",
+    "Size": 264241152,
+    "Sha256": "6b6b28a433f389706b0f3fdc2113efcbf2795d364b12fd85ed515e70573935b1",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_038.bin",
+    "Size": 264241152,
+    "Sha256": "f80656953fae3b8e27ae30fe0b30a3f7a375c01bfe355a99f7666a11be12eb31",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/layer_039.bin",
+    "Size": 264241152,
+    "Sha256": "0143f8494465057abc6c8a0710db09e962e559c873c1885d3aa73688c840f90e",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  },
+  {
+    "Path": "experts/manifest.json",
+    "Size": 79291,
+    "Sha256": "cfed763a038f4c8db65c123cb70fc9b64c847b7b9668eafbd28ee189b08a2331",
+    "Revision": "cc94230d4da07975d5db27bdb5e4aafc309a6903",
+    "Repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+  }
+]

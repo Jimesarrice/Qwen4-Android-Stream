@@ -1,0 +1,38 @@
+{
+  "vision_htp": true,
+  "dspark": true,
+  "label": "practical-d3",
+  "images": 0,
+  "wall_ms": 5842,
+  "ttft_ms": 2608,
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 76,
+    "prompt_ms": 2605.251,
+    "prompt_per_token_ms": 34.27961842105263,
+    "prompt_per_second": 29.171853307032602,
+    "predicted_n": 43,
+    "predicted_ms": 3232.781,
+    "predicted_per_token_ms": 75.1809534883721,
+    "predicted_per_second": 13.301241253273885,
+    "draft_n": 72,
+    "draft_n_accepted": 19
+  },
+  "response": "旅途的第一天早晨，我们把行李存放在河边的一家小旅馆。街道上还十分安静。到中午时，市场已经热闹起来，孩子们正从一个每周四带新鲜水果到镇上的农民手里买桃子。",
+  "request": {
+    "prompt": "将这段文字译成自然的中文，只输出译文：On the first morning of the trip, we left our bags at the small hotel near the river. The streets were still quiet. By noon the market had opened, and the children were buying peaches from a farmer who brought fresh fruit into town every Thursday.",
+    "max_tokens": 128
+  },
+  "client": {
+    "done": true,
+    "prompt_tokens": 76,
+    "completion_tokens": 43,
+    "prefill_ms": 2605.251,
+    "decode_ms": 3232.781,
+    "decode_tok_s": 13.301241253273885,
+    "ttft_s": 2.620684061,
+    "elapsed_s": 5.8561888
+  },
+  "budget_mb": 12700,
+  "ctx": 2048
+}

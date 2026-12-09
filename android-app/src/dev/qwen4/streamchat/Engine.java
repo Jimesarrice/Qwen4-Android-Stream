@@ -32,9 +32,11 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 
 final class Engine {
     enum Mode {
-        CPU("CPU"), NPU("NPU 输出投影"), HYBRID("GPU + NPU（实验）");
+        CPU("CPU", 0), NPU("NPU 输出投影", 0), HYBRID("GPU + NPU（64 token 微批）", 64),
+        HYBRID_128("GPU + NPU（128 token 微批，实验）", 128);
         final String label;
-        Mode(String label) { this.label = label; }
+        final int gpuBatch;
+        Mode(String label, int gpuBatch) { this.label = label; this.gpuBatch = gpuBatch; }
         static Mode fromIndex(int index) {
             return index >= 0 && index < values().length ? values()[index] : CPU;
         }
@@ -93,7 +95,8 @@ final class Engine {
         JSONObject body = new JSONObject().put("model", running.modelId)
                 .put("messages", messages).put("max_tokens", 256)
                 .put("temperature", 0).put("stream", true);
-        HttpURLConnection http = running.open("/v1/chat/completions", 90000);
+        // Image encoding and long prompts can each take minutes before the first SSE frame.
+        HttpURLConnection http = running.open("/v1/chat/completions", 360000);
         try {
             byte[] bytes = body.toString().getBytes(UTF_8);
             http.setRequestMethod("POST");
@@ -148,7 +151,7 @@ final class Engine {
                           Consumer<String> status) throws Exception {
         checkCancelled(cancelled);
         Session running = session;
-        if (running != null && running.isAlive() && running.mode == mode && running.modelId != null) {
+        if (running != null && running.isAlive() && model.equals(running.model) && running.mode == mode && running.modelId != null) {
             return running;
         }
         if (running != null) {
@@ -165,12 +168,14 @@ final class Engine {
         checkCancelled(cancelled);
         if (npu) {
             NpuConnection service = new NpuConnection(context);
-            running = new Session(null, service, service.start(mode == Mode.HYBRID), key, mode);
+            running = new Session(null, service, service.start(mode.gpuBatch,
+                    model.getName().startsWith("MiniCPM-V-4_7-")), key, mode);
         } else {
             Process process = startCpu(model);
             running = new Session(process, null, process.getInputStream(), key, mode);
         }
         session = running;
+        running.model = model;
         try {
             checkCancelled(cancelled);
             long deadline = SystemClock.elapsedRealtime() + 90000;
@@ -266,9 +271,10 @@ final class Engine {
         final Process process;
         final NpuConnection service;
         final Mode mode;
+        File model;
         volatile boolean gpuConfirmed;
         String backendLabel(Mode requested) {
-            if (mode == Mode.HYBRID) return gpuConfirmed ? "GPU + NPU" : "NPU 投影";
+            if (mode.gpuBatch > 0) return gpuConfirmed ? "GPU + NPU · 微批 " + mode.gpuBatch : "NPU 投影";
             return mode == Mode.CPU && requested != mode ? "CPU 回退" : mode.label;
         }
         final String key;
@@ -299,7 +305,8 @@ final class Engine {
                         if (listening) port = Integer.parseInt(match.group(1));
                         if (line.startsWith("q4-gpu:")) gpuConfirmed = line.contains("completed PLE") ||
                                 (gpuConfirmed && !line.contains("CPU"));
-                        if (listening || line.startsWith("q4-gpu:") || line.startsWith("q4_lite:") || line.contains("HTP0")
+                        if (listening || line.startsWith("q4-gpu:") || line.startsWith("q4_lite:") || line.startsWith("minicpm_v47:")
+                                || line.contains("bmoe: image:") || line.contains("HTP0")
                                 || line.contains("load_backend:") || line.contains("ggml-hex:")
                                 || line.contains("answer:") || line.startsWith("qwen4-stream:")) {
                             Log.i(TAG, line);

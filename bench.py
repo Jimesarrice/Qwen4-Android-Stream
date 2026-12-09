@@ -5,10 +5,14 @@ import time
 import urllib.request
 
 
-def measure(prompt, limit, port):
+def measure(prompt, limit, port, model_id=None):
     with urllib.request.urlopen(f'http://127.0.0.1:{port}/v1/models', timeout=10) as response:
         models = json.load(response)['data']
-    model = next(entry['id'] for entry in models if 'Qwen4-35B-A3B' in entry['id'])
+    if model_id is None:
+        model_id = next((entry['id'] for entry in models if 'Qwen4-35B-A3B' in entry['id']), None)
+    if not model_id or not any(entry['id'] == model_id for entry in models):
+        raise ValueError('Select a loaded model ID from /v1/models with --model')
+    model = model_id
     body = {'model': model, 'messages': [{'role': 'user', 'content': prompt}],
             'temperature': 0, 'max_tokens': limit, 'stream': True,
             'stream_options': {'include_usage': True}, 'chat_template_kwargs': {'enable_thinking': False}}
@@ -54,6 +58,7 @@ if __name__ == '__main__':
     p.add_argument('--prompt', default='Write the numbers from 1 to 20, separated by commas.')
     p.add_argument('--tokens', default=32, type=int)
     p.add_argument('--port', default=18766, type=int)
+    p.add_argument('--model', help='exact loaded model ID (defaults to Qwen4)')
     a = p.parse_args()
-    print(json.dumps(measure(a.prompt, a.tokens, a.port), indent=2, ensure_ascii=False))
+    print(json.dumps(measure(a.prompt, a.tokens, a.port, a.model), indent=2, ensure_ascii=False))
 

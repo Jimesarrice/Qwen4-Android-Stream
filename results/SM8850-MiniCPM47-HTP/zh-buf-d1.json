@@ -1,0 +1,38 @@
+{
+  "vision_htp": true,
+  "dspark": true,
+  "label": "buf-d1",
+  "images": 0,
+  "wall_ms": 10980,
+  "ttft_ms": 2145,
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 40,
+    "prompt_ms": 2127.293,
+    "prompt_per_token_ms": 53.182325000000006,
+    "prompt_per_second": 18.80323961015243,
+    "predicted_n": 128,
+    "predicted_ms": 8835.196,
+    "predicted_per_token_ms": 69.02496875,
+    "predicted_per_second": 14.487511086341492,
+    "draft_n": 87,
+    "draft_n_accepted": 40
+  },
+  "response": "你好！这是一个非常硬核且有趣的问题。为了让你理解手机运行大模型（如 Llama、Qwen 等）为什么需要“量化”，以及量化带来的影响，我们可以把手机处理器（CPU/GPU）想象成一个**“超小型、超省电的微型工厂”**。\n\n以下是分三点的解释：\n\n### 1. 为什么需要量化？（为了“塞进”小手机）\n*   **概念解释**：大语言模型就像一座巨大的“数据中心”。如果你把原本存放“豪华大仓库”的数据强行搬进“小巧的抽屉”里，就会挤不进去。\n",
+  "request": {
+    "prompt": "请用中文分三点向高中生解释，为什么手机在本地运行大语言模型时需要量化，以及量化会怎样影响速度和回答质量。",
+    "max_tokens": 128
+  },
+  "client": {
+    "done": true,
+    "prompt_tokens": 40,
+    "completion_tokens": 128,
+    "prefill_ms": 2127.293,
+    "decode_ms": 8835.196,
+    "decode_tok_s": 14.487511086341492,
+    "ttft_s": 2.157955624,
+    "elapsed_s": 10.997190985
+  },
+  "budget_mb": 12700,
+  "ctx": 2048
+}

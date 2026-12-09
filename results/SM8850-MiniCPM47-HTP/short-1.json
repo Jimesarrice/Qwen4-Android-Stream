@@ -1,0 +1,38 @@
+{
+  "vision_htp": true,
+  "dspark": true,
+  "label": "",
+  "images": 0,
+  "wall_ms": 3613,
+  "ttft_ms": 1672,
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 36,
+    "prompt_ms": 1664.762,
+    "prompt_per_token_ms": 46.24338888888889,
+    "prompt_per_second": 21.624712721698355,
+    "predicted_n": 48,
+    "predicted_ms": 1939.86,
+    "predicted_per_token_ms": 40.41375,
+    "predicted_per_second": 24.744053694596516,
+    "draft_n": 36,
+    "draft_n_accepted": 34
+  },
+  "response": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,",
+  "request": {
+    "prompt": "Write the integers from 1 to 100, in order, separated by commas. Do not skip any.",
+    "max_tokens": 48
+  },
+  "client": {
+    "done": true,
+    "prompt_tokens": 36,
+    "completion_tokens": 48,
+    "prefill_ms": 1664.762,
+    "decode_ms": 1939.86,
+    "decode_tok_s": 24.74405369459652,
+    "ttft_s": 1.685013958,
+    "elapsed_s": 3.627167342
+  },
+  "budget_mb": 10000,
+  "ctx": 2048
+}

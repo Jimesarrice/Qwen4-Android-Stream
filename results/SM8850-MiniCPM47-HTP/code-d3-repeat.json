@@ -1,0 +1,38 @@
+{
+  "vision_htp": true,
+  "dspark": true,
+  "label": "practical-d3",
+  "images": 0,
+  "wall_ms": 6843,
+  "ttft_ms": 1628,
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 35,
+    "prompt_ms": 1615.771,
+    "prompt_per_token_ms": 46.16488571428571,
+    "prompt_per_second": 21.661485445647926,
+    "predicted_n": 128,
+    "predicted_ms": 5213.606,
+    "predicted_per_token_ms": 40.731296875,
+    "predicted_per_second": 24.551145598650916,
+    "draft_n": 108,
+    "draft_n_accepted": 90
+  },
+  "response": "```python\ndef binary_search(sorted_list, target):\n    \"\"\"\n    Perform binary search on a sorted list.\n\n    Parameters:\n        sorted_list (list): A list of sorted elements.\n        target: The element to search for.\n\n    Returns:\n        int: The index of the target if found, otherwise -1.\n    \"\"\"\n    left, right = 0, len(sorted_list) - 1\n\n    while left <= right:\n        mid = (left + right) // 2\n        if sorted_list[mid] == target:\n            return mid\n        elif sorted_list",
+  "request": {
+    "prompt": "Write a Python function that performs binary search on a sorted list. Include a short docstring and a test example.",
+    "max_tokens": 128
+  },
+  "client": {
+    "done": true,
+    "prompt_tokens": 35,
+    "completion_tokens": 128,
+    "prefill_ms": 1615.771,
+    "decode_ms": 5213.606,
+    "decode_tok_s": 24.551145598650916,
+    "ttft_s": 1.641261302,
+    "elapsed_s": 6.857340935
+  },
+  "budget_mb": 12700,
+  "ctx": 2048
+}

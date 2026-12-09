@@ -1,0 +1,12 @@
+{
+  "device": "SM8850",
+  "app_test_sha256": "40319405C28573BB474452900D11C57D1CF662065568AF6A3BC907B6062B5387",
+  "image": "168x168 RGB(0,255,0) PNG selected via Android file picker",
+  "prompt": "What color fills the image? Answer in one English word.",
+  "response": "Green",
+  "placement": "NPU output",
+  "log": [
+    "12-08 21:36:19.671 27797  1037 I Qwen4Stream: load_tensors:         HTP0 model buffer size =   424.10 MiB",
+    "12-08 21:38:01.255 27797  1037 I Qwen4Stream: bmoe: answer: 1 tokens at 1.8 tok/s, prompt 93 tokens prefilled in 80.4 s (1 tok/s, 6629 MiB read), context 94 tokens, experts 105 MiB read, cache hit 22%"
+  ]
+}

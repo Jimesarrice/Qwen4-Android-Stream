@@ -1,0 +1,1 @@
+A club has $480 for a one-day workshop. The room costs $150, printing costs $2.50 per attendee, and lunch costs $9 per attendee. The club expects 30 attendees and wants to keep at least $30 unspent. Calculate the expected total and say whether the plan meets the reserve. Show the arithmetic briefly.

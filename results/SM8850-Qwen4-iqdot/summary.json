@@ -1,0 +1,180 @@
+{
+  "chinese": {
+    "hybrid-iq1-m": {
+      "samples": [
+        {
+          "end_cache_mib": 3072.0,
+          "decode_tps": 6.890225476239098,
+          "prefill_tps": 13.90817241050832,
+          "ttft_s": 16.906,
+          "read_mib_per_token": 16.84246826171875,
+          "compute_ms": 127.5993239531251,
+          "stall_ms": 8.064501968750003,
+          "cache_hit_pct": 72.86516664985034,
+          "peak_rss_gib": 7.833930969238281,
+          "battery_c_start": 32.9,
+          "battery_c_end": 33.1
+        },
+        {
+          "end_cache_mib": 3072.0,
+          "decode_tps": 6.8238049928603814,
+          "prefill_tps": 10.715755045013893,
+          "ttft_s": 21.697,
+          "read_mib_per_token": 17.251220703125,
+          "compute_ms": 129.6530785,
+          "stall_ms": 8.519988031250001,
+          "cache_hit_pct": 72.74072579289006,
+          "peak_rss_gib": 8.35763931274414,
+          "battery_c_start": 36.0,
+          "battery_c_end": 36.4
+        }
+      ],
+      "mean": {
+        "end_cache_mib": 3072.0,
+        "decode_tps": 6.85701523454974,
+        "prefill_tps": 12.311963727761107,
+        "ttft_s": 19.301499999999997,
+        "read_mib_per_token": 17.046844482421875,
+        "compute_ms": 128.62620122656256,
+        "stall_ms": 8.292245000000001,
+        "cache_hit_pct": 72.8029462213702,
+        "peak_rss_gib": 8.095785140991211,
+        "battery_c_start": 34.45,
+        "battery_c_end": 34.75
+      }
+    },
+    "hybrid-iq1-m-integer": {
+      "samples": [
+        {
+          "end_cache_mib": 3072.0,
+          "decode_tps": 7.227481302316996,
+          "prefill_tps": 15.207844367101908,
+          "ttft_s": 15.436,
+          "read_mib_per_token": 17.42572021484375,
+          "compute_ms": 120.696761203125,
+          "stall_ms": 8.962793734374998,
+          "cache_hit_pct": 72.69027679682507,
+          "peak_rss_gib": 8.1939697265625,
+          "battery_c_start": 33.1,
+          "battery_c_end": 35.0
+        },
+        {
+          "end_cache_mib": 3072.0,
+          "decode_tps": 7.422824685586596,
+          "prefill_tps": 15.301384238509044,
+          "ttft_s": 15.365,
+          "read_mib_per_token": 16.23486328125,
+          "compute_ms": 120.08961682812506,
+          "stall_ms": 7.955367968750002,
+          "cache_hit_pct": 73.05014630208859,
+          "peak_rss_gib": 8.263130187988281,
+          "battery_c_start": 35.0,
+          "battery_c_end": 35.7
+        }
+      ],
+      "mean": {
+        "end_cache_mib": 3072.0,
+        "decode_tps": 7.3251529939517965,
+        "prefill_tps": 15.254614302805475,
+        "ttft_s": 15.400500000000001,
+        "read_mib_per_token": 16.830291748046875,
+        "compute_ms": 120.39318901562504,
+        "stall_ms": 8.4590808515625,
+        "cache_hit_pct": 72.87021154945683,
+        "peak_rss_gib": 8.22854995727539,
+        "battery_c_start": 34.05,
+        "battery_c_end": 35.35
+      }
+    },
+    "identical_completions": true
+  },
+  "english": {
+    "hybrid-iq1-m": {
+      "samples": [
+        {
+          "end_cache_mib": 3025.0,
+          "decode_tps": 6.433012106817614,
+          "prefill_tps": 12.11173372498812,
+          "ttft_s": 24.684,
+          "read_mib_per_token": 22.09564208984375,
+          "compute_ms": 134.70154678125002,
+          "stall_ms": 8.920970437500001,
+          "cache_hit_pct": 69.84184693692056,
+          "peak_rss_gib": 8.027626037597656,
+          "battery_c_start": 36.4,
+          "battery_c_end": 37.5
+        },
+        {
+          "end_cache_mib": 3072.0,
+          "decode_tps": 6.568991940262891,
+          "prefill_tps": 12.338322828887144,
+          "ttft_s": 24.238,
+          "read_mib_per_token": 20.95318603515625,
+          "compute_ms": 136.007726125,
+          "stall_ms": 8.2793363125,
+          "cache_hit_pct": 70.18420893170939,
+          "peak_rss_gib": 8.344253540039062,
+          "battery_c_start": 38.2,
+          "battery_c_end": 38.6
+        }
+      ],
+      "mean": {
+        "end_cache_mib": 3048.5,
+        "decode_tps": 6.501002023540252,
+        "prefill_tps": 12.225028276937632,
+        "ttft_s": 24.461,
+        "read_mib_per_token": 21.5244140625,
+        "compute_ms": 135.354636453125,
+        "stall_ms": 8.600153375000001,
+        "cache_hit_pct": 70.01302793431498,
+        "peak_rss_gib": 8.18593978881836,
+        "battery_c_start": 37.3,
+        "battery_c_end": 38.05
+      }
+    },
+    "hybrid-iq1-m-integer": {
+      "samples": [
+        {
+          "end_cache_mib": 3072.0,
+          "decode_tps": 6.687640904453266,
+          "prefill_tps": 12.083960720353431,
+          "ttft_s": 24.76,
+          "read_mib_per_token": 21.45513916015625,
+          "compute_ms": 131.743527,
+          "stall_ms": 9.03713640625,
+          "cache_hit_pct": 69.76610313276375,
+          "peak_rss_gib": 8.13446044921875,
+          "battery_c_start": 37.5,
+          "battery_c_end": 38.0
+        },
+        {
+          "end_cache_mib": 3072.0,
+          "decode_tps": 6.767631714315561,
+          "prefill_tps": 12.152159432824027,
+          "ttft_s": 24.595,
+          "read_mib_per_token": 21.45513916015625,
+          "compute_ms": 130.60540528124994,
+          "stall_ms": 8.579066968750002,
+          "cache_hit_pct": 69.76610313276375,
+          "peak_rss_gib": 7.8102874755859375,
+          "battery_c_start": 38.0,
+          "battery_c_end": 38.2
+        }
+      ],
+      "mean": {
+        "end_cache_mib": 3072.0,
+        "decode_tps": 6.727636309384414,
+        "prefill_tps": 12.11806007658873,
+        "ttft_s": 24.677500000000002,
+        "read_mib_per_token": 21.45513916015625,
+        "compute_ms": 131.174466140625,
+        "stall_ms": 8.8081016875,
+        "cache_hit_pct": 69.76610313276375,
+        "peak_rss_gib": 7.972373962402344,
+        "battery_c_start": 37.75,
+        "battery_c_end": 38.1
+      }
+    },
+    "identical_completions": true
+  }
+}
