@@ -2,6 +2,10 @@
 
 这是一个独立的命令行引擎。主机分词并通过 ADB 传入 token ID，手机执行推理，主机逐段显示结果。每次调用新建会话。原有 [APK 和 HTTP 服务](../README.md) 仍使用另一套运行时和权重。
 
+## SM8850 实测 · 2026-12-14 更新
+
+两道短提示开启三步 DFlash2 草稿，平均解码分别为 **26.40 和 21.08 tok/s**。长输入使用 Q8 KV 并关闭草稿，实际输入 15,360 和 32,768 token 时，平均解码分别为 **8.02 和 7.40 tok/s**。查看[预填充速度与耗时](../README.md)和[测试配置及逐轮结果](BENCHMARKS.md)。
+
 ## 构建
 
 以下 PowerShell 命令从本目录执行。需要 Docker、Python 3.11+ 和 Android platform-tools。工具链镜像提供 Android NDK、Hexagon SDK 和 FastRPC。构建脚本生成 arm64 主程序、专家打包工具、校验程序和四种 DSP 库。
