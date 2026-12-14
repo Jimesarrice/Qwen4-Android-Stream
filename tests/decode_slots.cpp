@@ -1,6 +1,7 @@
 #include "ggml.h"
 #include "ggml-alloc.h"
 #include "ggml-backend.h"
+#include "iq2-ready-order.h"
 #include <array>
 #include <atomic>
 #include <cmath>
@@ -18,7 +19,13 @@ static void ready(const ggml_tensor *, int expert, void *data) {
     ++counts[expert];
 }
 int main(int argc, char **argv) {
-    GGML_ASSERT(argc == 2);
+    const bool order_trial = argc == 3 && std::string(argv[2]) == "order";
+    GGML_ASSERT(argc == 2 || order_trial || (argc == 3 && std::string(argv[2]) == "teams"));
+    const bool team_trial = argc == 3;
+    const char *team_env = std::getenv("Q4_IQ2_TEAM");
+    const bool tiles = team_env && std::string(team_env) == "tiles";
+    const int team_size = team_env ? std::atoi(team_env) : 0;
+    GGML_ASSERT(!team_trial || team_size == 0 || team_size == 1 || team_size == 2);
     ggml_backend_load_all_from_path(".");
     auto cpu = ggml_backend_init_by_name("CPU", nullptr);
     GGML_ASSERT(cpu);
@@ -31,7 +38,8 @@ int main(int argc, char **argv) {
     std::array<int32_t, 8> ids{31, 4, -1, 29, 4, 155, 99, 2};
     for (int layer : {0, 8}) for (int proj : {0, 2}) {
         const int width = proj ? 512 : 2048, height = proj ? 2048 : 512, activations = proj ? 8 : 1;
-        const auto type = layer == 0 ? (proj ? GGML_TYPE_IQ3_XXS : GGML_TYPE_IQ2_S)
+        if (team_trial && layer != 0) continue;
+        const auto type = team_trial ? GGML_TYPE_IQ2_XXS : layer == 0 ? (proj ? GGML_TYPE_IQ3_XXS : GGML_TYPE_IQ2_S)
                                      : (proj ? GGML_TYPE_IQ3_S : GGML_TYPE_IQ3_XXS);
         auto ctx = ggml_init({1 << 18, nullptr, true});
         auto w = ggml_new_tensor_3d(ctx, type, width, height, 256);
@@ -43,7 +51,9 @@ int main(int argc, char **argv) {
         auto buffer = ggml_backend_alloc_ctx_tensors(ctx, cpu);
         GGML_ASSERT(buffer);
         std::vector<char> bytes(w->nb[2]);
-        std::ifstream input(std::string(argv[1]) + "/layer" + std::to_string(layer) + ".iq" + std::to_string(proj), std::ios::binary);
+        const std::string file = team_trial ? "w" + std::to_string(width)
+                                            : "layer" + std::to_string(layer) + ".iq" + std::to_string(proj);
+        std::ifstream input(std::string(argv[1]) + "/" + file, std::ios::binary);
         GGML_ASSERT(input.read(bytes.data(), bytes.size()));
         for (int e : ids) {
             if (e < 0) continue;
@@ -57,12 +67,24 @@ int main(int argc, char **argv) {
         ggml_backend_tensor_set(x, a.data(), 0, ggml_nbytes(x));
         ggml_backend_tensor_set(routes, ids.data(), 0, sizeof(ids));
         for (int n : {4, 6}) {
+            if (team_trial && n != 4) continue;
             threads(cpu, n);
             unsetenv("Q4_DECODE_SLOTS");
+            if (team_trial) hook(nullptr, nullptr);
             GGML_ASSERT(ggml_backend_graph_compute(cpu, graph) == GGML_STATUS_SUCCESS);
             ggml_backend_tensor_get(y, ref.data(), 0, ggml_nbytes(y));
             for (auto &count : counters) count = 0;
-            setenv("Q4_DECODE_SLOTS", "1", 1);
+            if (team_trial) hook(ready, counters.data());
+            else setenv("Q4_DECODE_SLOTS", "1", 1);
+            if (order_trial) {
+                auto set_query = (void (*)(q4_ready_query))ggml_backend_reg_get_proc_address(reg, "q4_set_ready_query");
+                GGML_ASSERT(set_query);
+                set_query([](const ggml_tensor *, const uint8_t *selected, int count, void *) -> uint32_t {
+                    const std::array<uint8_t, 6> expected{2, 4, 29, 31, 99, 155};
+                    GGML_ASSERT(count == 6 && !std::memcmp(selected, expected.data(), count));
+                    return 0b101010;
+                });
+            }
             std::fill(got.begin(), got.end(), NAN);
             ggml_backend_tensor_set(y, got.data(), 0, ggml_nbytes(y));
             GGML_ASSERT(ggml_backend_graph_compute(cpu, graph) == GGML_STATUS_SUCCESS);
@@ -72,6 +94,11 @@ int main(int argc, char **argv) {
             for (int e = 0; e < 256; ++e) {
                 int expected = 0;
                 for (int id : ids) expected += id == e;
+                if (team_trial) expected = team_size ? expected * team_size : (expected ? n : 0);
+                if (team_trial && tiles) {
+                    expected = 0;
+                    for (int id : ids) if (id == e) expected += height / 128;
+                }
                 GGML_ASSERT(counters[e] == expected);
             }
             std::printf("layer=%d proj=%d threads=%d exact=%zu\n", layer, proj, n, got.size());

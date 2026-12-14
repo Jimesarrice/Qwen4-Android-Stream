@@ -12,5 +12,7 @@ struct qwen4_android_model final : llama_model_qwen4exp {
 #ifdef Q4_ROUTED_EXPERIMENT
     mutable std::once_flag routed_init[40];
     mutable std::shared_ptr<class RoutedExpert> routed[40];
+    mutable std::once_flag routed_pool_init[40];
+    mutable std::shared_ptr<class RoutedExpertPool> routed_pool[40];
 #endif
 };

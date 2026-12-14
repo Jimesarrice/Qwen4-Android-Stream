@@ -45,6 +45,20 @@ static uint32_t integer(const gguf_context *h, const char *key, bool optional = 
 
 struct Weights { uint64_t dense = 0, expert = 0, rows = 0; bool minicpm = false; };
 
+struct DraftWeights { uint64_t bytes = 0; uint32_t block_size = 0; };
+
+static DraftWeights inspect_dflash(const fs::path &path) {
+    auto h = header(path);
+    auto arch = gguf_find_key(h.get(), "general.architecture");
+    if (arch < 0 || gguf_get_kv_type(h.get(), arch) != GGUF_TYPE_STRING ||
+            std::string(gguf_get_val_str(h.get(), arch)) != "dflash")
+        throw std::runtime_error("Q4_DFLASH_DRAFT must point to a DFlash GGUF");
+    const auto block_size = integer(h.get(), "dflash.block_size");
+    if (block_size < 2 || block_size > 64)
+        throw std::runtime_error("DFlash draft has an unsupported block size");
+    return {fs::file_size(path), block_size};
+}
+
 static Weights inspect(const fs::path &first) {
     const std::string suffix = "-00001-of-00002.gguf";
     std::string path = first.string();
@@ -119,6 +133,29 @@ static int run_engine(int argc, char **argv, const char *service_libs = nullptr)
     auto model = fs::canonical(argv[2]);
     auto w = inspect(model);
     if (w.minicpm && gpu) throw std::runtime_error("GPU PLE is specific to Qwen4; choose CPU or NPU");
+    fs::path dflash_path;
+    DraftWeights dflash;
+    const char *dflash_env = getenv("Q4_DFLASH_DRAFT");
+    if (dflash_env && *dflash_env) {
+        if (!gpu || w.minicpm)
+            throw std::runtime_error("Q4_DFLASH_DRAFT requires Qwen4 --hybrid mode");
+        dflash_path = fs::canonical(dflash_env);
+        dflash = inspect_dflash(dflash_path);
+    }
+    int dflash_n_max = 0;
+    if (const char *dev = getenv("Q4_DFLASH_DEVICE")) {
+        if (dflash_path.empty() || (strcmp(dev, "cpu") && strcmp(dev, "htp") && strcmp(dev, "htp-cpu-selector")))
+            throw std::runtime_error("Q4_DFLASH_DEVICE expects cpu, htp or htp-cpu-selector with Q4_DFLASH_DRAFT");
+    }
+    if (!dflash_path.empty()) {
+        dflash_n_max = std::min<int>(3, dflash.block_size - 1);
+        if (const char *nmax = getenv("Q4_DFLASH_N_MAX")) {
+            size_t end = 0;
+            dflash_n_max = std::stoi(nmax, &end);
+            if (end != strlen(nmax) || dflash_n_max < 1 || dflash_n_max >= dflash.block_size)
+                throw std::runtime_error("Q4_DFLASH_N_MAX must be between 1 and block_size - 1");
+        }
+    }
     fs::path projector;
     if (w.minicpm) projector = fs::canonical(model.parent_path() / "mmproj-model-f16.gguf");
     auto avail = available_mib();
@@ -133,7 +170,8 @@ static int run_engine(int argc, char **argv, const char *service_libs = nullptr)
                 throw std::runtime_error("Q4_HYBRID_UBATCH must be 64, 128 or 256");
         }
     }
-    auto spare = avail - static_cast<int64_t>((w.dense + MiB-1)/MiB) - 2304 - row_window - (gpu ? 64 : 0)
+    auto spare = avail - static_cast<int64_t>((w.dense + MiB-1)/MiB)
+                 - static_cast<int64_t>((dflash.bytes + MiB-1)/MiB) - 2304 - row_window - (gpu ? 64 : 0)
                  - (ubatch >= 128 ? 4 * ubatch : 0);
     if (w.minicpm) spare -= static_cast<int64_t>((fs::file_size(projector) + MiB-1)/MiB) + 384;
     int cache = (baseline || spare < 1500) ? 0 : static_cast<int>(std::min<int64_t>(spare / 128 * 128, 5120));
@@ -154,7 +192,11 @@ static int run_engine(int argc, char **argv, const char *service_libs = nullptr)
               << " available=" << avail << " expert_cache=" << cache << " row_window=" << (baseline ? 0 : row_window)
               << " MiB, output=" << (npu ? "HTP0" : "CPU") << " ubatch=" << ubatch
               << " ple=" << (gpu ? "Adreno-requested" : "CPU") << " two_wave=" << (wide && cache > 0)
-              << " prefetch=" << (prefetch ? ahead : "off") << "\n";
+              << " prefetch=" << (prefetch ? ahead : "off");
+    if (!dflash_path.empty())
+        std::cerr << " dflash=" << dflash_path.filename().string() << " dflash_n_max=" << dflash_n_max
+                  << " dflash_mib=" << (dflash.bytes + MiB-1) / MiB;
+    std::cerr << "\n";
     if (mode == "plan") return 0;
     if (spare < 0) throw std::runtime_error("Insufficient available memory for dense weights and working buffers");
     auto bin = service_libs ? fs::canonical(service_libs) : fs::canonical("/proc/self/exe").parent_path();
@@ -162,6 +204,7 @@ static int run_engine(int argc, char **argv, const char *service_libs = nullptr)
     if (gpu) setenv("Q4_GPU_PLE", "1", 1);
     else unsetenv("Q4_GPU_PLE");
     if (!gpu || w.minicpm) unsetenv("Q4_HTP_QKV");
+    if (!gpu || w.minicpm) unsetenv("Q4_HTP_TRUNK");
     unsetenv("Q4_HTP_MODULE");
     if (npu) {
         auto drivers = app_dir ? state / "dsp" : bin / "npu";
@@ -191,7 +234,22 @@ static int run_engine(int argc, char **argv, const char *service_libs = nullptr)
         "--port", app_dir ? "0" : "18766", "--no-think", "--chat-only", "--data-dir", state.string(), "--models-dir", model.parent_path().string()};
     if (app_dir) args.insert(args.end(), {"--api-key-file", (state / "key").string()});
     if (threads != "4") args.insert(args.end(), {"--threads-batch", "4"});
-    if (draft) args.insert(args.end(), {"--mtp", "--draft", draft});
+    if (!w.minicpm) {
+        if (const char *io = getenv("Q4_EXPERT_IO")) {
+            if (!strcmp(io, "buffered")) args.emplace_back("--no-odirect");
+            else if (strcmp(io, "direct")) throw std::runtime_error("Q4_EXPERT_IO expects direct or buffered");
+        }
+        if (const char *ms = getenv("Q4_WORKER_WAIT_MS")) {
+            if (!*ms || strspn(ms, "0123456789") != strlen(ms) || strlen(ms) > 3 || atoi(ms) > 200)
+                throw std::runtime_error("Q4_WORKER_WAIT_MS expects 0..200");
+        }
+    }
+    if (!dflash_path.empty()) {
+        args.insert(args.end(), {"--dflash", "--draft-model", dflash_path.string(),
+                                 "--draft", std::to_string(dflash_n_max)});
+    } else if (draft) {
+        args.insert(args.end(), {"--mtp", "--draft", draft});
+    }
     if (w.minicpm) args.insert(args.end(), {"--mmproj", projector.string(), "--image-max-tokens", "128"});
     else args.insert(args.end(), {"--dense-mapped", "per_layer_token_embd.weight"});
     if (prefetch) args.insert(args.end(), {"--predict-prefetch", "--predict-spec-max", adaptive ? "1" : ahead});

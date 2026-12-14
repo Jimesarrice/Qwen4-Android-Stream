@@ -1,0 +1,44 @@
+#include "remote.idl"
+interface qstream : remote_handle64 {
+    long experts(in sequence<octet> updates, in sequence<long> update_slots,
+                 in sequence<long> route, in sequence<float> coefficients,
+                 in sequence<float> activation, rout sequence<float> output);
+    long packed(in sequence<octet> w0, in sequence<octet> w1,
+                in sequence<octet> w2, in sequence<octet> w3,
+                in sequence<octet> w4, in sequence<octet> w5,
+                in sequence<octet> w6, in sequence<octet> w7,
+                in sequence<float> coefficients, in sequence<float> activation,
+                rout sequence<float> output);
+    long block(in sequence<octet> updates, in sequence<long> dest, in sequence<long> route,
+               in sequence<float> prob, in sequence<float> input, rout sequence<float> output);
+    long stats(rout sequence<long> power, rout sequence<int64> timings);
+    long hmx(in sequence<octet> weights,in sequence<octet> input,in long k,in long n,
+             in long rows,rout sequence<octet> output);
+    long mapped_block(in sequence<octet> slab, in long stride, in sequence<long> route, in sequence<float> prob,
+                      in sequence<float> input, rout sequence<float> output);
+    long fast_activations(in long enabled);
+    long fd_block(in long fd, in long bytes, in long stride, in sequence<long> dirty,
+                  in sequence<long> route, in sequence<float> prob, in sequence<float> input,
+                  rout sequence<float> output);
+    long dense_q4(in long fd,in long k,in long n,in long rows,in sequence<octet> x,
+                  in sequence<float> scale,rout sequence<float> output);
+    long expert_options(in long queue, in long profile);
+    long expert_detail(rout sequence<int64> timings);
+    long mapped_partial(in sequence<octet> slab, in long stride, in sequence<long> route,
+                        in sequence<long> ordinal, in sequence<float> prob, in long rows, in long phase,
+                        in sequence<float> input,
+                        rout sequence<float> output);
+    long panel_options(in long panel_flags, in long parallel_merge);
+    long panel_dma();
+    long panel_stream();
+    long attach_queue(in int64 queue_id);
+    long detach_queue();
+    long power_mode(in long mode);
+    long fd_partial(in long fd, in long bytes, in long stride, in sequence<long> dirty,
+                    in sequence<long> route, in sequence<long> ordinal, in sequence<float> prob,
+                    in long rows, in long phase, in sequence<float> input, rout sequence<float> output);
+    long fd_reuse(in long enabled, rout long reused);
+    long fd_tile(in long index, in long tiles, in long fd, in long bytes, in long stride,
+                 in sequence<long> dirty, in sequence<long> route, in sequence<float> prob,
+                 in sequence<float> input, rout sequence<float> output);
+};

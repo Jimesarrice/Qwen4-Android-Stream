@@ -5,10 +5,12 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
 
 typedef void (*dot_fn)(int, float *, size_t, const void *, size_t, const void *, size_t, int);
 typedef void (*quant_fn)(const float *, void *, int64_t);
+typedef void (*pair_fn)(int, float *, const void *, size_t, const void *);
 
 static void *load_bytes(const char *path, size_t size) {
     FILE *f = fopen(path, "rb");
@@ -38,11 +40,19 @@ int main(int argc, char **argv) {
     if (!lib) { fprintf(stderr, "%s\n", dlerror()); return 2; }
     dot_fn dot = (dot_fn)dlsym(lib, "ggml_vec_dot_iq2_xxs_q8_K");
     quant_fn quant = (quant_fn)dlsym(lib, "quantize_row_q8_K");
+    pair_fn pair = (pair_fn)dlsym(lib, "q4_iq2_row_pair");
+    int paired = !strcmp(argv[5], "pair");
+    if (paired && !pair) return 2;
     if (!dot || !quant || !q8 || !out) return 2;
     for (int i = 0; i < 32; ++i) quant(inputs + i * n, q8 + i * astride, n);
     for (int pass = 0; pass < 6; ++pass) {
         double start = seconds();
         for (int i = 0; i < 32; ++i) {
+            if (paired) {
+                for (int r = 0; r < rows; r += 2)
+                    pair(n, out + i * rows + r, weights + r * wstride, wstride, q8 + i * astride);
+                continue;
+            }
             for (int r = 0; r < rows; ++r) {
                 dot(n, out + i * rows + r, 0, weights + r * wstride, 0, q8 + i * astride, 0, 1);
             }

@@ -15,6 +15,15 @@ if (const char *module = std::getenv("Q4_HTP_MODULE")) {
     }
     mparams.devices = q4_devices;
     mparams.n_gpu_layers = 0;
+    if (const char *trunk = std::getenv("Q4_HTP_TRUNK")) {
+        if (std::strcmp(trunk, "1") != 0) return o.fail("Q4_HTP_TRUNK expects 1");
+        // Keep the demand-paged expert tensors, CPU router inputs and both
+        // token tables accessible to the original streamer. Keep PLE on Adreno.
+        q4_weights[1] = {R"(.*(_exps|ffn_gate_inp|token_embd|ple_key|ple_value)\.weight$)",
+                         ggml_backend_cpu_buffer_type()};
+        mparams.n_gpu_layers = llama_model_default_params().n_gpu_layers;
+        log_printf(LogLevel::Info, "Qwen4 dense trunk requested on HTP0 with host-streamed experts");
+    }
     mparams.tensor_buft_overrides = q4_weights;
     log_printf(LogLevel::Info, "Qwen4 vocabulary projection requested on %s", ggml_backend_dev_name(q4_devices[0]));
 }

@@ -17,6 +17,11 @@ constexpr uint32_t width = 2048, keys = 8192, values = 2048;
 constexpr uint32_t code[] = {
 #include "ple.spv.inc"
 };
+#ifdef Q4_SINGLE_PLE
+constexpr uint32_t single_code[] = {
+#include "ple-single.spv.inc"
+};
+#endif
 
 void checked(VkResult result, const char *action) {
     if (result != VK_SUCCESS) throw std::runtime_error(std::string(action) + ": " + std::to_string(result));
@@ -37,6 +42,10 @@ struct PleVulkan::Impl {
     VkPipelineLayout pipeline_layout{};
     VkShaderModule shader{};
     VkPipeline pipeline{};
+#ifdef Q4_SINGLE_PLE
+    VkPipeline single_pipeline{};
+    bool single_observed = false;
+#endif
     VkDescriptorPool pool{};
     VkDescriptorSet descriptors{};
     VkCommandPool commands{};
@@ -55,6 +64,9 @@ struct PleVulkan::Impl {
             vkDestroyFence(device, fence, nullptr);
             vkDestroyCommandPool(device, commands, nullptr);
             vkDestroyPipeline(device, pipeline, nullptr);
+#ifdef Q4_SINGLE_PLE
+            vkDestroyPipeline(device, single_pipeline, nullptr);
+#endif
             vkDestroyShaderModule(device, shader, nullptr);
             vkDestroyPipelineLayout(device, pipeline_layout, nullptr);
             vkDestroyDescriptorPool(device, pool, nullptr);
@@ -158,6 +170,23 @@ struct PleVulkan::Impl {
         cp.stage.module = shader;
         cp.stage.pName = "main";
         checked(vkCreateComputePipelines(device, VK_NULL_HANDLE, 1, &cp, nullptr, &pipeline), "build projection pipeline");
+#ifdef Q4_SINGLE_PLE
+        if (std::getenv("Q4_PLE_SINGLE")) {
+            VkPhysicalDeviceProperties props;
+            vkGetPhysicalDeviceProperties(physical, &props);
+            if (props.limits.maxComputeWorkGroupInvocations >= 256 && props.limits.maxComputeWorkGroupSize[1] >= 4) {
+                VkShaderModule single{};
+                sm.codeSize = sizeof(single_code);
+                sm.pCode = single_code;
+                if (vkCreateShaderModule(device, &sm, nullptr, &single) == VK_SUCCESS) {
+                    cp.stage.module = single;
+                    VkResult status = vkCreateComputePipelines(device, VK_NULL_HANDLE, 1, &cp, nullptr, &single_pipeline);
+                    vkDestroyShaderModule(device, single, nullptr);
+                    if (status != VK_SUCCESS) fprintf(stderr, "q4-ple-single: pipeline error %d\n", status);
+                }
+            }
+        }
+#endif
 
         allocate(buffers[0], ggml_nbytes(key) + ggml_nbytes(value));
         auto *weights = static_cast<char *>(buffers[0].mapped);
@@ -201,10 +230,18 @@ struct PleVulkan::Impl {
         checked(vkResetCommandBuffer(command, 0), "reset compute command");
         VkCommandBufferBeginInfo begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
         checked(vkBeginCommandBuffer(command, &begin), "begin compute command");
-        vkCmdBindPipeline(command, VK_PIPELINE_BIND_POINT_COMPUTE, pipeline);
+        VkPipeline selected = pipeline;
+        uint32_t groups = keys + values;
+#ifdef Q4_SINGLE_PLE
+        if (tokens == 1 && single_pipeline) {
+            selected = single_pipeline;
+            groups /= 4;
+        }
+#endif
+        vkCmdBindPipeline(command, VK_PIPELINE_BIND_POINT_COMPUTE, selected);
         vkCmdBindDescriptorSets(command, VK_PIPELINE_BIND_POINT_COMPUTE, pipeline_layout, 0, 1, &descriptors, 0, nullptr);
         vkCmdPushConstants(command, pipeline_layout, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(tokens), &tokens);
-        vkCmdDispatch(command, keys+values, (tokens+3)/4, 1);
+        vkCmdDispatch(command, groups, (tokens+3)/4, 1);
         VkMemoryBarrier barrier{VK_STRUCTURE_TYPE_MEMORY_BARRIER};
         barrier.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
         barrier.dstAccessMask = VK_ACCESS_HOST_READ_BIT;
@@ -217,6 +254,12 @@ struct PleVulkan::Impl {
         checked(vkResetFences(device, 1, &fence), "reset compute fence");
         checked(vkQueueSubmit(queue, 1, &submit, fence), "submit PLE projections");
         checked(vkWaitForFences(device, 1, &fence, VK_TRUE, UINT64_MAX), "wait for PLE projections");
+#ifdef Q4_SINGLE_PLE
+        if (!single_observed && selected == single_pipeline) {
+            fprintf(stderr, "q4-ple-single: completed rows=10240 groups=%u\n", groups);
+            single_observed = true;
+        }
+#endif
     }
 };
 

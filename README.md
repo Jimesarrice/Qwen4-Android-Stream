@@ -1,5 +1,16 @@
 # Qwen4-35B-A3B 安卓流式推理
 
+## 选择运行方式
+
+| 入口 | 权重 | 用途 |
+|---|---|---|
+| [自建引擎 qstream](independent/README.md) | Q2_K 分层专家、独立主干，可选 DFlash2 草稿 | 通过 ADB 运行，研究 Hexagon 专家调度、Q8 KV、分块预填充与投机解码 |
+| [聊天 APK](android-app/README.md) 与根目录服务 | 双分片 UD-IQ2_M | 在手机上对话或用 HTTP 接入本地服务 |
+
+两条路径独立构建。自建引擎的[短提示与 32K 窗口实测](independent/BENCHMARKS.md)仅适用于命令行实验。下文介绍原有服务，仓库中的 `dist/` 保留此前发布的预编译版本。复测最新服务源码中的专家调度与线程池改动前，请先执行 `.\build.ps1`。
+
+## 安卓聊天服务
+
 Android arm64 原生服务，目标是骁龙 8 Gen 2 及后续旗舰、标称 16 GB 或以上内存。`dist/arm64-v8a` 是已构建的设备端程序。服务在手机本机执行文本推理，通过 `127.0.0.1:18766/v1/chat/completions` 逐段返回 OpenAI 兼容 SSE。可用 ADB 启动独立服务，也可安装 [对话原型 APK](android-app/README.md)，由 App 在发送消息时运行引擎。
 
 ## 在本工作区运行

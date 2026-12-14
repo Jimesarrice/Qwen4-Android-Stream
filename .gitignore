@@ -2,3 +2,11 @@
 /build.log
 /models/
 __pycache__/
+
+# Keep new device captures local. Publish reviewed summaries under docs/.
+/results/
+*.gguf
+*.safetensors
+*.apk
+*.keystore
+*.jks

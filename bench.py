@@ -1,11 +1,12 @@
 """Measure one local streaming completion after adb port forwarding. Python 3.11+."""
 import argparse
 import json
+import math
 import time
 import urllib.request
 
 
-def measure(prompt, limit, port, model_id=None):
+def measure(prompt, limit, port, model_id=None, *, measure_gaps=False, system_prompt=None):
     with urllib.request.urlopen(f'http://127.0.0.1:{port}/v1/models', timeout=10) as response:
         models = json.load(response)['data']
     if model_id is None:
@@ -16,6 +17,8 @@ def measure(prompt, limit, port, model_id=None):
     body = {'model': model, 'messages': [{'role': 'user', 'content': prompt}],
             'temperature': 0, 'max_tokens': limit, 'stream': True,
             'stream_options': {'include_usage': True}, 'chat_template_kwargs': {'enable_thinking': False}}
+    if system_prompt is not None:
+        body['messages'].insert(0, {'role': 'system', 'content': system_prompt})
     req = urllib.request.Request(f'http://127.0.0.1:{port}/v1/chat/completions',
                                  data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'})
     start = time.perf_counter()
@@ -24,6 +27,7 @@ def measure(prompt, limit, port, model_id=None):
     reason = []
     usage = None
     finished = False
+    gaps = []
     with urllib.request.urlopen(req, timeout=240) as response:
         for line in response:
             if not line.startswith(b'data:'):
@@ -41,16 +45,23 @@ def measure(prompt, limit, port, model_id=None):
                 content = delta.get('content') or ''
                 reasoning = delta.get('reasoning_content') or ''
                 if content or reasoning:
-                    last = time.perf_counter()
+                    now = time.perf_counter()
+                    if measure_gaps and last is not None:
+                        gaps.append((now-last)*1000)
+                    last = now
                     if first is None:
                         first = last
                     pieces.append(content)
                     reason.append(reasoning)
     if not (finished and first is not None and usage and usage.get('completion_tokens', 0) > 0):
         raise RuntimeError(f'Incomplete SSE response (usage={usage})')
-    return {'prompt': prompt, 'max_tokens': limit, 'text': ''.join(pieces), 'reasoning': ''.join(reason),
+    metrics = {'prompt': prompt, 'max_tokens': limit, 'text': ''.join(pieces), 'reasoning': ''.join(reason),
             'usage': usage, 'ttft_s': round(first-start, 3), 'elapsed_s': round(time.perf_counter()-start, 3),
             'approx_stream_tok_s': round((usage['completion_tokens']-1)/(last-first), 2) if last > first else None}
+    if measure_gaps:
+        metrics['stream_gap_count'] = len(gaps)
+        metrics['stream_gap_p95_ms'] = sorted(gaps)[math.ceil(.95*len(gaps))-1] if gaps else None
+    return metrics
 
 
 if __name__ == '__main__':

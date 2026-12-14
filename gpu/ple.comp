@@ -1,18 +1,41 @@
 #version 450
 // Four tokens reuse each load of the two packed BF16 weights. One workgroup
 // reduces a row of either projection, using FP32 accumulators throughout.
+#ifdef Q4_SINGLE_TOKEN
+layout(local_size_x = 64, local_size_y = 4) in;
+#else
 layout(local_size_x = 64) in;
+#endif
 layout(binding = 0, std430) readonly buffer Weights { uint w[]; };
 layout(binding = 1, std430) readonly buffer Inputs { uint x[]; };
 layout(binding = 2, std430) writeonly buffer Outputs { float y[]; };
 layout(push_constant) uniform Shape { uint tokens; } shape;
+#ifdef Q4_SINGLE_TOKEN
+shared float partial[4][64];
+#else
 shared vec4 sums[64];
+#endif
 
 vec2 unpackBF16(uint bits) {
     return uintBitsToFloat(uvec2(bits << 16, bits & 0xffff0000u));
 }
 
 void main() {
+#ifdef Q4_SINGLE_TOKEN
+    uint lane = gl_LocalInvocationID.x;
+    uint r = gl_LocalInvocationID.y;
+    uint row = 4u * gl_WorkGroupID.x + r;
+    float sum = 0.0;
+    for (uint col = lane; col < 1024u; col += 64u)
+        sum += dot(unpackBF16(w[row * 1024u + col]), unpackBF16(x[col]));
+    partial[r][lane] = sum;
+    barrier();
+    for (uint stride = 32u; stride > 0u; stride >>= 1) {
+        if (lane < stride) partial[r][lane] += partial[r][lane + stride];
+        barrier();
+    }
+    if (lane == 0u) y[row] = partial[r][0];
+#else
     uint lane = gl_LocalInvocationIndex;
     uint row = gl_WorkGroupID.x;
     uint base = 4u * gl_WorkGroupID.y;
@@ -35,4 +58,5 @@ void main() {
             y[i] = sums[0][t];
         }
     }
+#endif
 }

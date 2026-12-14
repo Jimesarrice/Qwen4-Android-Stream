@@ -1,0 +1,10 @@
+/build/
+/build-*/
+/models/
+/results/
+*.log
+*.tokens
+*.ids
+*.bin
+*.so
+*.o

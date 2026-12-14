@@ -1,7 +1,9 @@
     ggml_tensor * experts;
     const char * sidecar = std::getenv("Q4_ROUTED_DIR");
     const char * device = std::getenv("Q4_ROUTED_DEVICE");
-    if (arch == LLM_ARCH_QWEN4EXP && sidecar && device && q4_routing::expert_for(il) >= 0 &&
+    const bool pool = q4_routing::pool_enabled();
+    if (arch == LLM_ARCH_QWEN4EXP && sidecar && device &&
+        (pool ? (n_tokens == 1 && q4_routing::pool_layer(il)) : q4_routing::expert_for(il) >= 0) &&
         q4_routing::supports_width(n_tokens) && n_embd == 2048 && n_expert == 256 && n_expert_used == 8 &&
         selected_experts->ne[0] == 8 && selected_experts->type == GGML_TYPE_I32 &&
         cur->type == GGML_TYPE_F32 && cur->nb[0] == sizeof(float) &&
@@ -14,19 +16,36 @@
         (gate_up_exps || (gate_exps && up_exps))) {
         const auto & owner = static_cast<const qwen4_android_model &>(model);
         const int index = il;
-        std::call_once(owner.routed_init[index], [&] {
-            owner.routed[index] = std::make_shared<RoutedExpert>(il, sidecar, device);
-        });
-        auto *slot = owner.routed[index].get();
-        ggml_set_name(selected_experts->src[0], q4_routing::marked_sort);
-        ggml_tensor * id_args[] = {selected_experts};
-        auto *masked = ggml_custom_4d(ctx0, GGML_TYPE_I32, 8, n_tokens, 1, 1,
-                                     id_args, 1, RoutedExpert::mask, 1, slot);
-        ggml_backend_sched_set_tensor_backend(sched, masked, backend_cpu);
-        auto *ordinary = build_experts(cur, selected_experts, masked, false);
-        ggml_tensor * args[] = {cur, selected_experts, masked};
-        experts = ggml_custom_inplace(ctx0, ordinary, args, 3, RoutedExpert::merge, 1, slot);
-        ggml_backend_sched_set_tensor_backend(sched, experts, backend_cpu);
+        if (pool && n_tokens == 1) {
+            std::call_once(owner.routed_pool_init[index], [&] {
+                owner.routed_pool[index] = std::make_shared<RoutedExpertPool>(il, sidecar, device);
+            });
+            auto *slot = owner.routed_pool[index].get();
+            ggml_set_name(selected_experts->src[0], q4_routing::marked_sort);
+            ggml_tensor * id_args[] = {selected_experts, cur};
+            auto *masked = ggml_custom_4d(ctx0, GGML_TYPE_I32, 8, n_tokens, 1, 1,
+                                         id_args, 2, RoutedExpertPool::mask, 1, slot);
+            ggml_backend_sched_set_tensor_backend(sched, masked, backend_cpu);
+            auto *ordinary = build_experts(cur, selected_experts, masked, false);
+            ggml_tensor * args[] = {cur, selected_experts, masked};
+            experts = ggml_custom_inplace(ctx0, ordinary, args, 3, RoutedExpertPool::merge, 1, slot);
+            ggml_backend_sched_set_tensor_backend(sched, experts, backend_cpu);
+        } else {
+            std::call_once(owner.routed_init[index], [&] {
+                owner.routed[index] = std::make_shared<RoutedExpert>(il, sidecar, device);
+            });
+            auto *slot = owner.routed[index].get();
+            ggml_set_name(selected_experts->src[0], q4_routing::marked_sort);
+            ggml_tensor * id_args[] = {selected_experts, cur};
+            const bool async_mask = n_tokens == 1 && std::getenv("Q4_ROUTED_ASYNC");
+            auto *masked = ggml_custom_4d(ctx0, GGML_TYPE_I32, 8, n_tokens, 1, 1,
+                                         id_args, async_mask ? 2 : 1, RoutedExpert::mask, 1, slot);
+            ggml_backend_sched_set_tensor_backend(sched, masked, backend_cpu);
+            auto *ordinary = build_experts(cur, selected_experts, masked, false);
+            ggml_tensor * args[] = {cur, selected_experts, masked};
+            experts = ggml_custom_inplace(ctx0, ordinary, args, 3, RoutedExpert::merge, 1, slot);
+            ggml_backend_sched_set_tensor_backend(sched, experts, backend_cpu);
+        }
     } else {
         experts = build_experts(cur, selected_experts, cache.slots, true);
     }

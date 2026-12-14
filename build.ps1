@@ -1,4 +1,4 @@
-param([string]$Sdk = $env:ANDROID_HOME, [string]$Harness = (Join-Path $PSScriptRoot '../AndroidAIHarness'), [int]$Jobs = 12, [switch]$ProfileApkNpu)
+param([string]$Sdk = $env:ANDROID_HOME, [string]$Harness = (Join-Path $PSScriptRoot '../AndroidAIHarness'), [int]$Jobs = 12, [switch]$ProfileApkNpu, [switch]$Sm8850OpenMp)
 $ErrorActionPreference = 'Stop'
 if (!$Sdk) { $Sdk = 'D:\Program Files\Android\Sdk' }
 $ndk = Join-Path $Sdk 'ndk/27.0.12077973'
@@ -12,7 +12,7 @@ $out = Join-Path $PSScriptRoot 'dist/arm64-v8a'
   '-DCMAKE_CXX_STANDARD_LIBRARIES=-latomic -lm -lc++_shared' '-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-z,max-page-size=16384' `
   '-DCMAKE_MODULE_LINKER_FLAGS=-Wl,-z,max-page-size=16384' '-DCMAKE_EXE_LINKER_FLAGS=-Wl,-z,max-page-size=16384' `
   -DBMOE_BUILD_SERVER=ON -DBMOE_BUILD_CLI=OFF -DBMOE_BUILD_TESTS=OFF -DBMOE_BUILD_TOOLS=OFF -DBMOE_BUILD_DESKTOP=OFF `
-  -DBMOE_BACKEND_MODULES=ON -DBMOE_ANDROID_HOST_APP=ON -DGGML_NATIVE=OFF -DGGML_OPENCL=OFF -DGGML_OPENMP=OFF -DGGML_VULKAN=OFF
+  "-DQ4_SM8850_OPENMP=$($Sm8850OpenMp.IsPresent)" -DBMOE_BACKEND_MODULES=ON -DBMOE_ANDROID_HOST_APP=ON -DGGML_NATIVE=OFF -DGGML_OPENCL=OFF -DGGML_OPENMP=OFF -DGGML_VULKAN=OFF
 if ($LASTEXITCODE) { throw 'CMake configuration failed' }
 & $cmake --build $build --target bmoe-server qwen4-stream qwen4-service -j $Jobs
 if ($LASTEXITCODE) { throw 'NDK build failed' }
