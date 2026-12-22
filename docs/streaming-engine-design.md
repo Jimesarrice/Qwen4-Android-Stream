@@ -4,7 +4,7 @@
 
 本项目的独立引擎基于 BigMoeOnEdge 与 ggml 的专家图、权重读取接口和现有 APK 服务。本轮在这条路径实现 Qwen4 的相邻读取和宽微批。MiniCPM 的 Q2_K / DSpark 入口仍加载上游 JNI，作为参考后端。下述设计未把该 JNI 的速度计入自研结果。[Qwen4 构建覆盖](../qwen4.cmake) · [MiniCPM 参考入口](../minicpm-htp/run.py)
 
-2026-12-08 核对的 MobiInfer 主分支为 `435b616e0033da11000b680a57f34a6eb2e52b00`。其根许可证为 Apache 2.0 正文加商用附加条款，商用涵盖内部商业运营和对外收费，须双方先签署书面协议。实验参考的 `v0.4.7` 标签根 LICENSE 列为 ggml 作者的 MIT 文本；该事实仅说明标签根文件的内容，各组件、预编译库和权重须分别看其授权。本项目新版本以本项目权利人为商用签约方，保留先前已经发放的授权。[主分支固定版本](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/435b616e0033da11000b680a57f34a6eb2e52b00/LICENSE) · [v0.4.7 根许可证](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/v0.4.7/LICENSE) · [本项目许可证](../LICENSE)
+2026-12-08 核对的 MobiInfer 主分支为 `435b616e0033da11000b680a57f34a6eb2e52b00`。其根许可证为 Apache 2.0 正文加商用附加条款，商用涵盖内部商业运营和对外收费，须双方先签署书面协议。实验参考的 `v0.4.7` 标签根 LICENSE 列为 ggml 作者的 MIT 文本；该事实仅说明标签根文件的内容，各组件、预编译库和权重须分别看其授权。本项目此前版本曾以本项目权利人为商用签约方。当前版本的原创部分改用 [MITNC-1.0](../LICENSE)；已发布版本继续适用当时的授权，先前已经发放的授权不因本次变更而撤回。[主分支固定版本](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/435b616e0033da11000b680a57f34a6eb2e52b00/LICENSE) · [v0.4.7 根许可证](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/v0.4.7/LICENSE) · [本项目许可证](../LICENSE)
 
 ## 已实现的两项实验
 
