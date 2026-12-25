@@ -4,6 +4,7 @@ import json
 import argparse
 from tokenizers import Tokenizer
 from weights import directory
+from qwen4_codec import load_qwen4_codec
 
 QUESTIONS = {
     "code": "Write a complete C++ program for binary search on a sorted vector of integers. Include the headers, the search function, and a main function that demonstrates a successful and an unsuccessful search. Use standard C++ and explain the running time after the code.",
@@ -44,7 +45,7 @@ def prepare(model, tokenizer, out):
     from run import encode_question
     out.mkdir(parents=True,exist_ok=True)
     model_index(model,out/"index.txt")
-    tok=Tokenizer.from_file(str(tokenizer))
+    tok=load_qwen4_codec(tokenizer) or Tokenizer.from_file(str(tokenizer))
     for label,q in QUESTIONS.items():
         ids=encode_question(tok,q)
         print(label,len(ids))

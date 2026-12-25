@@ -2,14 +2,16 @@
 import argparse
 import json
 import hashlib
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 from prepare import QUESTIONS
-from run import DEFAULT_ADB, DEFAULT_TOKENIZER
+from run import DEFAULT_TOKENIZER
 from summarize import summarize
 from tokenizers import Tokenizer
+from qwen4_codec import load_qwen4_codec
 
 ROOT = Path(__file__).resolve().parent
 
@@ -26,7 +28,7 @@ def main():
     def option(name, default):
         return flags[flags.index(name) + 1] if name in flags else default
 
-    adb = [option("--adb", DEFAULT_ADB)]
+    adb = [option("--adb", shutil.which("adb") or "D:/Program Files/Android/Sdk/platform-tools/adb.exe")]
     if "--serial" in flags:
         adb.extend(["-s", option("--serial", None)])
     build_dir = Path(option("--build-dir", ROOT / "build"))
@@ -54,7 +56,7 @@ def main():
     tokenizer_path = DEFAULT_TOKENIZER
     if "--tokenizer" in flags:
         tokenizer_path = Path(flags[flags.index("--tokenizer") + 1])
-    summary = summarize(folder, Tokenizer.from_file(str(tokenizer_path)))
+    summary = summarize(folder, load_qwen4_codec(tokenizer_path) or Tokenizer.from_file(str(tokenizer_path)))
     (folder / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf8")
     print(json.dumps(summary["summary"], indent=2))
 

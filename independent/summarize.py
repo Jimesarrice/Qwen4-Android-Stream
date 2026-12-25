@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 from statistics import median
 from tokenizers import Tokenizer
+from qwen4_codec import load_qwen4_codec
 
 def consistent_rate(count, seconds, rate):
     # Each printed value is independently rounded to three decimal places.
@@ -65,17 +66,17 @@ def summarize(folder,token):
     return {"summary":result,"trials":rows}
 
 if __name__=="__main__":
-    from run import DEFAULT_TOKENIZER
     p=argparse.ArgumentParser()
     p.add_argument("folder",type=Path)
-    p.add_argument("--tokenizer",type=Path,default=DEFAULT_TOKENIZER)
+    p.add_argument("--tokenizer",type=Path,default=Path(__file__).resolve().parent.parent/
+                   "models/upstream/Qwen4-35B-A3B-meta/tokenizer-compat/tokenizer.json")
     p.add_argument("--out",type=Path)
     p.add_argument("--require-tps", type=float, help="require both medians to exceed this rate")
     p.add_argument("--min-trials", type=int, default=1)
     args=p.parse_args()
     if args.min_trials < 1:
         p.error("min-trials must be positive")
-    report=summarize(args.folder,Tokenizer.from_file(str(args.tokenizer)))
+    report=summarize(args.folder,load_qwen4_codec(args.tokenizer) or Tokenizer.from_file(str(args.tokenizer)))
     print(json.dumps(report["summary"],indent=2))
     if args.out: args.out.write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding="utf8")
     for name, metrics in report["summary"].items():

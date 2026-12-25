@@ -1,6 +1,7 @@
 #pragma once
 #include "hetero-cl.hpp"
 #include "gqa-q8.hpp"
+#include <cstring>
 
 // Head 0..7 share KV0, 8..15 share KV1. Only mirror KV0 on the GPU.
 class SplitGqa : private HeteroCL {
@@ -69,11 +70,18 @@ __kernel void weighted(__global const float *p,__global const Head *v,__global f
         if(n>128 || start+n>capacity || start!=h.end) throw std::runtime_error("GPU KV discontinuity");
         if(!h.k) {h.k=alloc(capacity*260); h.v=alloc(capacity*260);}
         std::vector<q8_gqa::Head> packed(n*8);
+        std::vector<q8_gqa::Head> kv_stage(n*2);
         std::vector<float> data(n*2048);
         for(int i=0;i<n*8;i++) packed[i]=q8_gqa::pack(q[i/8].data()+(i%8)*512);
+        for(int i=0;i<n;i++) {
+            std::memcpy(kv_stage[i].data,kv.key_data(0,start+i),q8_gqa::dim);
+            kv_stage[i].scale=kv.key_scale(0,start+i);
+            std::memcpy(kv_stage[n+i].data,kv.value_data(0,start+i),q8_gqa::dim);
+            kv_stage[n+i].scale=kv.value_scale(0,start+i);
+        }
         try {
-            put(h.k,start*260,n*260,kv.k[0].data()+start);
-            put(h.v,start*260,n*260,kv.v[0].data()+start);
+            put(h.k,start*260,n*260,kv_stage.data());
+            put(h.v,start*260,n*260,kv_stage.data()+n);
             put(query,0,n*8*260,packed.data());
             launch(score,((start+n+63)/64)*64,n*8,64,query,h.k,logits,start,pitch);
             launch(soft,128,n*8,128,logits,h.v,start,pitch);

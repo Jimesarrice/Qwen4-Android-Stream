@@ -164,6 +164,31 @@ int main(int argc, char **argv) {
             if (expected != actual) return 1;
         }
         printf("fused_hc widths=1..8 down=256 inject=4 gate=8192 different=0\n");
+        if (parallel_pack) {
+            for (int n : {128, 136, 512, 1024}) {
+                while (int(z.size()) < n) {
+                    int i = int(z.size());
+                    z.emplace_back(8192);
+                    for (int j = 0; j < 8192; ++j)
+                        z.back()[j] = float((j * 73 + i * 89 + j / i) % 271 - 135) / (i + .75f);
+                }
+                LayerInput input(z);
+                auto low = input.project(down), ref = input.project(inject);
+                for (auto &r : low) for (auto &v : r) v = silu(v * .25f);
+                for (auto &r : ref) for (auto &v : r) v = 2 * sigmoid(v * .25f);
+                auto gate = LayerInput(low).project(up);
+                BatchRows inj;
+                auto actual = CandidateBlockInput::hc_prefill(down, inject, up, z, inj);
+                if (inj != ref) return 1;
+                for (int i = 0; i < n; ++i) {
+                    Vec expected(2048);
+                    for (int j = 0; j < 8192; ++j)
+                        expected[j%2048] += .25f * z[i][j] * sigmoid(gate[i][j]);
+                    if (actual[i] != expected) return 1;
+                }
+                printf("hc_prefill rows=%d out=2048 inject=4 different=0\n", n);
+            }
+        }
     }
     reuse_q4_rows = true;
     reuse_q2_rows = true;

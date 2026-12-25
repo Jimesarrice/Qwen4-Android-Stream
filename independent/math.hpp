@@ -61,6 +61,7 @@ struct Tensor {
     size_t stride() const {
         switch (kind) {
         case 0:
+        case 26: // GGML I32 storage, accessed explicitly by its consumer
             return size_t(cols) * 4;
         case 1:
             return size_t(cols) * 2;
@@ -144,14 +145,20 @@ struct Tensor {
             throw std::runtime_error("projection dimensions");
         if (use_dense_q4(*this))
             return std::move(project_dense_q4(*this, {x}).front());
-        if (kind == 0) {
+        if (kind == 0 || kind == 1) {
             Vec y(rows);
 #pragma omp parallel for schedule(static) if (rows >= 64)
             for (int i = 0; i < rows; ++i) {
-                const float *w = reinterpret_cast<const float *>(data) + size_t(i) * cols;
                 float32x4_t acc = vdupq_n_f32(0);
-                for (int j = 0; j < cols; j += 4)
-                    acc = vfmaq_f32(acc, vld1q_f32(x.data() + j), vld1q_f32(w + j));
+                if (kind == 0) {
+                    const float *w = reinterpret_cast<const float *>(data) + size_t(i) * cols;
+                    for (int j = 0; j < cols; j += 4)
+                        acc = vfmaq_f32(acc, vld1q_f32(x.data() + j), vld1q_f32(w + j));
+                } else {
+                    const auto *w = reinterpret_cast<const float16_t *>(data) + size_t(i) * cols;
+                    for (int j = 0; j < cols; j += 4)
+                        acc = vfmaq_f32(acc, vld1q_f32(x.data() + j), vcvt_f32_f16(vld1_f16(w + j)));
+                }
                 y[i] = vaddvq_f32(acc);
             }
             return y;

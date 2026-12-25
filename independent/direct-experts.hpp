@@ -19,11 +19,12 @@ class DirectExperts {
     using Clock = std::chrono::steady_clock;
     struct alignas(64) Worker {
         void *scratch = nullptr;
+        int cache_layer = -1, cache_first = -1, cache_count = 0;
         size_t ok = 0, fallback = 0, errors = 0;
         double read_s = 0, copy_s = 0;
         ~Worker() { std::free(scratch); }
     };
-    std::array<Worker,8> workers{};
+    std::array<Worker,9> workers{};
     std::array<int,40> shards;
     static int fetch(int fd, int id, void *out) {
         ssize_t n;
@@ -43,8 +44,11 @@ class DirectExperts {
         auto start = Clock::now();
         if (count < 1 || count > int(workers.size())) throw std::invalid_argument("bad direct worker count");
         const size_t alignment = std::max(4096, getpagesize());
+        const int ahead = std::clamp(getenv("QSTREAM_EXPERT_READ_AHEAD") ?
+                                     std::atoi(getenv("QSTREAM_EXPERT_READ_AHEAD")) : 1, 1, 8);
+        const size_t scratch_bytes = size_t(PANEL_EXPERT) * size_t(ahead);
         for (int w=0; w<count; ++w)
-            if (posix_memalign(&workers[w].scratch, alignment, PANEL_EXPERT)) throw std::bad_alloc();
+            if (posix_memalign(&workers[w].scratch, alignment, scratch_bytes)) throw std::bad_alloc();
         int error = 0, ready = 0;
         for (int l=0; l<int(shards.size()); ++l) {
             char name[40];
@@ -59,22 +63,38 @@ class DirectExperts {
             for (int &fd : shards) if (fd >= 0) { close(fd); fd = -1; }
             ready = 0;
         }
-        fprintf(stderr, "direct_probe layers=%d error=%d alignment=%zu bytes=%d init_s=%.6f\n",
-                ready, error, alignment, PANEL_EXPERT, elapsed(start));
+        fprintf(stderr, "direct_probe layers=%d error=%d alignment=%zu bytes=%d read_ahead=%d init_s=%.6f\n",
+                ready, error, alignment, PANEL_EXPERT, ahead, elapsed(start));
     }
     bool read(int layer, int id, int worker, uint8_t *destination) {
         auto &w = workers[worker];
         if (shards[layer] < 0) { ++w.fallback; return false; }
-        auto start = Clock::now();
-        int error = fetch(shards[layer], id, w.scratch);
-        w.read_s += elapsed(start);
-        if (error) {
-            if (!w.errors++) fprintf(stderr,"direct_read_error worker=%d layer=%d error=%d\n",worker,layer,error);
-            ++w.fallback;
-            return false; // caller re-reads the complete expert via the original descriptor
+        const int ahead = std::clamp(getenv("QSTREAM_EXPERT_READ_AHEAD") ?
+                                     std::atoi(getenv("QSTREAM_EXPERT_READ_AHEAD")) : 1, 1, 8);
+        const uint8_t *src = nullptr;
+        if (ahead > 1 && w.cache_layer == layer && id >= w.cache_first &&
+            id < w.cache_first + w.cache_count) {
+            src = static_cast<const uint8_t *>(w.scratch) + size_t(id - w.cache_first) * PANEL_EXPERT;
+        } else {
+            auto start = Clock::now();
+            const int count = std::min(ahead, EXPERTS - id);
+            ssize_t n;
+            do { n = pread(shards[layer], w.scratch, size_t(count) * PANEL_EXPERT,
+                           off_t(id) * PANEL_EXPERT); }
+            while (n < 0 && errno == EINTR);
+            const int error = n == ssize_t(size_t(count) * PANEL_EXPERT) ? 0 : n < 0 ? errno : EIO;
+            w.read_s += elapsed(start);
+            if (error) {
+                w.cache_layer = -1; w.cache_count = 0;
+                if (!w.errors++) fprintf(stderr,"direct_read_error worker=%d layer=%d error=%d\n",worker,layer,error);
+                ++w.fallback;
+                return false;
+            }
+            w.cache_layer = layer; w.cache_first = id; w.cache_count = count;
+            src = static_cast<const uint8_t *>(w.scratch);
         }
-        start = Clock::now();
-        memcpy(destination, w.scratch, PANEL_EXPERT);
+        auto start = Clock::now();
+        memcpy(destination, src, PANEL_EXPERT);
         w.copy_s += elapsed(start);
         ++w.ok;
         return true;

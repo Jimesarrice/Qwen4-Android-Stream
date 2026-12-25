@@ -20,17 +20,18 @@ template<class F> inline BatchRows project_tiles(const BatchRows &x, F project) 
 inline BatchRows project_rows(const Tensor &t, const BatchRows &x) {
     int n = int(x.size());
     if (n > 8) return project_tiles(x, [&](const BatchRows &part) { return project_rows(t, part); });
-    if (t.kind == 0 && n >= 2 && n <= 8) {
+    if ((t.kind == 0 || t.kind == 1) && n >= 2 && n <= 8) {
         BatchRows result(n, Vec(t.rows));
         for (const auto &input : x)
             if (int(input.size()) != t.cols || t.cols % 4)
                 throw std::runtime_error("FP32 batch dimensions");
 #pragma omp parallel for schedule(static) if (t.rows >= 64)
         for (int row = 0; row < t.rows; ++row) {
-            const float *w = reinterpret_cast<const float *>(t.data) + size_t(row) * t.cols;
+            const uint8_t *w = t.data + size_t(row) * t.stride();
             float32x4_t sums[8] = {};
             for (int j = 0; j < t.cols; j += 4) {
-                auto weights = vld1q_f32(w + j);
+                auto weights = t.kind == 0 ? vld1q_f32(reinterpret_cast<const float *>(w) + j) :
+                    vcvt_f32_f16(vld1_f16(reinterpret_cast<const __fp16 *>(w) + j));
                 for (int i = 0; i < n; ++i)
                     sums[i] = vfmaq_f32(sums[i], vld1q_f32(x[i].data() + j), weights);
             }

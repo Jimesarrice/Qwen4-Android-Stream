@@ -1,0 +1,4 @@
+numpy>=1.24
+tokenizers>=0.20
+tiktoken>=0.8
+blobfile>=2

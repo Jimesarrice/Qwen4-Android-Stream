@@ -6,6 +6,7 @@ from random import Random
 from tokenizers import Tokenizer
 
 from run import DEFAULT_TOKENIZER
+from qwen4_codec import load_qwen4_codec
 
 
 def prompt_ids(tokenizer, lengths):
@@ -53,7 +54,7 @@ def main():
     parser.add_argument("lengths", nargs="*", type=int, default=[65536, 131072])
     parser.add_argument("--tokenizer", type=Path, default=DEFAULT_TOKENIZER)
     args = parser.parse_args()
-    tokenizer = Tokenizer.from_file(str(args.tokenizer))
+    tokenizer = load_qwen4_codec(args.tokenizer) or Tokenizer.from_file(str(args.tokenizer))
     args.output.mkdir(parents=True, exist_ok=True)
     for length, ids in prompt_ids(tokenizer, args.lengths):
         (args.output / f"prompt-{length}.ids").write_text(" ".join(map(str, ids)), encoding="ascii")

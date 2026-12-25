@@ -1,4 +1,7 @@
 #include "hmx-memory.h"
+#include "prefill-profile.h"
+#include "HAP_mem.h"
+#include "qurt_memory.h"
 #include <hexagon_types.h>
 #include <hmx_hexagon_protos.h>
 #include "HAP_compute_res.h"
@@ -6,16 +9,75 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include "dsp-queue.inc"
 
-void qstream_release_hmx(HmxMemory *memory) {
+static void release_vtcm(HmxMemory *memory) {
+    qstream_hmxq_destroy(memory);
     if (memory->id)
         HAP_compute_res_release(memory->id);
+    memory->id = 0;
+    memory->base = NULL;
+    memory->capacity = 0;
+}
+void qstream_release_hmx(HmxMemory *memory) {
+    qstream_queue_destroy(memory->schedule);
+    memory->schedule = NULL;
+    release_vtcm(memory);
+    for (int i = 0; i < HMX_MAX_ARENAS; ++i) {
+        if (memory->arenas[i].base) {
+            HAP_munmap(memory->arenas[i].base, memory->arenas[i].bytes);
+            memory->arenas[i].base = NULL;
+            memory->arenas[i].bytes = 0;
+            memory->arenas[i].fd = 0;
+        }
+    }
+    for (int i = 0; i < 2; ++i) {
+        if (memory->stage[i].base) {
+            HAP_munmap(memory->stage[i].base, memory->stage[i].bytes);
+            memory->stage[i].base = NULL;
+            memory->stage[i].bytes = 0;
+            memory->stage[i].fd = 0;
+        }
+    }
+    for (int i = 0; i < 10; ++i) {
+        if (memory->gqa_kv[i].base) {
+            HAP_munmap(memory->gqa_kv[i].base, memory->gqa_kv[i].bytes);
+            memory->gqa_kv[i].base = NULL;
+            memory->gqa_kv[i].bytes = 0;
+            memory->gqa_kv[i].fd = 0;
+        }
+        if (memory->gqa_qsa[i].base) {
+            HAP_munmap(memory->gqa_qsa[i].base, memory->gqa_qsa[i].bytes);
+            memory->gqa_qsa[i].base = NULL;
+            memory->gqa_qsa[i].bytes = 0;
+            memory->gqa_qsa[i].fd = 0;
+        }
+    }
+    for (int i = 0; i < 3; ++i) {
+        if (memory->dflash[i].base) {
+            HAP_munmap(memory->dflash[i].base, memory->dflash[i].bytes);
+            memory->dflash[i].base = NULL;
+            memory->dflash[i].bytes = 0;
+            memory->dflash[i].fd = 0;
+        }
+    }
+    if (memory->moe_scratch) {
+#if __HEXAGON_ARCH__ >= 81
+        extern void moe_prefill_free_scratch(void *p);
+        moe_prefill_free_scratch(memory->moe_scratch);
+#else
+        free(memory->moe_scratch);
+#endif
+        memory->moe_scratch = NULL;
+    }
+    free(memory->gqa_qsa_scratch);
+    memory->gqa_qsa_scratch = NULL;
     memset(memory, 0, sizeof *memory);
 }
-static int reserve(HmxMemory *memory, void *client, int k) {
-    if (memory->id && memory->columns >= k)
+static int reserve(HmxMemory *memory, void *client, int bytes) {
+    if (memory->id && memory->capacity >= bytes)
         return 0;
-    qstream_release_hmx(memory);
+    release_vtcm(memory);
 
     HAP_power_request_t request = {0};
     request.type = HAP_power_set_apptype;
@@ -29,7 +91,7 @@ static int reserve(HmxMemory *memory, void *client, int k) {
     compute_res_attr_t attr;
     if (HAP_compute_res_attr_init(&attr) || HAP_compute_res_attr_set_serialize(&attr, 0) ||
         HAP_compute_res_attr_set_hmx_param(&attr, 1) ||
-        HAP_compute_res_attr_set_vtcm_param(&attr, 32 * k * 2 + k * 64 * 2 + 16384, 1))
+        HAP_compute_res_attr_set_vtcm_param(&attr, bytes, 1))
         return 95;
     unsigned id = HAP_compute_res_acquire(&attr, 100000);
     if (!id)
@@ -41,7 +103,7 @@ static int reserve(HmxMemory *memory, void *client, int k) {
         return 12;
     }
     memory->id = id;
-    memory->columns = k;
+    memory->capacity = bytes;
     return 0;
 }
 /* Weights arrive in 32-column HMX tiles, paired K rows. A single allocation
@@ -52,7 +114,7 @@ int qstream_hmx(remote_handle64 h, const unsigned char *weights, int nw, const u
         nw != 2 * k * n || nx != 2 * 32 * k || ny != 2 * rows * n)
         return 22;
     HmxMemory *memory = qstream_hmx_memory(h);
-    int init = reserve(memory, (void *)(uintptr_t)h, k);
+    int init = reserve(memory, (void *)(uintptr_t)h, 32 * k * 2 + k * 64 * 2 + 16384);
     if (init)
         return init;
     unsigned id = memory->id;
@@ -102,3 +164,23 @@ int qstream_hmx(remote_handle64 h, const unsigned char *weights, int nw, const u
         HAP_compute_res_hmx_unlock(id);
     return rc;
 }
+
+#include "hmx-q4.inc"
+#if __HEXAGON_ARCH__ >= 81
+#ifndef Q2_STANDALONE
+#define Q2_VECTOR_ACT
+#define Q2_TILE_IO
+#endif
+#include "hmx-q2.inc"
+#endif
+#include "hmx-dense.inc"
+#include "hvx-narrow.inc"
+#include "moe-prefill.inc"
+#include "gdn-prefill.inc"
+#if defined(QSTREAM_GQA_ASYNC) && QSTREAM_GQA_ASYNC
+#include "gqa-prefill-async.inc"
+#else
+#include "gqa-prefill.inc"
+#endif
+#include "dflash-htp.inc"
+#include "decode-htp.inc"

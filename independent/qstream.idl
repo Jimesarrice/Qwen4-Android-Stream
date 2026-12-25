@@ -41,4 +41,175 @@ interface qstream : remote_handle64 {
     long fd_tile(in long index, in long tiles, in long fd, in long bytes, in long stride,
                  in sequence<long> dirty, in sequence<long> route, in sequence<float> prob,
                  in sequence<float> input, rout sequence<float> output);
+    long hmx_q4(in sequence<octet> weights, in sequence<octet> input, in long rows,
+                rout sequence<octet> output, rout sequence<int64> timings);
+    long hmx_arena_map(in long slot, in long fd, in long bytes);
+    long hmx_arena_map_rw(in long slot, in long fd, in long bytes);
+    long hmx_arena_unmap(in long slot);
+    long hmx_dense_gemm(in long arena, in long offset, in long qtype, in long k, in long n, in long rows,
+                        in sequence<float> input, rout sequence<float> output);
+    long hmx_hc_mix(in long arena_q2, in long off_down_inj, in long off_up,
+                    in long arena_norm, in long off_norm, in long rows,
+                    in sequence<float> hidden, rout sequence<float> result, rout sequence<float> inject);
+    long moe_stage_map(in long bank, in long fd, in long bytes);
+    long moe_stage_unmap(in long bank);
+    long moe_prefill(in long res_fd, in long res_bytes,
+                     in long stage_bank,
+                     in sequence<long> res_dirty,
+                     in sequence<long> stage_dirty,
+                     in sequence<long> slot_map,
+                     in sequence<long> route,
+                     in sequence<float> prob,
+                     in long rows,
+                     in long hmx_min,
+                     in long shexp_arena,
+                     in long shexp_off,
+                     in long sgate_arena,
+                     in long sgate_off,
+                     in sequence<float> input,
+                     rout sequence<float> result,
+                     rout sequence<int64> stats);
+    long gdn_prefill(in long arena_qkv, in long off_qkv,
+                     in long arena_out, in long off_out,
+                     in long arena_param, in long off_conv, in long off_a, in long off_bias, in long off_norm,
+                     in long scratch_arena,
+                     in long rows, in long start_pos,
+                     in sequence<float> x,
+                     inrout sequence<float> conv_state,
+                     inrout sequence<float> delta_state,
+                     rout sequence<float> result,
+                     rout sequence<int64> stats);
+    long gqa_kv_map(in long slot, in long fd, in long bytes);
+    long gqa_kv_unmap(in long slot);
+    long gqa_prefill(in long kv_slot, in long kv_cap,
+                     in long kv_dirty_start, in long kv_dirty_count,
+                     in long arena_out, in long off_out,
+                     in long scratch_arena,
+                     in long rows, in long start_pos,
+                     in sequence<float> queries,
+                     in sequence<long> blk_off,
+                     in sequence<long> blk_len,
+                     in sequence<octet> tok_pos_bytes,
+                     in sequence<octet> tok_mask,
+                     rout sequence<float> result,
+                     rout sequence<int64> stats);
+    long state_sync(in long state_arena, in long off_hidden, in long off_sub, in long off_inj,
+                    in long rows, in long do_combine, in long flush_row0, in long flush_rows, in long dir);
+    long hmx_hc_mix_state(in long arena_q2, in long off_down_inj, in long off_up,
+                          in long arena_norm, in long off_norm,
+                          in long state_arena, in long off_hidden, in long off_x, in long off_sub, in long off_inj,
+                          in long scratch_arena, in long router_arena, in long off_router,
+                          in long rows, in long flags,
+                          rout sequence<long> route_ids, rout sequence<float> route_probs);
+    long hmx_dense_gemm_from_state(in long arena, in long offset, in long qtype, in long k, in long n, in long rows,
+                                   in long state_arena, in long state_off, rout sequence<float> output);
+    long moe_prefill_state(in long res_fd, in long res_bytes,
+                           in long stage_bank,
+                           in sequence<long> res_dirty,
+                           in sequence<long> stage_dirty,
+                           in sequence<long> slot_map,
+                           in sequence<long> route,
+                           in sequence<float> prob,
+                           in long rows,
+                           in long hmx_min,
+                           in long shexp_arena,
+                           in long shexp_off,
+                           in long sgate_arena,
+                           in long sgate_off,
+                           in long state_arena,
+                           in long state_off_in,
+                           in long state_off_out,
+                           rout sequence<int64> stats);
+    long gdn_prefill_state(in long arena_qkv, in long off_qkv,
+                           in long arena_out, in long off_out,
+                           in long arena_param, in long off_conv, in long off_a, in long off_bias, in long off_norm,
+                           in long scratch_arena,
+                           in long state_arena, in long state_off_x, in long state_off_out,
+                           in long rows, in long start_pos,
+                           inrout sequence<float> conv_state,
+                           inrout sequence<float> delta_state,
+                           rout sequence<int64> stats);
+    long gqa_prefill_state(in long kv_slot, in long kv_cap,
+                           in long kv_dirty_start, in long kv_dirty_count,
+                           in long arena_out, in long off_out,
+                           in long scratch_arena,
+                           in long state_arena, in long off_out_state,
+                           in long rows, in long start_pos,
+                           in sequence<float> queries,
+                           in sequence<long> blk_off,
+                           in sequence<long> blk_len,
+                           in sequence<octet> tok_pos_bytes,
+                           in sequence<octet> tok_mask,
+                           rout sequence<int64> stats);
+    long prefill_queue_config(in long workers, in long spin);
+    long prefill_queue_stats(rout sequence<int64> stats);
+    long hvx_arena_q4(in long arena, in long offset, in long k, in long n, in long rows,
+                       in sequence<octet> activation, in sequence<float> scale,
+                       rout sequence<float> output);
+    long hmx_weight_formats(in long hc_qtype, in long shexp_qtype);
+    // Bit mask: MoE=1, GDN=2, GQA=4, dense/other=8.
+    long prefill_queue_scope(in long scope);
+    long moe_stage_policy(in long dma_only);
+    long gqa_qsa_map(in long slot, in long fd, in long bytes);
+    long gqa_qsa_unmap(in long slot);
+    long gqa_full_prefill_state(in long arena_qkv, in long off_qkv, in long qkv_qtype,
+                                in long arena_out, in long off_out,
+                                in long arena_norm,
+                                in long off_q_norm, in long off_k_norm,
+                                in long off_idx_q_norm, in long off_idx_k_norm,
+                                in long scratch_arena,
+                                in long state_arena, in long off_x, in long off_out_state,
+                                in long kv_slot, in long kv_cap, in long qsa_cap_blks,
+                                in long rows, in long start_pos,
+                                in sequence<float> rope_cs,
+                                rout sequence<int64> stats);
+    long gdn_prefill_state_res(in long arena_qkv, in long off_qkv,
+                               in long arena_out, in long off_out,
+                               in long arena_param, in long off_conv, in long off_a, in long off_bias, in long off_norm,
+                               in long scratch_arena,
+                               in long state_arena, in long state_off_x, in long state_off_out,
+                               in long gdn_state_arena, in long off_conv_state, in long off_delta_state,
+                               in long rows, in long start_pos,
+                               rout sequence<int64> stats);
+    long gdn_state_sync(in long gdn_state_arena, in long bytes, in long dir);
+    long ple_apply_state(in long arena_q4, in long off_ple_kv,
+                         in long arena_param,
+                         in long off_norm_key, in long off_norm_query,
+                         in long off_norm_conv, in long off_conv_filter,
+                         in long scratch_arena,
+                         in long state_arena, in long off_hidden, in long off_sub, in long off_inj,
+                         in long rows, in long start_pos, in long do_combine,
+                         in sequence<float> ple_emb,
+                         inrout sequence<float> ple_hist);
+    long dflash_map(in long slot, in long fd, in long bytes, in long rw);
+    long dflash_unmap(in long slot);
+    long dflash_commit(in sequence<long> meta,
+                       in sequence<float> features,
+                       in sequence<float> rope_cs);
+    long dflash_propose(in sequence<long> meta,
+                        in sequence<float> h_in,
+                        in sequence<float> rope_cs,
+                        rout sequence<float> h_out,
+                        rout sequence<int64> stats);
+    long dflash_head(in long rows, in long topk, in long vocab,
+                     in sequence<float> features,
+                     rout sequence<long> out_ids,
+                     rout sequence<float> out_vals);
+    long gdn_decode_layer(in long gdn_idx,
+                          in long arena_qkv, in long off_qkv,
+                          in long arena_out, in long off_out,
+                          in long arena_param, in long off_conv, in long off_a, in long off_bias, in long off_norm,
+                          in long gdn_state_arena, in long off_conv_state, in long off_delta_state,
+                          in long dec_rw_arena,
+                          in long rows, in long start_pos, in long verify,
+                          in sequence<float> x,
+                          rout sequence<float> result,
+                          rout sequence<int64> stats);
+    long gdn_decode_commit(in long gdn_state_arena,
+                           in long dec_rw_arena,
+                           in long used, in long rows, in long start_pos,
+                           in sequence<long> off_conv_states,
+                           in sequence<long> off_delta_states);
+    // Append-only diagnostic. Do not reorder existing RPC methods.
+    long platform_info(rout sequence<long> info);
 };
